@@ -1,0 +1,29 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COSMIC • Ruangan</title><script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/nosleep/0.12.0/NoSleep.min.js"></script>
+<style>
+ html,body{height:100%;margin:0;background:#020617;color:#fff;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+ @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3vw)}}
+ .arrow{display:inline-block;animation:nudge 1s ease-in-out infinite}
+</style></head>
+<body>
+<div id="picker" class="h-full overflow-auto p-8 grid place-items-center"></div>
+<div id="kiosk" class="hidden h-full flex flex-col">
+  <div id="unlock" class="fixed top-0 left-0 w-20 h-20 z-50"></div>
+  <header class="bg-slate-900 px-[2vw] py-[1.2vh] flex items-center justify-between gap-4 border-b-4 border-slate-700">
+    <div class="min-w-0">
+      <div id="hTitle" class="text-[3.2vw] font-black leading-tight"></div>
+      <div class="flex items-center gap-3 mt-1">
+        <span id="hGroup" class="bg-sky-500 text-slate-950 font-extrabold rounded-full px-4 py-1 text-[1.8vw]"></span>
+        <span id="hRot" class="text-[1.8vw] text-slate-300 font-semibold"></span>
+      </div>
+    </div>
+    <div id="hTimer" class="text-[9vw] font-black tabular-nums leading-none text-emerald-400">--:--</div>
+  </header>
+  <main id="stage" class="flex-1 min-h-0 flex"></main>
+  <div id="freeze" class="hidden fixed inset-0 z-40 bg-amber-500/95 text-slate-950 grid place-items-center text-center">
+    <div><div class="text-[9vw]">⏸️</div><div class="text-[6vw] font-black">WAKTU DITAHAN SEMENTARA</div><div class="text-[2.6vw] mt-3 font-semibold">Mohon tunggu arahan panitia.</div></div>
+  </div>
+</div>
+<script type="module" src="js/room.js"></script>
+</body></html>
