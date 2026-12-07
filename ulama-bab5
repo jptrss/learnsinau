@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis PAI Bab 5 - Ulama Indonesia yang Mendunia</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #064e3b 0%, #0f766e 50%, #115e59 100%);
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --accent: #d97706;
+            --accent-light: #fef3c7;
+            --primary: #0d9488;
+            --primary-dark: #0f766e;
+            --primary-soft: #ccfbf1;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #16a34a;
+            --success-soft: #dcfce7;
+            --danger: #e11d48;
+            --danger-soft: #ffe4e6;
+            --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative subtle background pattern */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+        }
+
+        .app-wrapper {
+            width: 100%;
+            max-width: 820px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            padding: 36px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            animation: fadeIn 0.35s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .screen { display: none; }
+        .screen.active { display: block; }
+
+        /* Hero / Start Screen */
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-light);
+            color: #b45309;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 10px;
+        }
+
+        .hero-desc {
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 24px;
+        }
+
+        .ulama-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 28px;
+            padding: 18px;
+            background: var(--surface-soft);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .ulama-chips-title {
+            width: 100%;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .chip {
+            font-size: 0.8rem;
+            background: white;
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 999px;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .mode-box {
+            margin-bottom: 24px;
+        }
+
+        .mode-box label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .mode-select {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 14px;
+            border: 2px solid var(--border);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .mode-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        /* Quiz Header & HUD */
+        .hud-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .pill-section {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .pill-cog {
+            background: var(--accent-light);
+            color: #b45309;
+            font-weight: 700;
+            font-size: 0.78rem;
+            padding: 6px 14px;
+            border-radius: 999px;
+        }
+
+        .score-pills {
+            display: flex;
+            gap: 8px;
+        }
+
+        .stat-pill {
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 5px 12px;
+            border-radius: 10px;
+        }
+
+        .stat-pill.ok { background: var(--success-soft); color: var(--success); }
+        .stat-pill.no { background: var(--danger-soft); color: var(--danger); }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), #10b981);
+            width: 0%;
+            border-radius: 999px;
+            transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Question */
+        .q-meta-num {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .q-text {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.65;
+            margin-bottom: 24px;
+            white-space: pre-line;
+        }
+
+        /* Options */
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .opt-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            padding: 16px 18px;
+            background: white;
+            border: 2px solid var(--border);
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+
+        .opt-card:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f0fdfa;
+            transform: translateX(4px);
+        }
+
+        .opt-card:disabled {
+            cursor: default;
+        }
+
+        .opt-badge {
+            min-width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 800;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .opt-card:hover:not(:disabled) .opt-badge {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Answer Feedback States */
+        .opt-card.is-correct {
+            border-color: var(--success);
+            background: var(--success-soft);
+            color: #14532d;
+            font-weight: 600;
+        }
+
+        .opt-card.is-correct .opt-badge {
+            background: var(--success);
+            color: white;
+        }
+
+        .opt-card.is-wrong {
+            border-color: var(--danger);
+            background: var(--danger-soft);
+            color: #881337;
+            animation: shake 0.35s ease;
+        }
+
+        .opt-card.is-wrong .opt-badge {
+            background: var(--danger);
+            color: white;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+
+        /* Instant Banner */
+        .feedback-banner {
+            margin-top: 20px;
+            padding: 14px 18px;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .feedback-banner.show { display: flex; }
+        .feedback-banner.ok { background: var(--success-soft); color: #15803d; border: 1px solid #86efac; }
+        .feedback-banner.no { background: var(--danger-soft); color: #be123c; border: 1px solid #fda4af; }
+
+        /* Buttons */
+        .action-row {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(13, 148, 136, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .btn-ghost {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-ghost:hover:not(:disabled) {
+            background: #e2e8f0;
+        }
+
+        .btn-ghost:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Question Grid Map */
+        .q-map {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border);
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 8px;
+        }
+
+        .map-dot {
+            height: 36px;
+            border-radius: 10px;
+            border: 1.5px solid var(--border);
+            background: var(--surface-soft);
+            font-weight: 700;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .map-dot:hover { border-color: var(--primary); }
+        .map-dot.current {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+            color: var(--primary-dark);
+            background: white;
+        }
+        .map-dot.done-ok { background: var(--success); color: white; border-color: var(--success); }
+        .map-dot.done-no { background: var(--danger); color: white; border-color: var(--danger); }
+
+        /* Result Screen */
+        .result-center { text-align: center; }
+
+        .trophy-badge {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f0fdfa, #ccfbf1);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(13, 148, 136, 0.2);
+        }
+
+        .trophy-score {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+            line-height: 1;
+        }
+
+        .trophy-label {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .predicate-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 24px 0 28px;
+        }
+
+        .sum-box {
+            padding: 16px;
+            border-radius: 16px;
+            background: var(--surface-soft);
+            border: 1px solid var(--border);
+        }
+
+        .sum-box strong { display: block; font-size: 1.6rem; font-weight: 800; }
+        .sum-box span { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
+
+        @media (max-width: 640px) {
+            .card { padding: 22px; border-radius: 20px; }
+            .hero-title { font-size: 1.5rem; }
+            .q-map { grid-template-columns: repeat(5, 1fr); }
+            .summary-cards { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-wrapper">
+    <!-- SCREEN 1: START -->
+    <div id="screen-start" class="card screen active">
+        <div class="hero-tag">🕌 PAI Kelas XI • Bab 5</div>
+        <h1 class="hero-title">Meneladani Jejak Langkah Ulama Indonesia yang Mendunia</h1>
+        <p class="hero-desc">Uji pemahamanmu lewat 20 soal interaktif (Level C1–C5) dengan koreksi langsung per soal.</p>
+
+        <div class="ulama-chips">
+            <div class="ulama-chips-title">8 Tokoh Ulama Nusantara yang Diujikan:</div>
+            <span class="chip">1. Hamzah al-Fansuri</span>
+            <span class="chip">2. Syekh Syamsuddin al-Sumatrani</span>
+            <span class="chip">3. Nuruddin ar-Raniri</span>
+            <span class="chip">4. Syekh Abdurauf al-Singkili</span>
+            <span class="chip">5. Syaikh Yusuf al-Makasari</span>
+            <span class="chip">6. Abdus Samad al-Palimbani</span>
+            <span class="chip">7. Syekh Nawawi al-Bantani</span>
+            <span class="chip">8. Kiai Sholeh Darat</span>
+        </div>
+
+        <div class="mode-box">
+            <label for="section-filter">Pilih Bagian Latihan:</label>
+            <select id="section-filter" class="mode-select">
+                <option value="all">Semua Bagian (20 Soal Lengkap)</option>
+                <option value="A">Bagian A: Identitas & Perjalanan Keilmuan (Soal 1–8)</option>
+                <option value="B">Bagian B: Karya & Kontribusi Ulama (Soal 9–14)</option>
+                <option value="C">Bagian C: Pengaruh, Perjuangan & Keteladanan (Soal 15–20)</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%; font-size: 1.05rem;" onclick="startQuiz()">
+            Mulai Latihan 🚀
+        </button>
+    </div>
+
+    <!-- SCREEN 2: QUIZ -->
+    <div id="screen-quiz" class="card screen">
+        <div class="hud-top">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <span id="badge-section" class="pill-section">Bagian A</span>
+                <span id="badge-cog" class="pill-cog">C1 – Mengingat</span>
+            </div>
+            <div class="score-pills">
+                <span id="pill-ok" class="stat-pill ok">✓ 0</span>
+                <span id="pill-no" class="stat-pill no">✕ 0</span>
+            </div>
+        </div>
+
+        <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+        </div>
+
+        <div id="q-counter" class="q-meta-num">Pertanyaan 1 dari 20</div>
+        <div id="q-text" class="q-text">Memuat pertanyaan...</div>
+
+        <div id="options-stack" class="options-stack"></div>
+
+        <div id="feedback-banner" class="feedback-banner"></div>
+
+        <div class="action-row">
+            <button id="btn-prev" class="btn btn-ghost" onclick="goPrev()">← Sebelumnya</button>
+            <button id="btn-next" class="btn btn-primary" onclick="goNext()">Selanjutnya →</button>
+        </div>
+
+        <div id="q-map" class="q-map"></div>
+    </div>
+
+    <!-- SCREEN 3: RESULT -->
+    <div id="screen-result" class="card screen result-center">
+        <div class="hero-tag">🎉 Latihan Selesai</div>
+        <h2 class="hero-title" style="margin-bottom: 16px;">Rekap Hasil Belajarmu</h2>
+
+        <div class="trophy-badge">
+            <span id="res-score" class="trophy-score">0</span>
+            <span class="trophy-label">SKOR AKHIR</span>
+        </div>
+
+        <div id="res-predicate" class="predicate-text">Mantap!</div>
+        <p id="res-desc" class="hero-desc" style="margin-bottom: 0;">Kamu telah menyelesaikan latihan soal Bab 5.</p>
+
+        <div class="summary-cards">
+            <div class="sum-box">
+                <strong id="sum-total" style="color: var(--text-dark);">20</strong>
+                <span>Total Soal</span>
+            </div>
+            <div class="sum-box">
+                <strong id="sum-ok" style="color: var(--success);">0</strong>
+                <span>Jawaban Benar</span>
+            </div>
+            <div class="sum-box">
+                <strong id="sum-no" style="color: var(--danger);">0</strong>
+                <span>Jawaban Salah</span>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-ghost" onclick="reviewAnswers()">🔍 Cek Pembahasan Jawaban</button>
+            <button class="btn btn-primary" onclick="backHome()">🔄 Ulangi / Ganti Mode</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        // BAGIAN A
+        {
+            num: 1, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C1 – Mengingat",
+            q: "Hamzah al-Fansuri dikenal sebagai pelopor sastra Melayu Islam dan ulama tasawuf. Daerah yang dikenal sebagai tempat kelahirannya adalah ....",
+            opts: [
+                "Pasai, wilayah Sumatera bagian utara.",
+                "Fansur, wilayah Barus di Aceh.",
+                "Ranir, wilayah Gujarat di India.",
+                "Singkil, wilayah pesisir barat Aceh."
+            ],
+            ans: 1 // B
+        },
+        {
+            num: 2, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C2 – Memahami",
+            q: "Syekh Syamsuddin al-Sumatrani memiliki hubungan keilmuan yang erat dengan Hamzah al-Fansuri. Hubungan tersebut ditunjukkan melalui ....",
+            opts: [
+                "Kedudukannya sebagai murid utama Hamzah al-Fansuri.",
+                "Perannya sebagai guru utama Hamzah al-Fansuri.",
+                "Kedudukannya sebagai penerus pemerintahan Hamzah al-Fansuri.",
+                "Perannya sebagai penentang seluruh karya Hamzah al-Fansuri."
+            ],
+            ans: 0 // A
+        },
+        {
+            num: 3, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C1 – Mengingat",
+            q: "Nuruddin bin Ali ar-Raniri merupakan ulama yang berasal dari ....",
+            opts: [
+                "Gowa, wilayah Sulawesi Selatan.",
+                "Palembang, wilayah Sumatera Selatan.",
+                "Ranir, wilayah Gujarat di India.",
+                "Tanara, wilayah Banten di Jawa Barat."
+            ],
+            ans: 2 // C
+        },
+        {
+            num: 4, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C2 – Memahami",
+            q: "Syekh Abdurauf al-Singkili menghabiskan waktu bertahun-tahun untuk menimba ilmu di Timur Tengah. Dua ulama yang menjadi guru utamanya di Madinah adalah ....",
+            opts: [
+                "Syekh Ahmad al-Qusyasyi dan Syekh Ibrahim al-Kurani.",
+                "Sultan Iskandar Muda dan Sultan Iskandar Tsani.",
+                "Syekh Abdullah al-Palimbani dan Syekh Umar bin Arabi.",
+                "Hamzah al-Fansuri dan Syekh Syamsuddin al-Sumatrani."
+            ],
+            ans: 0 // A
+        },
+        {
+            num: 5, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C2 – Memahami",
+            q: "Perjalanan pendidikan Syaikh Yusuf al-Makasari menunjukkan bahwa ia memiliki jaringan keilmuan yang luas. Wilayah yang menjadi tempat pengembaraan ilmunya di Timur Tengah adalah ....",
+            opts: [
+                "Gujarat, Ranir, Barus, dan Semenanjung Malaya.",
+                "Kedah, Palembang, Tanara, dan wilayah pesisir Aceh.",
+                "Pasai, Singkil, Jepara, dan wilayah pesisir Jawa Tengah.",
+                "Yaman, Makkah, Madinah, dan Damaskus."
+            ],
+            ans: 3 // D
+        },
+        {
+            num: 6, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C3 – Menerapkan",
+            q: "Seorang siswa ingin meneladani Abdus Samad al-Palimbani dalam mengembangkan ilmu pengetahuan. Ia berencana mempelajari ilmu agama secara mendalam sekaligus menyebarkan hasil pembelajarannya melalui tulisan yang mudah dipahami. Tindakan tersebut paling sesuai dengan keteladanan Abdus Samad dalam hal ....",
+            opts: [
+                "Memimpin pemerintahan dan menjadi penasihat spiritual kerajaan.",
+                "Mengembangkan jaringan keilmuan dan menghasilkan karya keagamaan.",
+                "Memimpin perlawanan politik dan membangun komunitas Muslim.",
+                "Mengembangkan sastra Melayu dan menulis puisi bertema ketuhanan."
+            ],
+            ans: 1 // B
+        },
+        {
+            num: 7, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C1 – Mengingat",
+            q: "Syekh Nawawi al-Bantani memperoleh gelar kehormatan Sayyidul Hijaz. Gelar tersebut berkaitan dengan pengakuan terhadap ....",
+            opts: [
+                "Kepemimpinannya dalam perlawanan terhadap penjajahan Belanda.",
+                "Kedudukannya sebagai penguasa tertinggi Kesultanan Aceh Darussalam.",
+                "Keilmuannya yang menjadikannya pemimpin ulama di wilayah Hijaz.",
+                "Perannya sebagai pelopor sastra Melayu Islam di Nusantara."
+            ],
+            ans: 2 // C
+        },
+        {
+            num: 8, sec: "A", secTitle: "A. Identitas & Perjalanan Keilmuan", cog: "C2 – Memahami",
+            q: "Kiai Sholeh Darat menggunakan aksara Pegon dalam penulisan karya-karya keagamaannya. Tujuan utama penggunaan aksara tersebut adalah ....",
+            opts: [
+                "Mempermudah masyarakat Jawa memahami ajaran Islam.",
+                "Membatasi penyebaran ilmu agama kepada masyarakat tertentu.",
+                "Menggantikan seluruh penggunaan bahasa Arab dalam ibadah.",
+                "Menjadikan karya keagamaan hanya dapat dipelajari santri pesantren."
+            ],
+            ans: 0 // A
+        },
+
+        // BAGIAN B
+        {
+            num: 9, sec: "B", secTitle: "B. Karya & Kontribusi Ulama", cog: "C1 – Mengingat",
+            q: "Karya Hamzah al-Fansuri dikenal dalam bentuk syair dan prosa yang membahas pemikiran tasawuf. Ciri utama karya-karyanya adalah ....",
+            opts: [
+                "Menggunakan bahasa Arab untuk membahas hukum pemerintahan.",
+                "Menggunakan bahasa Melayu untuk mengungkapkan pemikiran sufistik.",
+                "Menggunakan bahasa Jawa untuk menjelaskan tafsir Al-Qur'an.",
+                "Menggunakan bahasa Persia untuk membahas sejarah kerajaan."
+            ],
+            ans: 1 // B
+        },
+        {
+            num: 10, sec: "B", secTitle: "B. Karya & Kontribusi Ulama", cog: "C2 – Memahami",
+            q: "Syekh Syamsuddin al-Sumatrani dikenal mengembangkan ajaran tasawuf martabat tujuh atau al-Wujudiyah. Salah satu bentuk kontribusinya dalam bidang tersebut adalah ....",
+            opts: [
+                "Menulis karya tafsir lengkap dalam bahasa Melayu.",
+                "Menghasilkan kitab panduan ibadah bagi masyarakat Nusantara.",
+                "Mengembangkan karya sastra Melayu bertema ketuhanan.",
+                "Menulis risalah tasawuf dalam bahasa Arab dan Melayu."
+            ],
+            ans: 3 // D
+        },
+        {
+            num: 11, sec: "B", secTitle: "B. Karya & Kontribusi Ulama", cog: "C3 – Menerapkan",
+            q: "Sebuah lembaga pendidikan ingin mengembangkan bahan pembelajaran tafsir Al-Qur'an menggunakan bahasa yang mudah dipahami masyarakat Nusantara. Tokoh yang paling tepat dijadikan teladan berdasarkan kontribusi karyanya adalah ....",
+            opts: [
+                "Hamzah al-Fansuri melalui karya-karya syair sufistiknya.",
+                "Nuruddin ar-Raniri melalui kitab ensiklopedia sejarah Islamnya.",
+                "Abdurauf al-Singkili melalui kitab Tarjuman al-Mustafid.",
+                "Syamsuddin al-Sumatrani melalui risalah tasawufnya."
+            ],
+            ans: 2 // C
+        },
+        {
+            num: 12, sec: "B", secTitle: "B. Karya & Kontribusi Ulama", cog: "C2 – Memahami",
+            q: "Kitab Bustan al-Salatin karya Nuruddin ar-Raniri memiliki karakteristik yang membedakannya dari karya ulama lainnya. Karakteristik yang paling tepat adalah ....",
+            opts: [
+                "Kitab ensiklopedia sejarah dan pemerintahan Islam.",
+                "Kitab tafsir Al-Qur'an lengkap dalam bahasa Melayu.",
+                "Kitab panduan ibadah dan tasawuf sosial masyarakat.",
+                "Kitab terjemahan Al-Qur'an menggunakan aksara Pegon."
+            ],
+            ans: 0 // A
+        },
+        {
+            num: 13, sec: "B", secTitle: "B. Karya & Kontribusi Ulama", cog: "C3 – Menerapkan",
+            q: "Seorang penulis ingin menghasilkan karya keagamaan yang menghubungkan pemahaman ibadah, pembinaan akhlak, dan perjuangan membangun peradaban Islam. Ulama yang paling relevan dijadikan inspirasi adalah ....",
+            opts: [
+                "Syekh Nawawi al-Bantani melalui karya tafsir Marah Labid.",
+                "Syekh Syamsuddin al-Sumatrani melalui karya Risalah al-Wujudiyah.",
+                "Kiai Sholeh Darat melalui karya terjemahan beraksara Pegon.",
+                "Abdus Samad al-Palimbani melalui karya Hidayatus Salikin."
+            ],
+            ans: 3 // D
+        },
+        {
+            num: 14, sec: "B", secTitle: "B. Karya & Kontribusi Ulama", cog: "C4 – Menganalisis",
+            q: "Perhatikan pasangan ulama dan karya berikut:\n1. Hamzah al-Fansuri — karya syair dan prosa tasawuf.\n2. Syamsuddin al-Sumatrani — Jawhar al-Haqa'iq.\n3. Nuruddin ar-Raniri — Bustan al-Salatin.\n4. Abdurauf al-Singkili — Tarjuman al-Mustafid.\n\nKesimpulan yang paling tepat berdasarkan pasangan tersebut adalah ....",
+            opts: [
+                "Seluruh karya tersebut secara khusus membahas sejarah kerajaan Islam.",
+                "Seluruh karya tersebut merupakan kitab tafsir Al-Qur'an berbahasa Melayu.",
+                "Keempat ulama berkontribusi melalui karya dalam bidang keilmuan Islam.",
+                "Keempat ulama hanya mengembangkan pemikiran tasawuf al-Wujudiyah."
+            ],
+            ans: 2 // C
+        },
+
+        // BAGIAN C
+        {
+            num: 15, sec: "C", secTitle: "C. Pengaruh, Perjuangan & Keteladanan", cog: "C4 – Menganalisis",
+            q: "Syaikh Yusuf al-Makasari memiliki hubungan erat dengan Sultan Ageng Tirtayasa dalam perjuangan melawan VOC. Setelah ditangkap, ia diasingkan oleh Belanda ke Ceylon dan kemudian Cape Town. Analisis yang paling tepat mengenai tindakan pengasingan tersebut adalah ....",
+            opts: [
+                "Belanda berusaha mengembangkan pendidikan Islam di wilayah pengasingan.",
+                "Belanda berusaha meredam pengaruh dan gerakan perlawanan yang dipimpinnya.",
+                "Belanda memberikan kesempatan kepada Syaikh Yusuf untuk memperluas dakwahnya.",
+                "Belanda mengangkat Syaikh Yusuf sebagai penasihat pemerintahan kolonial."
+            ],
+            ans: 1 // B
+        },
+        {
+            num: 16, sec: "C", secTitle: "C. Pengaruh, Perjuangan & Keteladanan", cog: "C4 – Menganalisis",
+            q: "Syekh Nawawi al-Bantani dan Kiai Sholeh Darat sama-sama memberikan kontribusi besar dalam pengembangan pendidikan Islam. Namun, keduanya memiliki karakteristik perjuangan yang berbeda. Perbedaan yang paling tepat adalah ....",
+            opts: [
+                "Nawawi mengembangkan sastra Melayu, sedangkan Sholeh Darat memimpin perlawanan bersenjata.",
+                "Nawawi mengembangkan tarekat Khalwatiyah, sedangkan Sholeh Darat menulis ensiklopedia sejarah.",
+                "Nawawi mengembangkan jaringan pemerintahan Aceh, sedangkan Sholeh Darat menjadi mufti Banten.",
+                "Nawawi mengajar dan berkarya di Makkah, sedangkan Sholeh Darat mengembangkan pesantren di Semarang."
+            ],
+            ans: 3 // D
+        },
+        {
+            num: 17, sec: "C", secTitle: "C. Pengaruh, Perjuangan & Keteladanan", cog: "C4 – Menganalisis",
+            q: "Perhatikan informasi berikut:\n• Syekh Nawawi al-Bantani menghasilkan ratusan karya keislaman.\n• Karya-karyanya dipelajari di berbagai belahan dunia.\n• Ia mengajar di Masjidil Haram, Makkah.\n• Ia memperoleh gelar kehormatan Sayyidul Hijaz.\n\nBerdasarkan informasi tersebut, faktor utama yang mendukung pengaruh internasional Syekh Nawawi adalah ....",
+            opts: [
+                "Penguasaan ilmu agama yang luas dan produktivitas karya ilmiah.",
+                "Kedudukan politik yang tinggi dan penguasaan pemerintahan kerajaan.",
+                "Kemampuan berdagang dan pengembangan hubungan ekonomi internasional.",
+                "Kepemimpinan militer yang kuat dan keberhasilan menguasai wilayah."
+            ],
+            ans: 0 // A
+        },
+        {
+            num: 18, sec: "C", secTitle: "C. Pengaruh, Perjuangan & Keteladanan", cog: "C4 – Menganalisis",
+            q: "Kiai Sholeh Darat dikenal memiliki murid-murid yang kemudian menjadi tokoh penting dalam perkembangan masyarakat Indonesia, seperti KH. Hasyim Asy'ari, KH. Ahmad Dahlan, dan R.A. Kartini. Fakta tersebut menunjukkan bahwa ....",
+            opts: [
+                "Pengaruh ulama hanya dapat diukur melalui jumlah kitab yang dihasilkan.",
+                "Pendidikan pesantren tidak memiliki hubungan dengan perubahan masyarakat.",
+                "Peran ulama dalam pendidikan dapat melahirkan generasi yang berpengaruh luas.",
+                "Keberhasilan pendidikan hanya ditentukan oleh kedudukan sosial seorang guru."
+            ],
+            ans: 2 // C
+        },
+        {
+            num: 19, sec: "C", secTitle: "C. Pengaruh, Perjuangan & Keteladanan", cog: "C5 – Mengevaluasi",
+            q: "Seorang pelajar ingin mengembangkan gerakan literasi Islam di daerahnya. Ia mempertimbangkan tiga pendekatan berikut:\n1. Menulis materi keagamaan dengan bahasa yang mudah dipahami.\n2. Mengembangkan bahan pembelajaran berdasarkan sumber keilmuan terpercaya.\n3. Menyebarkan materi tanpa memeriksa kebenaran informasi agar lebih cepat viral.\n\nBerdasarkan keteladanan para ulama Nusantara, pendekatan yang paling tepat adalah ....",
+            opts: [
+                "Memilih pendekatan pertama karena bahasa lokal merupakan satu-satunya kebutuhan masyarakat.",
+                "Memilih pendekatan kedua karena ketepatan ilmu menjadi dasar penyebaran ajaran.",
+                "Memilih pendekatan ketiga karena jangkauan informasi lebih penting daripada ketepatan.",
+                "Menggabungkan pendekatan pertama dan ketiga karena popularitas mempercepat dakwah."
+            ],
+            ans: 1 // B
+        },
+        {
+            num: 20, sec: "C", secTitle: "C. Pengaruh, Perjuangan & Keteladanan", cog: "C5 – Mengevaluasi",
+            q: "Delapan ulama Nusantara yang dipelajari memiliki latar belakang perjuangan yang berbeda. Ada yang mengembangkan sastra dan tasawuf, menulis kitab keagamaan, mengajar di pusat keilmuan dunia, hingga berjuang melawan penjajahan. Kesimpulan keteladanan yang paling tepat untuk diterapkan generasi muda adalah ....",
+            opts: [
+                "Keberhasilan berdakwah hanya dapat dicapai melalui kedudukan politik dan pemerintahan.",
+                "Pengembangan ilmu agama sebaiknya dibatasi pada tradisi yang berkembang di daerah asal.",
+                "Perjuangan keagamaan harus selalu diwujudkan melalui perlawanan terhadap penjajah.",
+                "Keilmuan, kreativitas, keteguhan, dan pengabdian dapat diwujudkan melalui berbagai bidang."
+            ],
+            ans: 3 // D
+        }
+    ];
+
+    let activeSet = [];
+    let currentIdx = 0;
+    let answers = [];
+    const abcd = ["A", "B", "C", "D"];
+
+    function switchScreen(id) {
+        document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+    }
+
+    function startQuiz() {
+        const filter = document.getElementById('section-filter').value;
+        activeSet = filter === 'all' ? [...quizData] : quizData.filter(item => item.sec === filter);
+        currentIdx = 0;
+        answers = new Array(activeSet.length).fill(null);
+        buildMap();
+        renderCurrent();
+        switchScreen('screen-quiz');
+    }
+
+    function buildMap() {
+        const mapEl = document.getElementById('q-map');
+        mapEl.innerHTML = '';
+        activeSet.forEach((item, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'map-dot';
+            btn.textContent = item.num;
+            btn.onclick = () => {
+                currentIdx = idx;
+                renderCurrent();
+            };
+            mapEl.appendChild(btn);
+        });
+    }
+
+    function refreshHUD() {
+        let ok = 0, no = 0;
+        answers.forEach((val, i) => {
+            if (val !== null) {
+                val === activeSet[i].ans ? ok++ : no++;
+            }
+        });
+        document.getElementById('pill-ok').textContent = `✓ ${ok}`;
+        document.getElementById('pill-no').textContent = `✕ ${no}`;
+
+        const pct = ((currentIdx + 1) / activeSet.length) * 100;
+        document.getElementById('progress-fill').style.width = `${pct}%`;
+
+        const dots = document.querySelectorAll('.map-dot');
+        dots.forEach((dot, i) => {
+            dot.className = 'map-dot';
+            if (i === currentIdx) dot.classList.add('current');
+            if (answers[i] !== null) {
+                dot.classList.add(answers[i] === activeSet[i].ans ? 'done-ok' : 'done-no');
+            }
+        });
+    }
+
+    function renderCurrent() {
+        const item = activeSet[currentIdx];
+        const chosen = answers[currentIdx];
+
+        document.getElementById('badge-section').textContent = item.secTitle;
+        document.getElementById('badge-cog').textContent = item.cog;
+        document.getElementById('q-counter').textContent = `Soal ${currentIdx + 1} dari ${activeSet.length} (Nomor ${item.num})`;
+        document.getElementById('q-text').textContent = item.q;
+
+        const stack = document.getElementById('options-stack');
+        stack.innerHTML = '';
+
+        item.opts.forEach((text, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'opt-card';
+
+            if (chosen !== null) {
+                btn.disabled = true;
+                if (idx === item.ans) btn.classList.add('is-correct');
+                else if (idx === chosen) btn.classList.add('is-wrong');
+            } else {
+                btn.onclick = () => pickOption(idx);
+            }
+
+            btn.innerHTML = `
+                <span class="opt-badge">${abcd[idx]}</span>
+                <span>${text}</span>
+            `;
+            stack.appendChild(btn);
+        });
+
+        const banner = document.getElementById('feedback-banner');
+        if (chosen !== null) {
+            if (chosen === item.ans) {
+                banner.className = 'feedback-banner show ok';
+                banner.innerHTML = `<span>🎯</span><span>Mantap! Jawaban (${abcd[item.ans]}) benar.</span>`;
+            } else {
+                banner.className = 'feedback-banner show no';
+                banner.innerHTML = `<span>💡</span><span>Kurang tepat! Kunci jawaban yang benar adalah (${abcd[item.ans]}).</span>`;
+            }
+        } else {
+            banner.className = 'feedback-banner';
+            banner.innerHTML = '';
+        }
+
+        document.getElementById('btn-prev').disabled = currentIdx === 0;
+        const nextBtn = document.getElementById('btn-next');
+        nextBtn.textContent = currentIdx === activeSet.length - 1 ? 'Selesai & Lihat Skor 🏆' : 'Selanjutnya →';
+
+        refreshHUD();
+    }
+
+    function pickOption(idx) {
+        if (answers[currentIdx] !== null) return;
+        answers[currentIdx] = idx;
+        renderCurrent();
+    }
+
+    function goPrev() {
+        if (currentIdx > 0) {
+            currentIdx--;
+            renderCurrent();
+        }
+    }
+
+    function goNext() {
+        if (currentIdx < activeSet.length - 1) {
+            currentIdx++;
+            renderCurrent();
+        } else {
+            finishQuiz();
+        }
+    }
+
+    function finishQuiz() {
+        let ok = 0, no = 0;
+        answers.forEach((val, i) => {
+            val === activeSet[i].ans ? ok++ : no++;
+        });
+
+        const total = activeSet.length;
+        const score = Math.round((ok / total) * 100);
+
+        document.getElementById('res-score').textContent = score;
+        document.getElementById('sum-total').textContent = total;
+        document.getElementById('sum-ok').textContent = ok;
+        document.getElementById('sum-no').textContent = no;
+
+        let pred = "Terus Semangat Belajar! 💪";
+        if (score >= 90) pred = "Luar Biasa! Penguasaan Materi Josjis! 🌟";
+        else if (score >= 75) pred = "Bagus Sekali! Sudah Memahami Materi 👍";
+        else if (score >= 60) pred = "Cukup Baik, Tingkatkan Lagi! 📚";
+
+        document.getElementById('res-predicate').textContent = pred;
+
+        const skipped = answers.filter(a => a === null).length;
+        document.getElementById('res-desc').textContent = skipped > 0
+            ? `Catatan: Ada ${skipped} soal yang terlewat dan otomatis dihitung salah.`
+            : `Semua ${total} soal berhasil kamu selesaikan!`;
+
+        switchScreen('screen-result');
+    }
+
+    function reviewAnswers() {
+        currentIdx = 0;
+        renderCurrent();
+        switchScreen('screen-quiz');
+    }
+
+    function backHome() {
+        switchScreen('screen-start');
+    }
+</script>
+
+</body>
+</html>
