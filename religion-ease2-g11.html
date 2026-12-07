@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal PAI Kelas XI - Semester 1</title>
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --primary-light: #f0fdfa;
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #16a34a;
+            --success-bg: #dcfce7;
+            --danger: #dc2626;
+            --danger-bg: #fee2e2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            padding: 32px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        /* Header & Progress */
+        .quiz-header {
+            margin-bottom: 24px;
+        }
+
+        .meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(15, 118, 110, 0.2);
+        }
+
+        .badge-cog {
+            background: #f1f5f9;
+            color: #475569;
+            border-color: #cbd5e1;
+        }
+
+        .progress-wrapper {
+            width: 100%;
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+            font-weight: 500;
+        }
+
+        /* Question Area */
+        .question-text {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            white-space: pre-line;
+        }
+
+        /* Options */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            width: 100%;
+            text-align: left;
+            padding: 16px;
+            background: #ffffff;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 700;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+
+        .option-btn:hover:not(:disabled) .option-letter {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Feedback States */
+        .option-btn.correct {
+            border-color: var(--success);
+            background: var(--success-bg);
+            color: #14532d;
+        }
+
+        .option-btn.correct .option-letter {
+            background: var(--success);
+            color: #ffffff;
+        }
+
+        .option-btn.wrong {
+            border-color: var(--danger);
+            background: var(--danger-bg);
+            color: #7f1d1d;
+        }
+
+        .option-btn.wrong .option-letter {
+            background: var(--danger);
+            color: #ffffff;
+        }
+
+        /* Feedback Alert Box */
+        .feedback-box {
+            margin-top: 20px;
+            padding: 14px 18px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feedback-box.show {
+            display: flex;
+        }
+
+        .feedback-box.correct {
+            background: var(--success-bg);
+            color: #15803d;
+            border: 1px solid #86efac;
+        }
+
+        .feedback-box.wrong {
+            background: var(--danger-bg);
+            color: #b91c1c;
+            border: 1px solid #fca5a5;
+        }
+
+        /* Controls */
+        .controls {
+            margin-top: 28px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background: var(--primary-hover);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #f1f5f9;
+            color: #475569;
+        }
+
+        .btn-secondary:hover {
+            background: #e2e8f0;
+        }
+
+        /* Start & Result Screens */
+        .screen {
+            display: none;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .welcome-title {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .welcome-subtitle {
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .chapter-list {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+        }
+
+        .chapter-list h3 {
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .chapter-list ul {
+            list-style-position: inside;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .filter-group {
+            margin-bottom: 24px;
+        }
+
+        .filter-group label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            background: white;
+            color: var(--text-main);
+        }
+
+        /* Score Display */
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            border: 6px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .score-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 28px;
+            text-align: center;
+        }
+
+        .result-box {
+            padding: 16px;
+            border-radius: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+        }
+
+        .result-box strong {
+            display: block;
+            font-size: 1.5rem;
+        }
+
+        .result-box span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Question Navigator Modal/Drawer */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+            gap: 6px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .nav-dot {
+            height: 36px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .nav-dot.active {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+            color: var(--primary);
+        }
+
+        .nav-dot.answered-correct {
+            background: var(--success);
+            color: white;
+            border-color: var(--success);
+        }
+
+        .nav-dot.answered-wrong {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px;
+            }
+            .question-text {
+                font-size: 1rem;
+            }
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- START SCREEN -->
+    <div id="start-screen" class="card screen active">
+        <h1 class="welcome-title">Latihan Soal PAI Kelas XI</h1>
+        <p class="welcome-subtitle">Semester 1 • 40 Soal Pilihan Ganda (C1 – C5) • Koreksi Langsung</p>
+
+        <div class="chapter-list">
+            <h3>Cakupan Materi (Bab 1 – 5):</h3>
+            <ul>
+                <li><strong>Bab 1:</strong> Berpikir Kritis dan Semangat Mencintai IPTEK (Soal 1–8)</li>
+                <li><strong>Bab 2:</strong> Bukti Beriman / Syu'abul Iman (Soal 9–16)</li>
+                <li><strong>Bab 3:</strong> Menghindari Perkelahian, Miras, dan Narkoba (Soal 17–24)</li>
+                <li><strong>Bab 4:</strong> Dakwah, Khutbah, dan Tablig (Soal 25–32)</li>
+                <li><strong>Bab 5:</strong> Meneladani Ulama Indonesia yang Mendunia (Soal 33–40)</li>
+            </ul>
+        </div>
+
+        <div class="filter-group">
+            <label for="chapter-select">Pilih Mode Latihan:</label>
+            <select id="chapter-select">
+                <option value="all">Semua Bab (40 Soal Lengkap)</option>
+                <option value="1">Bab 1 – Berpikir Kritis & IPTEK (8 Soal)</option>
+                <option value="2">Bab 2 – Bukti Beriman / Cabang Iman (8 Soal)</option>
+                <option value="3">Bab 3 – Kenakalan Remaja, Miras & Narkoba (8 Soal)</option>
+                <option value="4">Bab 4 – Dakwah, Khutbah & Tablig (8 Soal)</option>
+                <option value="5">Bab 5 – Ulama Indonesia yang Mendunia (8 Soal)</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="startQuiz()">Mulai Latihan Sekarang</button>
+    </div>
+
+    <!-- QUIZ SCREEN -->
+    <div id="quiz-screen" class="card screen">
+        <div class="quiz-header">
+            <div class="meta-top">
+                <span id="chapter-badge" class="badge">BAB 1</span>
+                <span id="cog-badge" class="badge badge-cog">C1 – Mengingat</span>
+            </div>
+            <div class="progress-wrapper">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+            <div class="stats-bar">
+                <span id="question-counter">Soal 1 dari 40</span>
+                <span id="live-score">Benar: 0 | Salah: 0</span>
+            </div>
+        </div>
+
+        <div id="question-text" class="question-text">Memuat soal...</div>
+
+        <div id="options-list" class="options-list"></div>
+
+        <div id="feedback-box" class="feedback-box"></div>
+
+        <div class="controls">
+            <button id="prev-btn" class="btn btn-secondary" onclick="prevQuestion()">← Sebelumnya</button>
+            <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()">Selanjutnya →</button>
+        </div>
+
+        <div id="nav-grid" class="nav-grid"></div>
+    </div>
+
+    <!-- RESULT SCREEN -->
+    <div id="result-screen" class="card screen" style="text-align: center;">
+        <h2 class="welcome-title">Hasil Latihan PAI</h2>
+        <p class="welcome-subtitle" id="result-subtitle">Kamu telah menyelesaikan seluruh soal latihan.</p>
+
+        <div class="score-circle">
+            <span class="score-number" id="final-score">0</span>
+            <span class="score-label">NILAI AKHIR</span>
+        </div>
+
+        <div class="result-grid">
+            <div class="result-box">
+                <strong id="res-total" style="color: var(--text-main);">40</strong>
+                <span>Total Soal</span>
+            </div>
+            <div class="result-box">
+                <strong id="res-correct" style="color: var(--success);">0</strong>
+                <span>Jawaban Benar</span>
+            </div>
+            <div class="result-box">
+                <strong id="res-wrong" style="color: var(--danger);">0</strong>
+                <span>Jawaban Salah</span>
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-secondary" onclick="reviewQuiz()">Lihat Kembali Jawaban</button>
+            <button class="btn btn-primary" onclick="resetToHome()">Pilih Bab / Ulangi</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const allQuestions = [
+        // BAB 1
+        {
+            id: 1, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C1 – Mengingat",
+            q: "Dalam Q.S. Ali 'Imran/3:190–191, istilah ulil albab merujuk kepada orang-orang yang memiliki karakteristik ....",
+            options: [
+                "Menguasai ilmu dunia tanpa memperhatikan kehidupan akhirat.",
+                "Menggunakan akal dan senantiasa mengingat kebesaran Allah.",
+                "Mengutamakan ibadah tanpa mempelajari fenomena alam sekitar.",
+                "Memiliki kecerdasan tinggi untuk memperoleh kedudukan sosial."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 2, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C2 – Memahami",
+            q: "Q.S. Ali 'Imran/3:190–191 menjelaskan bahwa penciptaan langit dan bumi serta pergantian malam dan siang merupakan tanda kebesaran Allah. Kandungan utama ayat tersebut adalah ....",
+            options: [
+                "Manusia harus menghindari pengamatan terhadap fenomena alam.",
+                "Alam semesta tercipta melalui proses tanpa tujuan tertentu.",
+                "Manusia cukup berzikir tanpa mengembangkan kemampuan berpikir.",
+                "Manusia perlu berpikir dan mengingat Allah secara bersamaan."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 3, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C2 – Memahami",
+            q: "Q.S. Ar-Rahman/55:33 menjelaskan tantangan kepada jin dan manusia untuk menembus penjuru langit dan bumi dengan sulṭān. Pemahaman yang paling tepat terhadap ayat tersebut adalah ....",
+            options: [
+                "Manusia didorong mengembangkan kemampuan dengan ilmu dan kekuatan.",
+                "Manusia memiliki kekuasaan mutlak terhadap seluruh alam semesta.",
+                "Perjalanan ke luar angkasa merupakan kewajiban setiap manusia.",
+                "Penguasaan teknologi menjadikan manusia setara dengan Sang Pencipta."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 4, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C3 – Menerapkan",
+            q: "Seorang siswa membaca artikel mengenai penemuan ilmiah yang menyatakan bahwa suatu fenomena astronomi telah berhasil dijelaskan. Ia kemudian memeriksa sumber penelitian, membandingkan data, dan mempelajari penjelasan ilmiahnya. Sikap tersebut mencerminkan ....",
+            options: [
+                "Taklid terhadap pendapat ilmuwan tanpa mempertanyakan kebenarannya.",
+                "Penolakan terhadap informasi yang belum dikenal sebelumnya.",
+                "Penerapan sikap kritis dalam mempelajari ilmu pengetahuan.",
+                "Pengutamaan pendapat pribadi dibandingkan bukti penelitian."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 5, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C3 – Menerapkan",
+            q: "Seorang pelajar memiliki kemampuan membuat aplikasi digital. Ia kemudian mengembangkan aplikasi untuk membantu teman-temannya mempelajari Al-Qur'an dan ilmu pengetahuan. Tindakan tersebut menunjukkan ....",
+            options: [
+                "Penggunaan teknologi untuk memperoleh popularitas pribadi.",
+                "Pengembangan IPTEK yang memberikan manfaat bagi masyarakat.",
+                "Pemanfaatan kemampuan digital tanpa mempertimbangkan tanggung jawab.",
+                "Pemisahan ilmu pengetahuan dari nilai-nilai keagamaan."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 6, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C4 – Menganalisis",
+            q: "Seorang ilmuwan mempelajari keteraturan orbit planet, hukum gravitasi, dan struktur galaksi. Setelah melakukan penelitian, ia semakin menyadari keteraturan alam semesta dan kebesaran Allah. Hubungan berpikir kritis dengan keimanan yang ditunjukkan adalah ....",
+            options: [
+                "Penelitian ilmiah menggantikan kebutuhan manusia untuk beribadah.",
+                "Pengetahuan alam membuktikan manusia mampu mengendalikan ciptaan Allah.",
+                "Keimanan mengharuskan manusia menerima seluruh teori tanpa pengujian.",
+                "Pengkajian ciptaan Allah dapat memperkuat kesadaran terhadap kebesaran-Nya."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 7, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C4 – Menganalisis",
+            q: "Perkembangan teknologi memungkinkan manusia mengamati objek astronomi yang sangat jauh. Kemajuan tersebut menunjukkan bahwa manusia mampu memperluas pengetahuannya melalui penelitian. Jika dikaitkan dengan Q.S. Ar-Rahman/55:33, pesan yang paling sesuai adalah ....",
+            options: [
+                "Kemampuan manusia berkembang melalui ilmu dengan tetap bergantung kepada Allah.",
+                "Kemajuan teknologi menjadikan seluruh keterbatasan manusia tidak lagi berlaku.",
+                "Pengetahuan tentang alam membuktikan bahwa manusia memiliki kekuasaan mutlak.",
+                "Pengembangan teknologi tidak membutuhkan pertimbangan moral dan keagamaan."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 8, bab: 1, babTitle: "BAB 1 – Berpikir Kritis & IPTEK", cog: "C5 – Mengevaluasi",
+            q: "Sebuah perusahaan mengembangkan teknologi kecerdasan buatan untuk pendidikan. Namun, sistem tersebut mengambil data pribadi siswa tanpa persetujuan dan menggunakannya untuk kepentingan komersial. Berdasarkan ajaran Islam, penilaian paling tepat terhadap tindakan perusahaan adalah ....",
+            options: [
+                "Dibenarkan karena inovasi teknologi selalu memberikan manfaat sosial.",
+                "Dibenarkan selama perusahaan berhasil meningkatkan kualitas pendidikan.",
+                "Tidak tepat karena mengabaikan privasi dan tanggung jawab manusia.",
+                "Tidak bermasalah selama teknologi tersebut dikembangkan oleh ilmuwan."
+            ],
+            answer: 2 // C
+        },
+
+        // BAB 2
+        {
+            id: 9, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C1 – Mengingat",
+            q: "Cabang iman atau Syu'abul Iman merupakan konsep yang menjelaskan bahwa keimanan seseorang diwujudkan melalui ....",
+            options: [
+                "Keyakinan pribadi yang tidak berkaitan dengan perilaku manusia.",
+                "Aktivitas ibadah ritual tanpa keterlibatan kehidupan bermasyarakat.",
+                "Kemampuan intelektual dan pencapaian dalam bidang pendidikan.",
+                "Keyakinan hati, perkataan lisan, dan perbuatan anggota badan."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 10, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C2 – Memahami",
+            q: "Q.S. Ibrahim/14:7 menjelaskan bahwa Allah akan menambah nikmat kepada orang-orang yang bersyukur. Makna syukur yang paling tepat adalah ....",
+            options: [
+                "Mengakui nikmat Allah dan menggunakannya untuk kebaikan.",
+                "Menyimpan seluruh nikmat agar tidak dimanfaatkan orang lain.",
+                "Mengucapkan pujian kepada Allah tanpa mengubah perilaku.",
+                "Menganggap keberhasilan sepenuhnya berasal dari kemampuan pribadi."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 11, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C2 – Memahami",
+            q: "Dalam hadis riwayat Bukhari dan Muslim, Rasulullah saw. mengajarkan agar orang yang beriman kepada Allah dan hari akhir berkata baik atau diam. Pesan utama hadis tersebut adalah ....",
+            options: [
+                "Seseorang sebaiknya menghindari seluruh bentuk komunikasi sosial.",
+                "Setiap perkataan harus disampaikan tanpa mempertimbangkan situasi.",
+                "Ucapan perlu dijaga agar tidak menimbulkan keburukan.",
+                "Diam merupakan kewajiban ketika menghadapi seluruh permasalahan."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 12, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C3 – Menerapkan",
+            q: "Raka meminjam buku milik temannya dan berjanji mengembalikannya pada hari Jumat. Meskipun sedang sibuk, ia tetap mengembalikan buku tersebut sesuai kesepakatan. Perilaku Raka mencerminkan cabang iman berupa ....",
+            options: [
+                "Menutupi kekurangan yang dimiliki oleh orang lain.",
+                "Memenuhi janji sebagai bentuk tanggung jawab pribadi.",
+                "Mensyukuri nikmat melalui penggunaan harta secara bijaksana.",
+                "Memelihara lisan dengan menghindari perkataan yang buruk."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 13, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C3 – Menerapkan",
+            q: "Dalam sebuah diskusi kelas, seorang siswa mengetahui bahwa temannya pernah melakukan kesalahan pribadi. Ketika siswa lain mulai membicarakan kesalahan tersebut, ia memilih tidak menyebarkannya. Tindakan tersebut terutama mencerminkan ....",
+            options: [
+                "Memenuhi janji yang telah disepakati bersama sebelumnya.",
+                "Mensyukuri nikmat melalui kegiatan belajar secara konsisten.",
+                "Menghindari kewajiban untuk menyelesaikan masalah antarteman.",
+                "Menutupi aib orang lain dengan tetap menjaga kehormatan."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 14, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C4 – Menganalisis",
+            q: "Perhatikan beberapa perilaku berikut:\n1. Mengembalikan barang sesuai kesepakatan.\n2. Menggunakan kemampuan untuk membantu masyarakat.\n3. Menghindari pembicaraan buruk tentang orang lain.\n4. Menjaga rahasia pribadi yang dipercayakan teman.\n\nAnalisis yang tepat mengenai keterkaitan perilaku tersebut dengan cabang iman adalah ....",
+            options: [
+                "Seluruh perilaku mencerminkan keimanan melalui tindakan nyata.",
+                "Hanya perilaku pertama yang berkaitan dengan kualitas keimanan.",
+                "Perilaku kedua dan ketiga tidak memiliki hubungan dengan iman.",
+                "Seluruh perilaku hanya mencerminkan kepatuhan terhadap norma sosial."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 15, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C4 – Menganalisis",
+            q: "Seorang siswa mengunggah foto temannya yang sedang mengalami kegagalan dalam suatu kegiatan. Ia menambahkan komentar yang merendahkan sehingga unggahan tersebut tersebar luas. Dampak utama pelanggaran memelihara lisan dalam kasus tersebut adalah ....",
+            options: [
+                "Meningkatkan kepedulian masyarakat terhadap kondisi pendidikan.",
+                "Memperluas kesempatan siswa untuk memperoleh dukungan sosial.",
+                "Merusak kehormatan seseorang dan memicu konflik sosial.",
+                "Meningkatkan kesadaran masyarakat mengenai penggunaan teknologi."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 16, bab: 2, babTitle: "BAB 2 – Bukti Beriman (Syu'abul Iman)", cog: "C5 – Mengevaluasi",
+            q: "Seorang siswa mengetahui bahwa temannya melakukan pelanggaran serius yang dapat membahayakan siswa lain. Temannya meminta agar kejadian tersebut dirahasiakan dengan alasan menjaga aib. Sikap yang paling tepat berdasarkan ajaran Islam adalah ....",
+            options: [
+                "Menyebarkan kejadian tersebut kepada seluruh teman sekelas.",
+                "Mengabaikan kejadian tersebut demi menjaga hubungan pertemanan.",
+                "Menyimpan informasi tersebut tanpa mempertimbangkan keselamatan pihak lain.",
+                "Melaporkannya kepada pihak berwenang secara bertanggung jawab."
+            ],
+            answer: 3 // D
+        },
+
+        // BAB 3
+        {
+            id: 17, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C1 – Mengingat",
+            q: "Dalam ajaran Islam, istilah khamr merujuk kepada ....",
+            options: [
+                "Seluruh jenis makanan yang memiliki kandungan gula tinggi.",
+                "Segala sesuatu yang memabukkan dan menghilangkan kesadaran akal.",
+                "Seluruh obat yang digunakan dalam pelayanan kesehatan masyarakat.",
+                "Berbagai minuman yang memiliki rasa pahit dan tidak menyegarkan."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 18, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C2 – Memahami",
+            q: "Kenakalan remaja dapat terjadi karena berbagai faktor yang saling berhubungan. Pernyataan yang paling tepat mengenai penyebab kenakalan remaja adalah ....",
+            options: [
+                "Seluruh kenakalan remaja berasal dari pengaruh lingkungan keluarga.",
+                "Perilaku menyimpang hanya disebabkan oleh rendahnya kemampuan akademik.",
+                "Kenakalan remaja dapat dipengaruhi faktor individu dan lingkungan sosial.",
+                "Perkembangan teknologi selalu menjadi penyebab utama kenakalan remaja."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 19, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C2 – Memahami",
+            q: "Q.S. Al-Ma'idah/5:90–91 menjelaskan larangan khamr dan perjudian. Salah satu alasan utama larangan tersebut adalah ....",
+            options: [
+                "Khamr dan perjudian dapat menimbulkan permusuhan serta melalaikan ibadah.",
+                "Khamr dan perjudian hanya memberikan dampak negatif bagi perekonomian.",
+                "Khamr dan perjudian menghambat perkembangan seluruh bidang teknologi.",
+                "Khamr dan perjudian menyebabkan manusia kehilangan seluruh kemampuan berpikir."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 20, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C3 – Menerapkan",
+            q: "Sekelompok siswa sengaja mengintimidasi seorang teman karena perbedaan pendapat. Mereka juga menyebarkan ejekan melalui grup percakapan kelas. Bentuk kenakalan remaja yang paling tepat untuk kasus tersebut adalah ....",
+            options: [
+                "Persaingan akademik yang tidak berjalan sesuai ketentuan sekolah.",
+                "Pelanggaran administratif akibat ketidakhadiran dalam kegiatan pembelajaran.",
+                "Konflik akademik yang muncul akibat perbedaan hasil penilaian.",
+                "Perundungan yang dilakukan secara langsung dan melalui media digital."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 21, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C3 – Menerapkan",
+            q: "Seorang siswa mengetahui bahwa kelompok pertemanannya sering mengajak anggota lain terlibat dalam perkelahian. Ia ingin menghindari pengaruh tersebut tanpa memperburuk keadaan. Tindakan paling tepat adalah ....",
+            options: [
+                "Mengikuti kelompok tersebut agar tetap diterima dalam pergaulan.",
+                "Menolak ajakan tersebut dan mencari lingkungan pertemanan positif.",
+                "Membalas provokasi kelompok tersebut dengan tindakan yang lebih keras.",
+                "Membiarkan konflik berkembang tanpa berusaha mencari bantuan."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 22, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C4 – Menganalisis",
+            q: "Seorang siswa mulai sering membolos setelah bergabung dengan kelompok pertemanan yang menganggap sekolah tidak penting. Di rumah, komunikasi dengan orang tuanya juga sangat terbatas. Analisis penyebab yang paling tepat adalah ....",
+            options: [
+                "Perilaku tersebut sepenuhnya disebabkan oleh kesulitan memahami pelajaran.",
+                "Permasalahan tersebut hanya muncul akibat kebijakan sekolah yang kurang tegas.",
+                "Perilaku tersebut dipengaruhi pergaulan dan kurangnya komunikasi keluarga.",
+                "Permasalahan tersebut terjadi karena perkembangan teknologi pendidikan modern."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 23, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C4 – Menganalisis",
+            q: "Penyalahgunaan minuman keras dan narkoba dapat memengaruhi berbagai aspek kehidupan seseorang. Hubungan dampak yang paling tepat adalah ....",
+            options: [
+                "Gangguan kesehatan dapat memengaruhi pendidikan dan hubungan sosial.",
+                "Penurunan prestasi akademik selalu meningkatkan kemampuan pengendalian diri.",
+                "Ketergantungan zat hanya berdampak pada kondisi ekonomi seseorang.",
+                "Gangguan sosial tidak memiliki hubungan dengan kondisi kesehatan individu."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 24, bab: 3, babTitle: "BAB 3 – Menghindari Perkelahian, Miras & Narkoba", cog: "C5 – Mengevaluasi",
+            q: "Dalam suatu pergaulan, seorang siswa ditawari zat terlarang oleh teman dekatnya. Temannya beralasan bahwa mencoba sekali tidak akan menimbulkan masalah. Keputusan yang paling tepat adalah ....",
+            options: [
+                "Menerima tawaran tersebut agar tidak kehilangan hubungan pertemanan.",
+                "Mencoba dalam jumlah kecil untuk mengetahui pengaruh zat tersebut.",
+                "Menyimpan tawaran tersebut dan mempertimbangkannya pada kesempatan lain.",
+                "Menolak tawaran tersebut dan menghindari situasi yang membahayakan."
+            ],
+            answer: 3 // D
+        },
+
+        // BAB 4
+        {
+            id: 25, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C1 – Mengingat",
+            q: "Kegiatan menyampaikan ajaran Islam kepada orang lain agar diketahui dan dipahami disebut ....",
+            options: [
+                "Khutbah sebagai penyampaian nasihat dengan ketentuan tertentu.",
+                "Dakwah sebagai kegiatan mengajak manusia menuju kebaikan.",
+                "Tablig sebagai kegiatan menyampaikan ajaran dan pesan Islam.",
+                "Ijtihad sebagai usaha menetapkan hukum berdasarkan sumber Islam."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 26, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C2 – Memahami",
+            q: "Islam mengajarkan penyebaran ajaran agama melalui berbagai media. Pernyataan yang paling tepat mengenai media dakwah adalah ....",
+            options: [
+                "Dakwah hanya dapat dilaksanakan melalui kegiatan ceramah keagamaan.",
+                "Dakwah dapat menggunakan pendidikan, tulisan, dan media digital.",
+                "Dakwah harus dilakukan melalui lembaga keagamaan secara formal.",
+                "Dakwah hanya ditujukan kepada masyarakat yang telah memahami agama."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 27, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C2 – Memahami",
+            q: "Perbedaan mendasar antara dakwah, khutbah, dan tablig terletak pada ....",
+            options: [
+                "Identitas agama yang dianut oleh orang yang menyampaikan pesan.",
+                "Jumlah peserta yang menghadiri kegiatan penyampaian ajaran Islam.",
+                "Lokasi pelaksanaan kegiatan dan fasilitas yang digunakan penyelenggara.",
+                "Tujuan, karakteristik, dan ketentuan dalam penyampaian ajaran Islam."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 28, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C3 – Menerapkan",
+            q: "Seorang khatib menyampaikan nasihat keagamaan kepada jamaah dalam pelaksanaan salat Jumat sesuai ketentuan yang berlaku. Kegiatan tersebut termasuk ....",
+            options: [
+                "Khutbah karena dilaksanakan dengan ketentuan khusus.",
+                "Dakwah karena bertujuan mengajak manusia kepada kebaikan.",
+                "Tablig karena menyampaikan ajaran kepada masyarakat luas.",
+                "Ijtihad karena melibatkan pemahaman terhadap hukum agama."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 29, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C3 – Menerapkan",
+            q: "Seorang siswa ingin mengajak teman-temannya membiasakan salat tepat waktu. Ia menyampaikan ajakan tersebut melalui percakapan yang santun dan memberikan contoh perilaku yang baik. Metode yang paling sesuai dengan Q.S. An-Nahl/16:125 adalah ....",
+            options: [
+                "Mujadalah dengan memperdebatkan kesalahan teman secara terbuka.",
+                "Mau'izah Hasanah dengan memberikan nasihat secara baik.",
+                "Bil Hikmah dengan menyampaikan ancaman kepada seluruh teman.",
+                "Tablig dengan menyampaikan informasi tanpa memperhatikan keadaan sasaran."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 30, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C4 – Menganalisis",
+            q: "Seorang pendakwah diundang untuk menyampaikan materi kepada remaja yang sedang mengalami tekanan pergaulan. Ia memilih menggunakan diskusi interaktif dan contoh kehidupan sehari-hari daripada ceramah yang terlalu teoritis. Analisis yang tepat terhadap metode tersebut adalah ....",
+            options: [
+                "Metode tersebut kurang tepat karena dakwah harus menggunakan ceramah.",
+                "Metode tersebut tidak sesuai karena remaja belum mampu berdiskusi.",
+                "Metode tersebut tepat karena disesuaikan dengan kondisi sasaran dakwah.",
+                "Metode tersebut salah karena dakwah harus menggunakan bahasa formal."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 31, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C4 – Menganalisis",
+            q: "Seorang ustaz menyampaikan materi tentang kejujuran kepada masyarakat melalui ceramah di masjid. Dalam kegiatan tersebut, ia menggunakan Al-Qur'an sebagai sumber utama materi. Identifikasi unsur dakwah yang tepat adalah ....",
+            options: [
+                "Ustaz sebagai da'i, masyarakat sebagai mad'u, dan kejujuran sebagai maddah.",
+                "Ustaz sebagai mad'u, masyarakat sebagai da'i, dan ceramah sebagai maddah.",
+                "Al-Qur'an sebagai da'i, ustaz sebagai wasilah, dan masyarakat sebagai maddah.",
+                "Masyarakat sebagai maddah, kejujuran sebagai da'i, dan masjid sebagai uslub."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 32, bab: 4, babTitle: "BAB 4 – Dakwah, Khutbah & Tablig", cog: "C5 – Mengevaluasi",
+            q: "Dalam sebuah kegiatan dakwah, seorang penceramah menyampaikan ajaran agama dengan menggunakan kata-kata yang menghina kelompok lain. Ia beralasan bahwa cara tersebut diperlukan agar masyarakat memahami kebenaran. Penilaian paling tepat adalah ....",
+            options: [
+                "Tepat karena ketegasan dalam berdakwah harus disertai penghinaan.",
+                "Tepat selama materi yang disampaikan memiliki dasar keagamaan.",
+                "Kurang tepat hanya apabila jamaah tidak menerima seluruh materi.",
+                "Tidak tepat karena bertentangan dengan prinsip dakwah yang santun."
+            ],
+            answer: 3 // D
+        },
+
+        // BAB 5
+        {
+            id: 33, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C1 – Mengingat",
+            q: "Ulama Nusantara yang dikenal sebagai tokoh tasawuf dan sastrawan Melayu melalui karya-karya yang membahas pemikiran sufistik adalah ....",
+            options: [
+                "Syekh Syamsuddin Al-Sumatrani.",
+                "Nuruddin bin Ali Ar-Raniri.",
+                "Hamzah Al-Fansuri.",
+                "Syekh Abdurauf Al-Singkili."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 34, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C2 – Memahami",
+            q: "Syekh Syamsuddin Al-Sumatrani dan Nuruddin bin Ali Ar-Raniri merupakan dua ulama yang memiliki pengaruh dalam perkembangan pemikiran Islam di Kesultanan Aceh. Perbedaan pemikiran keduanya terutama berkaitan dengan ....",
+            options: [
+                "Perdebatan pemikiran tasawuf mengenai konsep wujudiyah.",
+                "Persaingan pengembangan pendidikan Islam melalui pesantren.",
+                "Perbedaan pandangan mengenai perdagangan antarkerajaan Nusantara.",
+                "Perselisihan mengenai penggunaan bahasa Melayu dalam sastra."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 35, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C2 – Memahami",
+            q: "Syekh Abdurauf bin Ali Al-Singkili dikenal sebagai ulama yang berkontribusi dalam bidang tafsir dan tasawuf. Salah satu karya pentingnya adalah Tarjuman al-Mustafid. Karya tersebut menunjukkan kontribusinya dalam ....",
+            options: [
+                "Mengembangkan sastra Melayu melalui puisi bertema ketuhanan.",
+                "Menyusun kitab sejarah kerajaan Islam di wilayah Aceh.",
+                "Mengembangkan pemikiran tasawuf melalui penolakan ajaran wujudiyah.",
+                "Menyebarkan pemahaman Al-Qur'an melalui karya tafsir berbahasa Melayu."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 36, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C2 – Memahami",
+            q: "Perhatikan pasangan ulama dan kontribusinya berikut:\n1. Syaikh Yusuf Al-Makasari: penyebaran Islam dan perjuangan melawan kolonialisme.\n2. Abdus Samad al-Palimbani: pengembangan pemikiran tasawuf melalui karya keislaman.\n3. Nawawi al-Bantani: pengembangan ilmu agama melalui penulisan kitab.\n4. Kiai Sholeh Darat: pengembangan pemahaman Islam melalui karya berbahasa Jawa.\n\nKesimpulan yang paling tepat adalah ....",
+            options: [
+                "Keempat ulama hanya berkontribusi dalam bidang perjuangan politik.",
+                "Keempat ulama memiliki kontribusi dalam pengembangan keilmuan Islam.",
+                "Keempat ulama mengembangkan ajaran Islam melalui lembaga pendidikan formal.",
+                "Keempat ulama menghasilkan karya yang hanya membahas ilmu tasawuf."
+            ],
+            answer: 1 // B
+        },
+        {
+            id: 37, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C3 – Menerapkan",
+            q: "Seorang siswa memiliki kesempatan mengikuti program pendidikan di luar negeri. Ia harus beradaptasi dengan lingkungan baru, menghadapi kesulitan belajar, dan tetap mempertahankan komitmen terhadap pendidikan. Keteladanan ulama yang paling relevan untuk diterapkan adalah ....",
+            options: [
+                "Menjauhi lingkungan baru agar tidak menghadapi perbedaan budaya.",
+                "Mengutamakan pengakuan masyarakat dibandingkan kualitas keilmuan.",
+                "Bersungguh-sungguh menuntut ilmu dan menjaga konsistensi perjuangan.",
+                "Menghindari tantangan pendidikan demi mempertahankan kenyamanan pribadi."
+            ],
+            answer: 2 // C
+        },
+        {
+            id: 38, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C3 – Menerapkan",
+            q: "Kiai Sholeh Darat dikenal mengembangkan pemahaman ajaran Islam melalui karya berbahasa Jawa agar lebih mudah dipahami masyarakat. Jika seorang siswa ingin meneladani perjuangan tersebut, tindakan yang paling sesuai adalah ....",
+            options: [
+                "Mengembangkan media pembelajaran agama dengan bahasa yang mudah dipahami.",
+                "Membatasi akses ilmu agama hanya kepada kalangan yang berpendidikan tinggi.",
+                "Menghindari perkembangan teknologi dalam kegiatan penyebaran ilmu agama.",
+                "Menggunakan istilah asing agar materi terlihat lebih ilmiah dan modern."
+            ],
+            answer: 0 // A
+        },
+        {
+            id: 39, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C4 – Menganalisis",
+            q: "Karya-karya para ulama Nusantara seperti Tarjuman al-Mustafid karya Syekh Abdurauf Al-Singkili, Tafsir Marah Labid karya Nawawi al-Bantani, dan karya-karya Kiai Sholeh Darat memberikan kontribusi dalam perkembangan keilmuan Islam. Analisis yang paling tepat mengenai pengaruh karya tersebut adalah ....",
+            options: [
+                "Membatasi penyebaran ilmu Islam hanya kepada masyarakat wilayah asal penulis.",
+                "Menggantikan seluruh tradisi pengajaran lisan dalam lembaga pendidikan Islam.",
+                "Menjadikan perkembangan ilmu agama terlepas dari kondisi masyarakat setempat.",
+                "Memperluas akses pemahaman agama melalui karya yang sesuai konteks pembaca."
+            ],
+            answer: 3 // D
+        },
+        {
+            id: 40, bab: 5, babTitle: "BAB 5 – Ulama Indonesia yang Mendunia", cog: "C5 – Mengevaluasi",
+            q: "Pada era modern, generasi muda menghadapi tantangan berupa penyebaran informasi keagamaan yang tidak terverifikasi melalui media sosial. Berdasarkan keteladanan delapan ulama Nusantara yang dipelajari, pendekatan yang paling tepat untuk menghadapi kondisi tersebut adalah ....",
+            options: [
+                "Menolak seluruh informasi keagamaan yang disampaikan melalui teknologi digital.",
+                "Mengembangkan literasi keagamaan dengan merujuk karya dan otoritas keilmuan.",
+                "Mengutamakan informasi populer dibandingkan sumber keilmuan yang dapat dipertanggungjawabkan.",
+                "Membatasi pembelajaran agama pada tradisi lisan tanpa menggunakan sumber tertulis."
+            ],
+            answer: 1 // B
+        }
+    ];
+
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = []; // stores selected index or null
+    const letters = ["A", "B", "C", "D"];
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function startQuiz() {
+        const selectedBab = document.getElementById('chapter-select').value;
+        if (selectedBab === 'all') {
+            activeQuestions = [...allQuestions];
+        } else {
+            activeQuestions = allQuestions.filter(q => q.bab === parseInt(selectedBab));
+        }
+        currentIndex = 0;
+        userAnswers = new Array(activeQuestions.length).fill(null);
+        buildNavigator();
+        renderQuestion();
+        showScreen('quiz-screen');
+    }
+
+    function buildNavigator() {
+        const navGrid = document.getElementById('nav-grid');
+        navGrid.innerHTML = '';
+        activeQuestions.forEach((q, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'nav-dot';
+            btn.textContent = q.id;
+            btn.onclick = () => {
+                currentIndex = idx;
+                renderQuestion();
+            };
+            navGrid.appendChild(btn);
+        });
+    }
+
+    function updateNavigator() {
+        const dots = document.querySelectorAll('.nav-dot');
+        dots.forEach((dot, idx) => {
+            dot.className = 'nav-dot';
+            if (idx === currentIndex) dot.classList.add('active');
+            if (userAnswers[idx] !== null) {
+                if (userAnswers[idx] === activeQuestions[idx].answer) {
+                    dot.classList.add('answered-correct');
+                } else {
+                    dot.classList.add('answered-wrong');
+                }
+            }
+        });
+    }
+
+    function updateStats() {
+        let correctCount = 0;
+        let wrongCount = 0;
+        userAnswers.forEach((ans, idx) => {
+            if (ans !== null) {
+                if (ans === activeQuestions[idx].answer) correctCount++;
+                else wrongCount++;
+            }
+        });
+        document.getElementById('live-score').textContent = `Benar: ${correctCount} | Salah: ${wrongCount}`;
+        const progress = ((currentIndex + 1) / activeQuestions.length) * 100;
+        document.getElementById('progress-bar').style.width = `${progress}%`;
+    }
+
+    function renderQuestion() {
+        const q = activeQuestions[currentIndex];
+        const selected = userAnswers[currentIndex];
+
+        document.getElementById('chapter-badge').textContent = q.babTitle;
+        document.getElementById('cog-badge').textContent = q.cog;
+        document.getElementById('question-counter').textContent = `Soal ${currentIndex + 1} dari ${activeQuestions.length} (No. ${q.id})`;
+        document.getElementById('question-text').textContent = `${q.id}. ${q.q}`;
+
+        const optionsList = document.getElementById('options-list');
+        optionsList.innerHTML = '';
+
+        q.options.forEach((optText, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'option-btn';
+            
+            if (selected !== null) {
+                btn.disabled = true;
+                if (idx === q.answer) {
+                    btn.classList.add('correct');
+                } else if (idx === selected && selected !== q.answer) {
+                    btn.classList.add('wrong');
+                }
+            } else {
+                btn.onclick = () => selectAnswer(idx);
+            }
+
+            btn.innerHTML = `
+                <span class="option-letter">${letters[idx]}</span>
+                <span>${optText}</span>
+            `;
+            optionsList.appendChild(btn);
+        });
+
+        // Feedback box
+        const feedbackBox = document.getElementById('feedback-box');
+        if (selected !== null) {
+            feedbackBox.classList.add('show');
+            if (selected === q.answer) {
+                feedbackBox.className = 'feedback-box show correct';
+                feedbackBox.innerHTML = `✅ <span>Jawaban Benar! Pilihan (${letters[q.answer]}) tepat.</span>`;
+            } else {
+                feedbackBox.className = 'feedback-box show wrong';
+                feedbackBox.innerHTML = `❌ <span>Jawaban Kurang Tepat. Kunci jawaban yang benar adalah (${letters[q.answer]}).</span>`;
+            }
+        } else {
+            feedbackBox.className = 'feedback-box';
+            feedbackBox.innerHTML = '';
+        }
+
+        // Prev / Next buttons
+        document.getElementById('prev-btn').disabled = currentIndex === 0;
+        const nextBtn = document.getElementById('next-btn');
+        if (currentIndex === activeQuestions.length - 1) {
+            nextBtn.textContent = "Selesai & Lihat Nilai";
+        } else {
+            nextBtn.textContent = "Selanjutnya →";
+        }
+
+        updateStats();
+        updateNavigator();
+    }
+
+    function selectAnswer(optionIndex) {
+        if (userAnswers[currentIndex] !== null) return;
+        userAnswers[currentIndex] = optionIndex;
+        renderQuestion();
+    }
+
+    function prevQuestion() {
+        if (currentIndex > 0) {
+            currentIndex--;
+            renderQuestion();
+        }
+    }
+
+    function nextQuestion() {
+        if (currentIndex < activeQuestions.length - 1) {
+            currentIndex++;
+            renderQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        let correctCount = 0;
+        let wrongCount = 0;
+        userAnswers.forEach((ans, idx) => {
+            if (ans === activeQuestions[idx].answer) {
+                correctCount++;
+            } else {
+                wrongCount++;
+            }
+        });
+
+        const total = activeQuestions.length;
+        const score = Math.round((correctCount / total) * 100);
+
+        document.getElementById('final-score').textContent = score;
+        document.getElementById('res-total').textContent = total;
+        document.getElementById('res-correct').textContent = correctCount;
+        document.getElementById('res-wrong').textContent = wrongCount;
+
+        const unanswered = userAnswers.filter(a => a === null).length;
+        if (unanswered > 0) {
+            document.getElementById('result-subtitle').textContent = `Selesai! Terdapat ${unanswered} soal yang belum dijawab (dihitung salah).`;
+        } else {
+            document.getElementById('result-subtitle').textContent = `Luar biasa! Kamu telah menjawab seluruh ${total} soal latihan.`;
+        }
+
+        showScreen('result-screen');
+    }
+
+    function reviewQuiz() {
+        currentIndex = 0;
+        renderQuestion();
+        showScreen('quiz-screen');
+    }
+
+    function resetToHome() {
+        showScreen('start-screen');
+    }
+</script>
+
+</body>
+</html>
