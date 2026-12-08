@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulasi CA Bahasa Indonesia Kelas XI</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-main: #0b0f19;
+    --bg-card: #131a2a;
+    --bg-card-hover: #1a2338;
+    --bg-passage: #0f1523;
+    --border-color: rgba(255, 255, 255, 0.08);
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --accent: #6366f1;
+    --accent-glow: rgba(99, 102, 241, 0.25);
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.14);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.14);
+    --warning: #f59e0b;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
+
+  /* Header & Topbar */
+  header {
+    background: rgba(19, 26, 42, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .brand-badge {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+  }
+
+  .brand h1 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .header-stats {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-color);
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .timer-pill {
+    color: #a5b4fc;
+    border-color: rgba(99, 102, 241, 0.3);
+  }
+
+  /* Progress Bar */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #6366f1, #a855f7);
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Main Container */
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 24px 28px;
+  }
+
+  /* Question Navigator Strip */
+  .nav-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 18px;
+    scrollbar-width: thin;
+    scrollbar-color: #334155 transparent;
+  }
+
+  .nav-strip::-webkit-scrollbar {
+    height: 5px;
+  }
+  .nav-strip::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 4px;
+  }
+
+  .nav-dot {
+    min-width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-card);
+    color: var(--text-secondary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-dot:hover {
+    border-color: var(--accent);
+    color: var(--text-primary);
+  }
+
+  .nav-dot.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    transform: translateY(-2px);
+  }
+
+  .nav-dot.correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    color: var(--success);
+  }
+
+  .nav-dot.wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    color: var(--danger);
+  }
+
+  /* Workspace Layout: Single vs Split (IELTS Style) */
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    flex: 1;
+    animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .workspace.split-mode {
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: start;
+  }
+
+  @media (max-width: 960px) {
+    .workspace.split-mode {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Question Card (Left) */
+  .question-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    max-width: 860px;
+    width: 100%;
+    margin: 0 auto;
+  }
+
+  .workspace.split-mode .question-panel {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .q-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+  }
+
+  .category-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+  }
+
+  .q-number {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .q-text {
+    font-size: 1.08rem;
+    line-height: 1.7;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    white-space: pre-line;
+  }
+
+  /* Options List */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 15px 18px;
+    color: var(--text-primary);
+    font-family: inherit;
+    font-size: 0.98rem;
+    line-height: 1.55;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    background: var(--bg-card-hover);
+    border-color: rgba(99, 102, 241, 0.5);
+    transform: translateX(4px);
+  }
+
+  .option-btn:disabled {
+    cursor: default;
+  }
+
+  .opt-letter {
+    min-width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    transition: all 0.2s ease;
+  }
+
+  .option-btn:hover:not(:disabled) .opt-letter {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  /* Feedback States */
+  .option-btn.is-correct {
+    background: var(--success-bg);
+    border-color: var(--success);
+    animation: pulseSuccess 0.4s ease;
+  }
+  .option-btn.is-correct .opt-letter {
+    background: var(--success);
+    color: #06281e;
+  }
+
+  .option-btn.is-wrong {
+    background: var(--danger-bg);
+    border-color: var(--danger);
+    animation: shakeWrong 0.4s ease;
+  }
+  .option-btn.is-wrong .opt-letter {
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* Instant Feedback Banner */
+  .feedback-banner {
+    margin-top: 20px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 0.95rem;
+    animation: fadeSlideIn 0.3s ease;
+  }
+
+  .feedback-banner.correct {
+    background: var(--success-bg);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    color: #34d399;
+  }
+
+  .feedback-banner.wrong {
+    background: var(--danger-bg);
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    color: #f87171;
+  }
+
+  /* Reading Passage Panel (Right - IELTS Style) */
+  .passage-panel {
+    background: var(--bg-passage);
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    padding: 28px 32px;
+    max-height: calc(100vh - 210px);
+    overflow-y: auto;
+    position: sticky;
+    top: 84px;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.25);
+  }
+
+  .passage-panel::-webkit-scrollbar {
+    width: 6px;
+  }
+  .passage-panel::-webkit-scrollbar-thumb {
+    background: #334155;
+    border-radius: 6px;
+  }
+
+  .passage-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    padding: 5px 11px;
+    border-radius: 6px;
+    margin-bottom: 14px;
+  }
+
+  .passage-title {
+    font-family: 'Lora', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: #f8fafc;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .passage-body {
+    font-family: 'Lora', serif;
+    font-size: 1.03rem;
+    line-height: 1.85;
+    color: #cbd5e1;
+  }
+
+  .passage-body p {
+    margin-bottom: 16px;
+    text-align: justify;
+  }
+
+  .drama-line {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 12px;
+    color: #e2e8f0;
+  }
+
+  .drama-char {
+    font-weight: 700;
+    color: #a5b4fc;
+  }
+
+  .drama-stage {
+    font-style: italic;
+    color: #94a3b8;
+  }
+
+  /* Bottom Controls */
+  .controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .btn {
+    padding: 11px 22px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.1);
+  }
+  .btn-secondary:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, #6366f1, #7c3aed);
+    color: #fff;
+    border: none;
+    box-shadow: 0 4px 16px var(--accent-glow);
+  }
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(99, 102, 241, 0.45);
+  }
+
+  .btn-finish {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    border: none;
+  }
+
+  /* Result Screen */
+  .result-screen {
+    max-width: 760px;
+    margin: 30px auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 40px;
+    text-align: center;
+    animation: fadeSlideIn 0.45s ease;
+  }
+
+  .score-circle {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top left, rgba(99, 102, 241, 0.25), rgba(16, 185, 129, 0.1));
+    border: 3px solid var(--accent);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    box-shadow: 0 0 30px var(--accent-glow);
+  }
+
+  .score-big {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .score-sub {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 28px 0;
+  }
+
+  @media (max-width: 640px) {
+    .breakdown-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .breakdown-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .breakdown-card h4 {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+  }
+
+  .breakdown-card .val {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .advice-box {
+    background: rgba(99, 102, 241, 0.08);
+    border: 1px solid rgba(99, 102, 241, 0.25);
+    border-radius: 12px;
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    margin-bottom: 28px;
+  }
+
+  /* Animations */
+  @keyframes fadeSlideIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulseSuccess {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.015); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes shakeWrong {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-badge">CA SIMULATOR</span>
+    <h1>Bahasa Indonesia Kelas XI</h1>
+  </div>
+  <div class="header-stats">
+    <div class="stat-pill">
+      <span>Skor Benar:</span>
+      <span id="live-score" style="color: #34d399;">0 / 40</span>
+    </div>
+    <div class="stat-pill timer-pill" id="timer">90:00</div>
+  </div>
+</header>
+
+<div class="progress-track">
+  <div class="progress-fill" id="progress-fill"></div>
+</div>
+
+<main id="app-main">
+  <div class="nav-strip" id="nav-strip"></div>
+  <div id="quiz-container"></div>
+</main>
+
+<script>
+const passages = {
+  arg1: {
+    type: "Teks Argumentasi",
+    title: "Transportasi Umum sebagai Solusi Mobilitas Perkotaan",
+    content: `
+      <p>Pertumbuhan jumlah kendaraan pribadi di kota-kota besar Indonesia telah menjadi salah satu tantangan dalam pengelolaan transportasi perkotaan. Kemacetan yang terjadi hampir setiap hari tidak hanya menghambat mobilitas masyarakat, tetapi juga meningkatkan konsumsi bahan bakar dan pencemaran udara. Oleh sebab itu, pengembangan transportasi umum yang terintegrasi perlu menjadi salah satu prioritas pemerintah daerah.</p>
+      <p>Penggunaan transportasi umum dapat mengurangi jumlah kendaraan yang beroperasi di jalan raya. Berdasarkan prinsip efisiensi ruang, satu bus berkapasitas besar mampu mengangkut penumpang yang jika menggunakan kendaraan pribadi akan membutuhkan lebih banyak ruang jalan. Selain itu, sistem transportasi umum yang terkelola dengan baik dapat membantu mengurangi emisi gas buang per penumpang. Hal ini menjadi semakin penting mengingat sektor transportasi merupakan salah satu sumber emisi di wilayah perkotaan.</p>
+      <p>Meskipun demikian, penyediaan transportasi umum tidak cukup hanya dengan menambah jumlah armada. Pemerintah juga perlu memperhatikan ketepatan waktu, keamanan, kenyamanan, serta keterjangkauan tarif. Masyarakat akan lebih tertarik menggunakan transportasi umum apabila layanan tersebut mampu memenuhi kebutuhan perjalanan sehari-hari.</p>
+      <p>Dengan demikian, pengembangan transportasi umum harus dilakukan secara menyeluruh dan berkelanjutan. Pemerintah perlu meningkatkan kualitas layanan sekaligus memperluas jangkauan transportasi agar masyarakat memiliki alternatif mobilitas yang layak.</p>
+    `
+  },
+  arg2: {
+    type: "Teks Argumentasi",
+    title: "Penggunaan Teknologi Digital dalam Pembelajaran",
+    content: `
+      <p>Pemanfaatan teknologi digital dalam dunia pendidikan semakin berkembang. Berbagai sekolah mulai menggunakan platform pembelajaran daring, perpustakaan digital, dan aplikasi evaluasi untuk mendukung proses belajar. Kehadiran teknologi tersebut membuka kesempatan bagi siswa untuk memperoleh sumber belajar yang lebih beragam.</p>
+      <p>Penggunaan teknologi digital memungkinkan siswa mengakses materi pembelajaran tanpa terbatas oleh ruang dan waktu. Sebuah penelitian pendidikan menunjukkan bahwa penggunaan media pembelajaran interaktif dapat meningkatkan keterlibatan siswa dalam kegiatan belajar. Selain itu, guru dapat memanfaatkan hasil evaluasi digital untuk mengetahui bagian materi yang belum dipahami siswa.</p>
+      <p>Namun, pemanfaatan teknologi juga memiliki sejumlah tantangan. Tidak semua siswa memiliki akses internet yang stabil dan perangkat yang memadai. Di samping itu, penggunaan perangkat digital secara berlebihan berpotensi mengurangi konsentrasi apabila tidak diimbangi dengan pengelolaan waktu yang baik.</p>
+      <p>Oleh karena itu, teknologi digital sebaiknya dimanfaatkan sebagai sarana pendukung, bukan pengganti seluruh proses pembelajaran. Sekolah, guru, dan siswa perlu bekerja sama agar penggunaan teknologi dapat memberikan manfaat secara optimal.</p>
+    `
+  },
+  berita1: {
+    type: "Teks Berita",
+    title: "Sekolah di Semarang Kembangkan Program Pengelolaan Sampah",
+    content: `
+      <p><strong>SEMARANG</strong> — Sejumlah sekolah di Kota Semarang mulai mengembangkan program pengelolaan sampah berbasis pemilahan untuk mengurangi jumlah sampah yang dibuang ke tempat pembuangan akhir. Program tersebut melibatkan siswa, guru, dan petugas kebersihan sekolah.</p>
+      <p>Kegiatan dilaksanakan melalui penyediaan tempat sampah terpilah berdasarkan jenisnya, seperti sampah organik, anorganik, dan residu. Sampah organik kemudian diolah menjadi kompos, sedangkan sampah anorganik yang masih memiliki nilai guna dikumpulkan untuk disalurkan ke bank sampah.</p>
+      <p>Koordinator program menjelaskan bahwa kegiatan tersebut bertujuan membangun kebiasaan peduli lingkungan sejak dini. Menurutnya, keterlibatan siswa menjadi faktor penting agar program tidak hanya berlangsung selama kegiatan tertentu, tetapi menjadi bagian dari kehidupan sehari-hari di sekolah.</p>
+      <p>Pihak sekolah juga berencana melakukan evaluasi secara berkala untuk mengetahui efektivitas program. Hasil evaluasi tersebut akan digunakan sebagai dasar perbaikan sistem pengelolaan sampah pada semester berikutnya.</p>
+    `
+  },
+  drama1: {
+    type: "Naskah Drama",
+    title: "Satu Meja, Berbeda Cerita",
+    content: `
+      <p class="drama-stage"><strong>Latar:</strong> Ruang kelas pada siang hari. Beberapa siswa sedang berdiskusi untuk menentukan tema kegiatan pentas seni sekolah.</p>
+      <div class="drama-line"><span class="drama-char">Raka:</span> "Menurutku, kita sebaiknya mengangkat budaya daerah sebagai tema utama. Banyak tradisi yang mulai jarang dikenal oleh generasi muda."</div>
+      <div class="drama-line"><span class="drama-char">Dina:</span> "Aku setuju, tetapi kita juga harus mempertimbangkan keberagaman budaya teman-teman di kelas ini. Jangan sampai hanya satu daerah yang ditampilkan."</div>
+      <div class="drama-line"><span class="drama-char">Bima:</span> <span class="drama-stage">(menyilangkan tangan dan menggelengkan kepala)</span> "Kalau terlalu banyak budaya yang ditampilkan, acaranya justru akan kehilangan fokus. Lebih baik kita memilih satu tema saja."</div>
+      <div class="drama-line"><span class="drama-char">Sinta:</span> "Mengapa harus memilih satu? Kita bisa membuat pertunjukan yang menggabungkan beberapa kebudayaan tanpa menghilangkan ciri khas masing-masing."</div>
+      <div class="drama-line"><span class="drama-char">Bima:</span> "Tetapi bagaimana cara mengaturnya? Waktu latihan kita terbatas."</div>
+      <div class="drama-line"><span class="drama-char">Dina:</span> <span class="drama-stage">(membuka buku catatan)</span> "Kita bisa membagi kelompok berdasarkan penampilan. Setiap kelompok bertanggung jawab memperkenalkan satu kebudayaan."</div>
+      <div class="drama-line"><span class="drama-char">Raka:</span> "Itu ide yang bagus. Kita juga dapat meminta bantuan teman-teman yang memahami budaya tersebut."</div>
+      <div class="drama-line"><span class="drama-char">Bima:</span> <span class="drama-stage">(terdiam sejenak, kemudian tersenyum)</span> "Baiklah, aku setuju. Sepertinya usulan itu lebih adil bagi semua."</div>
+      <div class="drama-line"><span class="drama-char">Sinta:</span> "Nah, sekarang kita sudah menemukan jalan tengah. Perbedaan bukan alasan untuk saling menolak."</div>
+      <p class="drama-stage">Keempat siswa kemudian melanjutkan diskusi dengan suasana yang lebih santai.</p>
+    `
+  },
+  drama2: {
+    type: "Naskah Drama",
+    title: "Surat dari Ayah",
+    content: `
+      <p class="drama-stage"><strong>Latar:</strong> Sebuah rumah sederhana pada malam hari. Hujan terdengar di luar. Nara duduk di ruang tamu sambil membaca surat yang baru diterimanya.</p>
+      <div class="drama-line"><span class="drama-char">Nara:</span> <span class="drama-stage">(membaca surat dengan suara pelan)</span> "Ayah, aku tidak tahu apakah aku mampu melanjutkan pendidikan ini. Biayanya semakin besar, sementara keadaan keluarga kita belum membaik."</div>
+      <div class="drama-line"><span class="drama-char">Ibu:</span> "Kamu tidak perlu merasa bersalah, Nara. Ayah dan Ibu ingin kamu tetap berusaha meraih cita-citamu."</div>
+      <div class="drama-line"><span class="drama-char">Nara:</span> "Tetapi aku tidak ingin terus membebani keluarga. Mungkin aku harus berhenti sekolah dan mulai bekerja."</div>
+      <div class="drama-line"><span class="drama-char">Ibu:</span> <span class="drama-stage">(menggenggam tangan Nara)</span> "Jangan mengambil keputusan saat kamu sedang merasa putus asa. Kita akan mencari jalan keluarnya bersama-sama."</div>
+      <div class="drama-line"><span class="drama-char">Nara:</span> "Aku hanya takut mengecewakan Ayah."</div>
+      <div class="drama-line"><span class="drama-char">Ibu:</span> "Ayah tidak pernah meminta kamu menjadi sempurna. Ia hanya ingin kamu terus berusaha."</div>
+      <p class="drama-stage">Nara kemudian meletakkan surat tersebut di meja. Ia menarik napas panjang dan mulai memikirkan kembali keputusannya.</p>
+    `
+  }
+};
+
+const questions = [
+  // BAGIAN I: ARGUMENTASI (1-13)
+  {
+    id: 1, category: "Teks Argumentasi", passageId: "arg1",
+    q: "Berdasarkan karakteristiknya, tujuan utama penulisan teks tersebut adalah ....",
+    options: [
+      "Menggambarkan perkembangan kendaraan pribadi di kota besar Indonesia.",
+      "Meyakinkan pembaca tentang pentingnya pengembangan transportasi umum.",
+      "Menjelaskan sejarah pembangunan transportasi umum di perkotaan.",
+      "Menghibur pembaca melalui gambaran kehidupan masyarakat perkotaan.",
+      "Menguraikan berbagai jenis kendaraan yang digunakan masyarakat."
+    ],
+    answer: 1
+  },
+  {
+    id: 2, category: "Teks Argumentasi", passageId: "arg1",
+    q: "Informasi tersurat yang terdapat dalam paragraf kedua adalah ....",
+    options: [
+      "Seluruh kendaraan pribadi menghasilkan emisi dalam jumlah sama.",
+      "Penggunaan bus dapat meningkatkan kebutuhan ruang jalan raya.",
+      "Transportasi umum tidak memerlukan pengelolaan armada khusus.",
+      "Satu bus dapat mengangkut penumpang dengan penggunaan ruang lebih efisien.",
+      "Pemerintah telah berhasil menghilangkan pencemaran udara perkotaan."
+    ],
+    answer: 3
+  },
+  {
+    id: 3, category: "Teks Argumentasi", passageId: "arg1",
+    q: "Pernyataan yang menunjukkan bagian argumen dalam teks tersebut adalah ....",
+    options: [
+      "Pengembangan transportasi umum harus menjadi prioritas pemerintah daerah.",
+      "Transportasi umum dapat mengurangi kendaraan dan emisi per penumpang.",
+      "Dengan demikian, transportasi umum harus dikembangkan secara berkelanjutan.",
+      "Pertumbuhan kendaraan pribadi menjadi tantangan transportasi perkotaan.",
+      "Pemerintah perlu menyediakan alternatif mobilitas yang lebih layak."
+    ],
+    answer: 1
+  },
+  {
+    id: 4, category: "Teks Argumentasi", passageId: "arg1",
+    q: "Makna istilah terintegrasi dalam konteks teks tersebut adalah ....",
+    options: [
+      "Disusun secara terpisah berdasarkan kebutuhan setiap wilayah.",
+      "Dikelola secara mandiri tanpa keterlibatan pihak lainnya.",
+      "Dihubungkan dan diselaraskan antara berbagai layanan transportasi.",
+      "Dikembangkan secara bertahap dengan mengurangi jumlah armada.",
+      "Dijalankan berdasarkan keputusan masing-masing pengguna kendaraan."
+    ],
+    answer: 2
+  },
+  {
+    id: 5, category: "Teks Argumentasi", passageId: "arg1",
+    q: "Kata kerja mental yang tepat untuk melengkapi kalimat berikut adalah ....\n\n\"Masyarakat mulai ... bahwa transportasi umum dapat menjadi alternatif perjalanan yang efisien.\"",
+    options: [
+      "membangun",
+      "mengangkut",
+      "mengoperasikan",
+      "meyakini",
+      "memindahkan"
+    ],
+    answer: 3
+  },
+  {
+    id: 6, category: "Teks Argumentasi", passageId: "arg2",
+    q: "Kalimat yang termasuk opini adalah ....",
+    options: [
+      "Beberapa sekolah menggunakan platform pembelajaran daring.",
+      "Guru memanfaatkan hasil evaluasi digital untuk mengamati pemahaman siswa.",
+      "Teknologi digital sebaiknya menjadi sarana pendukung pembelajaran.",
+      "Siswa dapat mengakses materi melalui perpustakaan digital.",
+      "Penggunaan teknologi membutuhkan perangkat elektronik."
+    ],
+    answer: 2
+  },
+  {
+    id: 7, category: "Teks Argumentasi", passageId: "arg2",
+    q: "Konjungsi yang tepat untuk melengkapi kalimat berikut adalah ....\n\n\"Sebagian siswa memiliki akses internet yang memadai, ... sebagian lainnya masih mengalami keterbatasan jaringan.\"",
+    options: [
+      "karena",
+      "sehingga",
+      "akibatnya",
+      "oleh sebab itu",
+      "sedangkan"
+    ],
+    answer: 4
+  },
+  {
+    id: 8, category: "Teks Argumentasi", passageId: "arg2",
+    q: "Argumen paling kuat untuk mendukung pendapat bahwa teknologi digital bermanfaat bagi pembelajaran adalah ....",
+    options: [
+      "Banyak siswa merasa bahwa teknologi merupakan sesuatu yang menarik.",
+      "Penggunaan teknologi sedang berkembang di berbagai negara maju.",
+      "Perangkat digital memiliki bentuk yang semakin modern dan praktis.",
+      "Media interaktif dapat meningkatkan keterlibatan siswa dalam belajar.",
+      "Sebagian besar sekolah ingin terlihat mengikuti perkembangan zaman."
+    ],
+    answer: 3
+  },
+  {
+    id: 9, category: "Teks Argumentasi", passageId: "arg2",
+    q: "Simpulan yang paling tepat berdasarkan keseluruhan teks adalah ....",
+    options: [
+      "Teknologi digital harus menggantikan seluruh metode pembelajaran konvensional.",
+      "Teknologi digital perlu digunakan secara bijak sebagai pendukung pembelajaran.",
+      "Pembelajaran daring merupakan satu-satunya cara meningkatkan kualitas pendidikan.",
+      "Seluruh siswa harus menggunakan perangkat digital dalam setiap kegiatan belajar.",
+      "Sekolah perlu menghentikan penggunaan media pembelajaran selain teknologi digital."
+    ],
+    answer: 1
+  },
+  {
+    id: 10, category: "Teks Argumentasi", passageId: null,
+    q: "Perhatikan paragraf berikut!\n\n\"Urbanisasi merupakan fenomena perpindahan penduduk dari desa menuju kota. Fenomena ini terjadi karena berbagai faktor, seperti kesempatan kerja, fasilitas pendidikan, dan akses layanan kesehatan. Apabila tidak dikelola dengan baik, urbanisasi dapat menimbulkan berbagai permasalahan sosial di wilayah perkotaan.\"\n\nIde pokok paragraf tersebut adalah ....",
+    options: [
+      "Beragam fasilitas pendidikan tersedia di wilayah perkotaan.",
+      "Perpindahan penduduk terjadi karena perbedaan kondisi wilayah.",
+      "Urbanisasi merupakan perpindahan penduduk dari desa menuju kota.",
+      "Permasalahan sosial selalu muncul akibat pertumbuhan penduduk.",
+      "Kesempatan kerja menjadi alasan utama perpindahan penduduk."
+    ],
+    answer: 2
+  },
+  {
+    id: 11, category: "Teks Argumentasi", passageId: null,
+    q: "Perhatikan kalimat berikut!\n\n\"Pemerintah harus melakukan konservasi terhadap hutan mangrove untuk menjaga keseimbangan ekosistem pesisir.\"\n\nMakna istilah konservasi dalam kalimat tersebut adalah ....",
+    options: [
+      "Pemanfaatan sumber daya untuk kegiatan ekonomi.",
+      "Perlindungan dan pelestarian sumber daya alam.",
+      "Pemindahan sumber daya ke wilayah yang lebih aman.",
+      "Pengembangan kawasan untuk kegiatan pariwisata.",
+      "Pengubahan fungsi lahan untuk kebutuhan masyarakat."
+    ],
+    answer: 1
+  },
+  {
+    id: 12, category: "Teks Argumentasi", passageId: null,
+    q: "Perhatikan beberapa pernyataan berikut!\n(1) Penggunaan kendaraan listrik dapat mengurangi emisi dari knalpot kendaraan.\n(2) Kendaraan listrik merupakan pilihan paling menarik bagi seluruh masyarakat.\n(3) Infrastruktur pengisian daya masih perlu dikembangkan di berbagai daerah.\n(4) Pemerintah seharusnya memberikan dukungan terhadap pengembangan kendaraan listrik.\n\nArgumen yang paling lemah karena tidak didukung fakta atau alasan yang memadai ditunjukkan oleh ....",
+    options: [
+      "Pernyataan (1), karena hanya menyebutkan dampak kendaraan listrik.",
+      "Pernyataan (2), karena mengandung penilaian yang bersifat subjektif.",
+      "Pernyataan (3), karena membahas kondisi infrastruktur kendaraan.",
+      "Pernyataan (4), karena menyampaikan pandangan mengenai kebijakan.",
+      "Pernyataan (1) dan (3), karena tidak menjelaskan manfaat teknologi."
+    ],
+    answer: 1
+  },
+  {
+    id: 13, category: "Teks Argumentasi", passageId: null,
+    q: "Perhatikan paragraf berikut!\n\n\"Penggunaan energi terbarukan perlu ditingkatkan untuk mengurangi ketergantungan terhadap bahan bakar fosil. Sumber energi seperti matahari dan angin tersedia secara alami dan dapat dimanfaatkan secara berkelanjutan. Selain itu, pengembangan energi terbarukan berpotensi mengurangi emisi yang dihasilkan dari pembakaran bahan bakar fosil.\"\n\nKalimat penegasan ulang yang paling tepat adalah ....",
+    options: [
+      "Energi fosil masih menjadi sumber energi yang digunakan masyarakat.",
+      "Pengembangan teknologi energi membutuhkan biaya yang cukup besar.",
+      "Sumber energi matahari dan angin tersedia di berbagai wilayah Indonesia.",
+      "Oleh karena itu, pemanfaatan energi terbarukan perlu terus dikembangkan.",
+      "Berbagai negara memiliki kebijakan energi yang berbeda-beda."
+    ],
+    answer: 3
+  },
+
+  // BAGIAN II: TEKS BERITA (14-26)
+  {
+    id: 14, category: "Teks Berita", passageId: "berita1",
+    q: "Unsur Why dalam teks berita tersebut adalah ....",
+    options: [
+      "Program dilaksanakan oleh siswa dan guru sekolah.",
+      "Kegiatan berlangsung di sejumlah sekolah Kota Semarang.",
+      "Program bertujuan mengurangi sampah ke tempat pembuangan akhir.",
+      "Tempat sampah dipisahkan berdasarkan jenis materialnya.",
+      "Evaluasi kegiatan dilakukan pada semester berikutnya."
+    ],
+    answer: 2
+  },
+  {
+    id: 15, category: "Teks Berita", passageId: "berita1",
+    q: "Berdasarkan struktur teks berita, paragraf pertama termasuk ....",
+    options: [
+      "Ekor berita yang berisi informasi tambahan.",
+      "Tubuh berita yang menjelaskan proses kegiatan.",
+      "Penutup berita yang memuat kesimpulan wartawan.",
+      "Kepala berita yang memuat informasi utama peristiwa.",
+      "Kutipan berita yang berisi pendapat narasumber."
+    ],
+    answer: 3
+  },
+  {
+    id: 16, category: "Teks Berita", passageId: "berita1",
+    q: "Informasi yang terdapat dalam tubuh berita adalah ....",
+    options: [
+      "Program pengelolaan sampah mulai dikembangkan sejumlah sekolah.",
+      "Kegiatan pemilahan sampah melibatkan seluruh warga perkotaan.",
+      "Sampah organik diolah menjadi kompos dan anorganik disalurkan.",
+      "Pemerintah menetapkan kebijakan pengelolaan sampah nasional.",
+      "Seluruh sekolah telah menyelesaikan program pengelolaan sampah."
+    ],
+    answer: 2
+  },
+  {
+    id: 17, category: "Teks Berita", passageId: "berita1",
+    q: "Verba pewarta yang terdapat dalam paragraf ketiga adalah ....",
+    options: [
+      "menjelaskan",
+      "melibatkan",
+      "menyediakan",
+      "mengumpulkan",
+      "melaksanakan"
+    ],
+    answer: 0
+  },
+  {
+    id: 18, category: "Teks Berita", passageId: "berita1",
+    q: "Simpulan paling tepat berdasarkan teks berita tersebut adalah ....",
+    options: [
+      "Sekolah mengembangkan pemilahan sampah untuk membangun kepedulian lingkungan.",
+      "Sekolah menghentikan seluruh kegiatan kebersihan selama program berlangsung.",
+      "Pemerintah menggantikan peran siswa dalam mengelola sampah sekolah.",
+      "Bank sampah menjadi satu-satunya tempat pengolahan sampah organik.",
+      "Seluruh sampah sekolah harus dibuang ke tempat pembuangan akhir."
+    ],
+    answer: 0
+  },
+  {
+    id: 19, category: "Teks Berita", passageId: null,
+    q: "Perhatikan kutipan berita rumpang berikut!\n\n\"Tim peneliti dari sebuah perguruan tinggi melakukan pengamatan terhadap kualitas air sungai. Pengamatan tersebut dilakukan selama tiga bulan untuk mengetahui perubahan kondisi air. .... Hasil pengamatan selanjutnya akan digunakan sebagai bahan evaluasi pengelolaan lingkungan.\"\n\nKalimat yang paling tepat untuk melengkapi bagian rumpang tersebut adalah ....",
+    options: [
+      "Masyarakat sekitar memiliki kegiatan yang cukup beragam setiap harinya.",
+      "Penelitian tersebut dilakukan tanpa memperhatikan kondisi lingkungan sekitar.",
+      "Kegiatan pengamatan berakhir setelah seluruh peserta meninggalkan lokasi.",
+      "Para peneliti menggunakan beberapa parameter untuk mengukur kualitas air.",
+      "Sungai tersebut merupakan salah satu tempat rekreasi masyarakat setempat."
+    ],
+    answer: 3
+  },
+  {
+    id: 20, category: "Teks Berita", passageId: null,
+    q: "Perhatikan kalimat berikut!\n\n\"Ketua panitia mengatakan, 'Kami akan menyelenggarakan kegiatan tersebut pada hari Jumat.'\"\n\nBentuk kalimat tidak langsung yang tepat adalah ....",
+    options: [
+      "Ketua panitia mengatakan bahwa kami akan menyelenggarakan kegiatan pada hari Jumat.",
+      "Ketua panitia mengatakan bahwa mereka akan menyelenggarakan kegiatan pada hari Jumat.",
+      "Ketua panitia mengatakan, bahwa mereka menyelenggarakan kegiatan pada hari Jumat.",
+      "Ketua panitia mengatakan bahwa kegiatan tersebut telah berlangsung pada hari Jumat.",
+      "Ketua panitia mengatakan bahwa kegiatan tersebut akan berlangsung hari Kamis."
+    ],
+    answer: 1
+  },
+  {
+    id: 21, category: "Teks Berita", passageId: null,
+    q: "Perhatikan kalimat berikut!\n\n\"Petugas melakukan evakuasi terhadap warga dengan menggunakan perahu karet pada Minggu pagi.\"\n\nFrasa yang berfungsi sebagai keterangan cara adalah ....",
+    options: [
+      "petugas melakukan evakuasi",
+      "terhadap warga terdampak",
+      "dengan menggunakan perahu karet",
+      "pada Minggu pagi hari",
+      "melakukan evakuasi warga"
+    ],
+    answer: 2
+  },
+  {
+    id: 22, category: "Teks Berita", passageId: null,
+    q: "Perhatikan paragraf berikut!\n\n\"Gempa bumi terjadi di wilayah tersebut pada Selasa malam. .... Tim penyelamat kemudian melakukan pemeriksaan terhadap sejumlah bangunan.\"\n\nKonjungsi temporal yang paling tepat untuk melengkapi bagian rumpang adalah ....",
+    options: [
+      "Meskipun demikian, gempa tersebut tidak menimbulkan kerusakan.",
+      "Oleh karena itu, petugas meninggalkan wilayah tersebut.",
+      "Karena itu, masyarakat telah mengetahui informasi tersebut.",
+      "Selain itu, kondisi bangunan masih cukup kuat.",
+      "Setelah kejadian tersebut, warga mulai meninggalkan rumah."
+    ],
+    answer: 4
+  },
+  {
+    id: 23, category: "Teks Berita", passageId: null,
+    q: "Kalimat berikut mengandung kata tidak baku:\n\n\"Petugas melakukan analisa terhadap aktifitas kendaraan di kawasan tersebut untuk mengurangi resiko kemacetan.\"\n\nPerbaikan kata tidak baku yang tepat adalah ....",
+    options: [
+      "Analisis, aktivitas, risiko",
+      "Analisa, aktivitas, resiko",
+      "Analisis, aktifitas, resiko",
+      "Analisa, aktifitas, risiko",
+      "Analisa, aktivitas, risiko"
+    ],
+    answer: 0
+  },
+  {
+    id: 24, category: "Teks Berita", passageId: null,
+    q: "Perhatikan kalimat berikut!\n\n\"pada hari senin, pemerintah kota semarang mengadakan sosialisasi pengelolaan sampah di balai kota.\"\n\nPerbaikan penggunaan huruf kapital yang tepat adalah ....",
+    options: [
+      "Pada hari Senin, Pemerintah Kota semarang mengadakan sosialisasi pengelolaan sampah di balai kota.",
+      "Pada hari senin, pemerintah kota Semarang mengadakan sosialisasi pengelolaan sampah di Balai Kota.",
+      "Pada hari Senin, Pemerintah Kota Semarang mengadakan sosialisasi pengelolaan sampah di Balai Kota.",
+      "Pada Hari Senin, Pemerintah Kota Semarang mengadakan sosialisasi pengelolaan sampah di balai kota.",
+      "Pada hari Senin, pemerintah kota semarang mengadakan sosialisasi pengelolaan sampah di Balai Kota."
+    ],
+    answer: 2
+  },
+  {
+    id: 25, category: "Teks Berita", passageId: null,
+    q: "Perhatikan kutipan berikut!\n\n\"Direktur rumah sakit menyatakan 'Kami telah menyiapkan fasilitas tambahan untuk pasien'.\"\n\nPerbaikan tanda baca yang tepat adalah ....",
+    options: [
+      "Direktur rumah sakit menyatakan \"Kami telah menyiapkan fasilitas tambahan untuk pasien.\"",
+      "Direktur rumah sakit menyatakan, \"Kami telah menyiapkan fasilitas tambahan untuk pasien.\"",
+      "Direktur rumah sakit, menyatakan \"Kami telah menyiapkan fasilitas tambahan untuk pasien\".",
+      "Direktur rumah sakit menyatakan: \"Kami telah menyiapkan fasilitas tambahan untuk pasien\".",
+      "Direktur rumah sakit menyatakan, kami telah menyiapkan fasilitas tambahan untuk pasien."
+    ],
+    answer: 1
+  },
+  {
+    id: 26, category: "Teks Berita", passageId: null,
+    q: "Perhatikan kalimat berikut!\n\n\"Para peserta-peserta kegiatan tersebut masing-masing saling bekerja sama untuk menyelesaikan tugas.\"\n\nPerbaikan kalimat agar menjadi efektif adalah ....",
+    options: [
+      "Para peserta saling bekerja sama menyelesaikan tugas.",
+      "Para peserta-peserta bekerja sama menyelesaikan tugas.",
+      "Setiap peserta saling bekerja sama menyelesaikan tugas.",
+      "Para peserta masing-masing saling bekerja sama.",
+      "Semua peserta-peserta saling menyelesaikan tugas bersama."
+    ],
+    answer: 0
+  },
+
+  // BAGIAN III: TEKS DRAMA (27-40)
+  {
+    id: 27, category: "Teks Drama", passageId: "drama1",
+    q: "Berdasarkan karakteristiknya, kutipan tersebut termasuk teks drama karena ....",
+    options: [
+      "Menggunakan uraian panjang untuk menjelaskan latar belakang tokoh.",
+      "Mengutamakan percakapan tokoh dan petunjuk tindakan panggung.",
+      "Menyajikan informasi faktual tentang kehidupan siswa sekolah.",
+      "Menggunakan deskripsi narator untuk menjelaskan seluruh peristiwa.",
+      "Memuat penjelasan ilmiah mengenai perbedaan budaya masyarakat."
+    ],
+    answer: 1
+  },
+  {
+    id: 28, category: "Teks Drama", passageId: "drama1",
+    q: "Watak Bima pada awal cerita dapat disimpulkan sebagai ....",
+    options: [
+      "Pemalu dan tidak berani menyampaikan pendapat.",
+      "Bijaksana dan selalu menerima usulan orang lain.",
+      "Tegas dan cenderung mempertahankan pendapat sendiri.",
+      "Peduli dan mengutamakan kebutuhan seluruh kelompok.",
+      "Sabar dan tidak pernah mempermasalahkan perbedaan."
+    ],
+    answer: 2
+  },
+  {
+    id: 29, category: "Teks Drama", passageId: "drama1",
+    q: "Konflik utama dalam kutipan drama tersebut adalah ....",
+    options: [
+      "Perbedaan pendapat dalam menentukan konsep pentas seni.",
+      "Perselisihan mengenai pembagian tugas kebersihan kelas.",
+      "Persaingan antarkelompok untuk memperoleh hadiah utama.",
+      "Ketidaksetujuan siswa terhadap pelaksanaan kegiatan sekolah.",
+      "Perbedaan jadwal latihan antara kelompok pertunjukan."
+    ],
+    answer: 0
+  },
+  {
+    id: 30, category: "Teks Drama", passageId: "drama1",
+    q: "Nilai keberagaman yang paling menonjol dalam kutipan drama tersebut adalah ....",
+    options: [
+      "Persaingan untuk mempertahankan kebudayaan masing-masing.",
+      "Kebebasan untuk mengabaikan pendapat kelompok lainnya.",
+      "Keinginan untuk mengutamakan kebudayaan tertentu.",
+      "Sikap toleransi terhadap perbedaan budaya dan pendapat.",
+      "Keputusan untuk menghilangkan seluruh perbedaan budaya."
+    ],
+    answer: 3
+  },
+  {
+    id: 31, category: "Teks Drama", passageId: "drama1",
+    q: "Fungsi keterangan lakuan \"(menyilangkan tangan dan menggelengkan kepala)\" adalah ....",
+    options: [
+      "Menjelaskan lokasi berlangsungnya kegiatan diskusi.",
+      "Menggambarkan sikap ketidaksetujuan yang ditunjukkan Bima.",
+      "Menjelaskan urutan kegiatan setelah diskusi berakhir.",
+      "Menggambarkan hubungan kekerabatan antartokoh drama.",
+      "Menyampaikan pesan moral yang ingin diberikan pengarang."
+    ],
+    answer: 1
+  },
+  {
+    id: 32, category: "Teks Drama", passageId: "drama1",
+    q: "Tahapan alur ketika Bima mulai menyetujui usulan teman-temannya termasuk ....",
+    options: [
+      "Orientasi, karena memperkenalkan situasi awal cerita.",
+      "Komplikasi, karena memperkenalkan permasalahan baru.",
+      "Klimaks, karena konflik mencapai titik paling tegang.",
+      "Koda, karena cerita belum menunjukkan penyelesaian.",
+      "Resolusi, karena konflik mulai menemukan penyelesaian."
+    ],
+    answer: 4
+  },
+  {
+    id: 33, category: "Teks Drama", passageId: "drama1",
+    q: "Amanat yang paling tepat berdasarkan kutipan drama tersebut adalah ....",
+    options: [
+      "Setiap keputusan harus mengikuti pendapat pemimpin kelompok.",
+      "Perbedaan sebaiknya dihindari agar tidak terjadi perdebatan.",
+      "Kerja sama dan toleransi membantu menyelesaikan perbedaan.",
+      "Pendapat pribadi harus selalu didahulukan dalam diskusi.",
+      "Kebudayaan tertentu harus dipilih untuk menghindari konflik."
+    ],
+    answer: 2
+  },
+  {
+    id: 34, category: "Teks Drama", passageId: "drama2",
+    q: "Jenis konflik yang dialami Nara dalam kutipan tersebut adalah ....",
+    options: [
+      "Konflik antara Nara dan teman-teman sekolahnya.",
+      "Konflik antara Nara dan lingkungan tempat tinggalnya.",
+      "Konflik antara Nara dan keadaan alam sekitarnya.",
+      "Konflik batin akibat dilema melanjutkan pendidikan.",
+      "Konflik antara Nara dan kebijakan pemerintah daerah."
+    ],
+    answer: 3
+  },
+  {
+    id: 35, category: "Teks Drama", passageId: "drama2",
+    q: "Suasana yang paling dominan dalam kutipan drama tersebut adalah ....",
+    options: [
+      "Gembira, karena keluarga sedang merayakan keberhasilan.",
+      "Tegang, karena terjadi pertengkaran antarkeluarga.",
+      "Haru, karena terdapat kecemasan dan dukungan keluarga.",
+      "Lucu, karena percakapan dipenuhi candaan ringan.",
+      "Meriah, karena banyak orang berkumpul di rumah."
+    ],
+    answer: 2
+  },
+  {
+    id: 36, category: "Teks Drama", passageId: "drama2",
+    q: "Tema utama yang paling tepat untuk kutipan drama tersebut adalah ....",
+    options: [
+      "Persaingan dalam meraih prestasi akademik di sekolah.",
+      "Pengorbanan dan dukungan keluarga dalam pendidikan.",
+      "Perjalanan seseorang dalam mencari pekerjaan baru.",
+      "Pertentangan generasi mengenai perkembangan teknologi.",
+      "Kehidupan masyarakat dalam menghadapi perubahan budaya."
+    ],
+    answer: 1
+  },
+  {
+    id: 37, category: "Teks Drama", passageId: "drama2",
+    q: "Watak Ibu yang paling menonjol berdasarkan dialognya adalah ....",
+    options: [
+      "Egois, karena hanya memperhatikan kepentingannya sendiri.",
+      "Pemarah, karena selalu menyalahkan keputusan anaknya.",
+      "Acuh, karena tidak memperhatikan perasaan anaknya.",
+      "Pesimis, karena tidak yakin terhadap masa depan keluarga.",
+      "Bijaksana, karena memberikan dukungan dan nasihat."
+    ],
+    answer: 4
+  },
+  {
+    id: 38, category: "Teks Drama", passageId: null,
+    q: "Sebuah kelompok teater akan mementaskan drama bertema kehidupan masyarakat pada masa perjuangan kemerdekaan. Sutradara ingin penonton dapat merasakan suasana tegang ketika para tokoh menghadapi ancaman dari pihak lawan.\n\nUnsur pendukung pertunjukan yang paling tepat untuk memperkuat suasana tersebut adalah ....",
+    options: [
+      "Musik yang menegangkan dan pencahayaan yang dramatis.",
+      "Kostum modern dan tata panggung yang penuh warna.",
+      "Rias cerah dan musik ceria sepanjang pertunjukan.",
+      "Lampu terang dan dekorasi yang menggambarkan pesta.",
+      "Musik lembut dan kostum yang berwarna seragam."
+    ],
+    answer: 0
+  },
+  {
+    id: 39, category: "Teks Drama", passageId: null,
+    q: "Panitia akan membuat pamflet untuk mempromosikan pertunjukan drama sekolah. Informasi yang paling penting dicantumkan agar calon penonton dapat mengetahui pelaksanaan kegiatan adalah ....",
+    options: [
+      "Riwayat pendidikan seluruh pemain dan pengalaman sutradara.",
+      "Pendapat penonton mengenai latihan yang telah dilakukan.",
+      "Judul, waktu, tempat, dan informasi akses pertunjukan.",
+      "Daftar seluruh dialog yang akan disampaikan setiap tokoh.",
+      "Sejarah perkembangan kelompok teater sejak pertama dibentuk."
+    ],
+    answer: 2
+  },
+  {
+    id: 40, category: "Teks Drama", passageId: null,
+    q: "Perhatikan narasi berikut!\n\n\"Arman merupakan seorang pemuda yang dikenal jujur dan bertanggung jawab. Suatu hari, ia menemukan dompet berisi uang di halaman sekolah. Meskipun sedang membutuhkan uang, ia memutuskan untuk menyerahkan dompet tersebut kepada guru.\"\n\nDialog yang paling sesuai dengan karakter Arman adalah ....",
+    options: [
+      "\"Sepertinya uang ini bisa kugunakan untuk memenuhi kebutuhanku.\"",
+      "\"Aku tidak tahu siapa pemiliknya, jadi sebaiknya kita membiarkannya.\"",
+      "\"Lebih baik dompet ini kusimpan sampai ada yang mencarinya.\"",
+      "\"Aku akan menyerahkan dompet ini agar pemiliknya dapat menemukannya.\"",
+      "\"Tidak ada orang yang melihat, jadi aku bebas mengambil uangnya.\""
+    ],
+    answer: 3
+  }
+];
+
+let currentIndex = 0;
+let userAnswers = new Array(questions.length).fill(null);
+let secondsRemaining = 90 * 60;
+let timerInterval;
+
+const letters = ["A", "B", "C", "D", "E"];
+
+function startTimer() {
+  const timerEl = document.getElementById("timer");
+  timerInterval = setInterval(() => {
+    if (secondsRemaining <= 0) {
+      clearInterval(timerInterval);
+      showResults();
+      return;
+    }
+    secondsRemaining--;
+    const mins = Math.floor(secondsRemaining / 60);
+    const secs = secondsRemaining % 60;
+    timerEl.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  }, 1000);
+}
+
+function updateStats() {
+  const correctCount = userAnswers.reduce((acc, ans, idx) => {
+    return acc + (ans === questions[idx].answer ? 1 : 0);
+  }, 0);
+  const answeredCount = userAnswers.filter(a => a !== null).length;
+
+  document.getElementById("live-score").textContent = `${correctCount} / 40`;
+  document.getElementById("progress-fill").style.width = `${(answeredCount / 40) * 100}%`;
+}
+
+function renderNavStrip() {
+  const strip = document.getElementById("nav-strip");
+  strip.innerHTML = questions.map((q, idx) => {
+    let cls = "nav-dot";
+    if (idx === currentIndex) cls += " active";
+    else if (userAnswers[idx] !== null) {
+      cls += (userAnswers[idx] === q.answer) ? " correct" : " wrong";
+    }
+    return `<button class="${cls}" onclick="goToQuestion(${idx})">${q.id}</button>`;
+  }).join("");
+
+  const activeDot = strip.children[currentIndex];
+  if (activeDot) {
+    activeDot.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  }
+}
+
+function renderQuestion() {
+  const q = questions[currentIndex];
+  const userChoice = userAnswers[currentIndex];
+  const isAnswered = userChoice !== null;
+  const hasPassage = Boolean(q.passageId);
+  const passage = hasPassage ? passages[q.passageId] : null;
+
+  renderNavStrip();
+  updateStats();
+
+  const optionsHtml = q.options.map((opt, idx) => {
+    let btnClass = "option-btn";
+    if (isAnswered) {
+      if (idx === q.answer) btnClass += " is-correct";
+      else if (idx === userChoice) btnClass += " is-wrong";
+    }
+    return `
+      <button class="${btnClass}" ${isAnswered ? "disabled" : ""} onclick="selectOption(${idx})">
+        <span class="opt-letter">${letters[idx]}</span>
+        <span>${opt}</span>
+      </button>
+    `;
+  }).join("");
+
+  let feedbackHtml = "";
+  if (isAnswered) {
+    const isCorrect = userChoice === q.answer;
+    feedbackHtml = isCorrect
+      ? `<div class="feedback-banner correct">
+           <span>✓ Jawaban Benar! Mantap.</span>
+           <span>Kunci: ${letters[q.answer]}</span>
+         </div>`
+      : `<div class="feedback-banner wrong">
+           <span>✕ Kurang Tepat. Jawaban kamu (${letters[userChoice]}) salah.</span>
+           <span>Kunci Benar: ${letters[q.answer]}</span>
+         </div>`;
+  }
+
+  const passageHtml = hasPassage ? `
+    <aside class="passage-panel">
+      <div class="passage-badge">📖 Bacaan Referensi • ${passage.type}</div>
+      <h2 class="passage-title">${passage.title}</h2>
+      <div class="passage-body">${passage.content}</div>
+    </aside>
+  ` : "";
+
+  const isLast = currentIndex === questions.length - 1;
+
+  document.getElementById("quiz-container").innerHTML = `
+    <div class="workspace ${hasPassage ? "split-mode" : ""}">
+      <section class="question-panel">
+        <div class="q-meta">
+          <span class="category-tag">${q.category}</span>
+          <span class="q-number">Soal ${q.id} dari ${questions.length}</span>
+        </div>
+        <div class="q-text">${q.q}</div>
+        <div class="options-list">${optionsHtml}</div>
+        ${feedbackHtml}
+        <div class="controls-bar">
+          <button class="btn btn-secondary" ${currentIndex === 0 ? "disabled" : ""} onclick="prevQuestion()">
+            ← Sebelumnya
+          </button>
+          ${isLast
+            ? `<button class="btn btn-finish" onclick="showResults()">Selesai & Lihat Nilai ✓</button>`
+            : `<button class="btn btn-primary" onclick="nextQuestion()">Selanjutnya →</button>`
+          }
+        </div>
+      </section>
+      ${passageHtml}
+    </div>
+  `;
+}
+
+function selectOption(optIndex) {
+  if (userAnswers[currentIndex] !== null) return;
+  userAnswers[currentIndex] = optIndex;
+  renderQuestion();
+}
+
+function nextQuestion() {
+  if (currentIndex < questions.length - 1) {
+    currentIndex++;
+    renderQuestion();
+  }
+}
+
+function prevQuestion() {
+  if (currentIndex > 0) {
+    currentIndex--;
+    renderQuestion();
+  }
+}
+
+function goToQuestion(idx) {
+  currentIndex = idx;
+  renderQuestion();
+}
+
+function showResults() {
+  clearInterval(timerInterval);
+
+  let argCorrect = 0, berCorrect = 0, draCorrect = 0;
+  questions.forEach((q, idx) => {
+    if (userAnswers[idx] === q.answer) {
+      if (q.id <= 13) argCorrect++;
+      else if (q.id <= 26) berCorrect++;
+      else draCorrect++;
+    }
+  });
+
+  const totalCorrect = argCorrect + berCorrect + draCorrect;
+  const finalScore = Math.round((totalCorrect / 40) * 100);
+
+  let advice = [];
+  if (argCorrect < 10) advice.push("<strong>Teks Argumentasi:</strong> Perkuat pemahaman dalam membedakan fakta dan opini serta mengevaluasi kekuatan argumen.");
+  if (berCorrect < 10) advice.push("<strong>Teks Berita:</strong> Latih kembali identifikasi struktur berita (kepala-tubuh-ekor), kaidah kebahasaan (EBI/kata baku), dan kalimat tidak langsung.");
+  if (draCorrect < 11) advice.push("<strong>Teks Drama:</strong> Fokus pada analisis watak tokoh, konflik batin vs sosial, fungsi kramagung (petunjuk lakuan), dan amanat.");
+  if (advice.length === 0) advice.push("<strong>Luar biasa!</strong> Penguasaanmu di ketiga materi sudah sangat matang dan siap menghadapi ujian CA.");
+
+  document.getElementById("app-main").innerHTML = `
+    <div class="result-screen">
+      <div class="score-circle">
+        <span class="score-big">${finalScore}</span>
+        <span class="score-sub">${totalCorrect} / 40 Benar</span>
+      </div>
+      <h2 style="font-size: 1.5rem; margin-bottom: 8px;">Simulasi Selesai!</h2>
+      <p style="color: var(--text-secondary);">Berikut rincian pencapaianmu per kompetensi materi:</p>
+
+      <div class="breakdown-grid">
+        <div class="breakdown-card">
+          <h4>Teks Argumentasi</h4>
+          <div class="val">${argCorrect} <span style="font-size:0.9rem; color:var(--text-secondary)">/ 13</span></div>
+        </div>
+        <div class="breakdown-card">
+          <h4>Teks Berita</h4>
+          <div class="val">${berCorrect} <span style="font-size:0.9rem; color:var(--text-secondary)">/ 13</span></div>
+        </div>
+        <div class="breakdown-card">
+          <h4>Teks Drama</h4>
+          <div class="val">${draCorrect} <span style="font-size:0.9rem; color:var(--text-secondary)">/ 14</span></div>
+        </div>
+      </div>
+
+      <div class="advice-box">
+        <div style="font-weight:700; color:#a5b4fc; margin-bottom:6px;">Saran Evaluasi Belajar:</div>
+        ${advice.join("<br>")}
+      </div>
+
+      <button class="btn btn-primary" onclick="location.reload()">↻ Ulangi Simulasi</button>
+    </div>
+  `;
+}
+
+// Keyboard shortcuts (A-E & Arrow keys)
+document.addEventListener("keydown", (e) => {
+  if (document.querySelector(".result-screen")) return;
+  const key = e.key.toUpperCase();
+  if (letters.includes(key)) {
+    selectOption(letters.indexOf(key));
+  } else if (e.key === "ArrowRight") {
+    nextQuestion();
+  } else if (e.key === "ArrowLeft") {
+    prevQuestion();
+  }
+});
+
+startTimer();
+renderQuestion();
+</script>
+</body>
+</html>
