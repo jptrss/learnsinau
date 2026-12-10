@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Physics Academy — EASE 2 Grade 11 Mission</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- KaTeX for crisp LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <!-- Font Awesome for crisp UI & Sci-Fi Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            space: {
+              950: '#060913',
+              900: '#0B0F19',
+              800: '#111827',
+              700: '#1E293B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #060913;
+      color: #F1F5F9;
+      background-image:
+        radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(99, 102, 241, 0.09) 0%, transparent 45%),
+        linear-gradient(to bottom, rgba(11, 15, 25, 0.92), rgba(6, 9, 19, 0.98));
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Subtle cyber grid background */
+    .cyber-grid {
+      background-size: 36px 36px;
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
+    }
+
+    /* Custom Animations */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.55); }
+    }
+    .glow-cyan {
+      animation: pulseGlow 2.5s infinite;
+    }
+
+    /* Option card hover & selection */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .option-card:not(:disabled):hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.6);
+      background-color: rgba(30, 41, 59, 0.85);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0F19;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+
+    /* KaTeX font size adjustment for crisp inline rendering */
+    .katex {
+      font-size: 1.04em;
+    }
+  </style>
+</head>
+<body class="cyber-grid antialiased selection:bg-cyan-500/30 selection:text-cyan-200">
+
+  <!-- Particle Canvas for Celebrations -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Top Navigation & HUD -->
+  <header class="sticky top-0 z-40 backdrop-blur-xl bg-space-900/85 border-b border-slate-800/80">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand / Title -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/20">
+          <i class="fa-solid fa-atom text-white text-lg"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-extrabold text-sm sm:text-base tracking-tight text-white">QUANTUM ACADEMY</h1>
+            <span class="hidden sm:inline-block text-[10px] font-mono uppercase px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">EASE 2 • G11</span>
+          </div>
+          <p id="rank-badge" class="text-xs text-slate-400 font-medium">Rank: <span class="text-cyan-400 font-semibold">Cadet</span></p>
+        </div>
+      </div>
+
+      <!-- HUD Stats -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Streak Pill -->
+        <div id="streak-pill" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-xs font-bold transition-all">
+          <i class="fa-solid fa-fire text-amber-400"></i>
+          <span id="streak-count" class="text-amber-300 font-mono">0x</span>
+        </div>
+
+        <!-- XP Pill -->
+        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700/80 text-xs font-bold">
+          <i class="fa-solid fa-bolt text-cyan-400"></i>
+          <span id="xp-count" class="text-cyan-300 font-mono">0 XP</span>
+        </div>
+
+        <!-- Formula Codex Button -->
+        <button onclick="toggleCodex(true)" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/35 text-indigo-300 border border-indigo-500/40 text-xs font-semibold transition" title="Buku Saku Rumus">
+          <i class="fa-solid fa-book-journal-whills"></i>
+          <span class="hidden md:inline">Rumus</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="sound-btn" onclick="toggleSound()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 flex items-center justify-center text-slate-300 transition" title="Suara Efek">
+          <i id="sound-icon" class="fa-solid fa-volume-high text-xs"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-5xl mx-auto px-3 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: MISSION HUB (LOBBY) ==================== -->
+    <section id="lobby-view" class="space-y-6 animate-pop">
+      <!-- Hero Banner -->
+      <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950/60 border border-slate-800 p-6 sm:p-8 shadow-2xl">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              Misi Persiapan Ujian EASE 2 Physics Grade 11 (50 Soal Lengkap)
+            </div>
+            <h2 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight leading-tight">
+              Kuasai Mekanika & <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">Raih Skor Maksimal!</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+              Setiap soal dilengkapi grafik interaktif, verifikasi jawaban instan, serta <strong class="text-cyan-300">pembahasan lengkap langkah demi langkah</strong> dalam Bahasa Indonesia agar kamu paham konsep fisika dan jebakan soal ujian internasional.
+            </p>
+            <div class="pt-2 flex flex-wrap gap-3">
+              <button onclick="startMission('all')" class="px-5 py-3 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition transform hover:-translate-y-0.5">
+                <i class="fa-solid fa-rocket"></i>
+                Mulai Semua 50 Misi
+              </button>
+              <button id="review-mistakes-btn" onclick="startMission('mistakes')" class="hidden px-5 py-3 rounded-2xl bg-rose-500/20 hover:bg-rose-500/30 border border-rose-500/40 text-rose-200 font-bold text-sm flex items-center gap-2 transition">
+                <i class="fa-solid fa-rotate-left"></i>
+                Latih Ulang Soal Salah (<span id="mistake-count">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Overall Progress Card -->
+          <div class="bg-slate-950/70 backdrop-blur-md border border-slate-800 rounded-2xl p-5 min-w-[240px] space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mastery Progress</span>
+              <span id="overall-percent" class="text-sm font-mono font-bold text-cyan-400">0%</span>
+            </div>
+            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+              <div id="overall-bar" class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 text-center">
+              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800/80">
+                <div id="stat-correct" class="text-lg font-extrabold text-emerald-400 font-mono">0</div>
+                <div class="text-[11px] text-slate-400">Benar</div>
+              </div>
+              <div class="bg-slate-900/90 rounded-xl p-2.5 border border-slate-800/80">
+                <div id="stat-answered" class="text-lg font-extrabold text-slate-200 font-mono">0/50</div>
+                <div class="text-[11px] text-slate-400">Selesai</div>
+              </div>
+            </div>
+            <button onclick="resetProgressConfirm()" class="w-full text-[11px] text-slate-500 hover:text-slate-300 underline transition">
+              Reset Semua Progres
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sector Cards Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-map-location-dot text-cyan-400"></i>
+            Pilih Sektor Misi
+          </h3>
+          <span class="text-xs text-slate-400">Klik sektor untuk fokus per topik</span>
+        </div>
+
+        <div id="sectors-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- Quick Question Navigator Grid -->
+      <div class="rounded-3xl bg-slate-900/80 border border-slate-800 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="text-base font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-grid-2 text-indigo-400"></i>
+            Peta Radar 50 Soal (Lompat Langsung)
+          </h3>
+          <div class="flex items-center gap-3 text-xs text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Benar</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500 inline-block"></span> Salah</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-slate-800 border border-slate-700 inline-block"></span> Belum</span>
+          </div>
+        </div>
+        <div id="radar-grid" class="grid grid-cols-5 sm:grid-cols-10 gap-2">
+          <!-- 1..50 buttons injected via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: ACTIVE MISSION (QUIZ ARENA) ==================== -->
+    <section id="arena-view" class="hidden space-y-5 animate-pop">
+      <!-- Arena Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:px-5">
+        <button onclick="goHome()" class="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 px-3.5 py-2 rounded-xl transition">
+          <i class="fa-solid fa-arrow-left"></i>
+          Peta Misi
+        </button>
+
+        <div class="flex-1 max-w-md mx-2">
+          <div class="flex justify-between text-xs font-semibold mb-1">
+            <span id="mission-sector-label" class="text-cyan-400 truncate">Sector 1</span>
+            <span id="mission-counter" class="text-slate-300 font-mono">Soal 1 / 10</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div id="mission-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 to-indigo-500 transition-all duration-300" style="width: 10%"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="difficulty-badge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">Easy</span>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="rounded-3xl bg-slate-900/95 border border-slate-800 shadow-2xl overflow-hidden">
+        <!-- Topic Header -->
+        <div class="bg-slate-950/60 border-b border-slate-800/80 px-5 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span id="q-number-pill" class="px-3 py-1 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 font-mono font-bold text-xs sm:text-sm">
+              ITEM #1
+            </span>
+            <span id="q-topic-text" class="text-xs sm:text-sm font-semibold text-slate-300">
+              Distance, Speed and Acceleration
+            </span>
+          </div>
+          <span id="q-skill-badge" class="text-[11px] font-mono uppercase tracking-wider text-indigo-300 bg-indigo-500/10 border border-indigo-500/25 px-2.5 py-0.5 rounded-full">
+            Knowing
+          </span>
+        </div>
+
+        <!-- Question Body -->
+        <div class="p-5 sm:p-8 space-y-6">
+          <!-- Question Text -->
+          <div id="q-text" class="text-base sm:text-lg font-medium text-slate-100 leading-relaxed space-y-2">
+            <!-- Rendered question -->
+          </div>
+
+          <!-- Optional Diagram / Graph Container -->
+          <div id="q-diagram-wrapper" class="hidden flex justify-center">
+            <div id="q-diagram" class="w-full max-w-lg bg-slate-950/90 border border-slate-800 rounded-2xl p-4 flex flex-col items-center justify-center shadow-inner">
+              <!-- SVG injected here -->
+            </div>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- 4 Option Buttons injected here -->
+          </div>
+
+          <!-- Submit Action Bar -->
+          <div id="submit-bar" class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-400 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-info text-cyan-400"></i>
+              Pilih satu jawaban (A–D), lalu tekan tombol kunci jawaban.
+            </p>
+            <button id="submit-answer-btn" onclick="submitAnswer()" disabled class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-600 disabled:from-slate-800 disabled:to-slate-800 disabled:text-slate-500 disabled:cursor-not-allowed hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 disabled:shadow-none transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-check-double"></i>
+              Kunci Jawaban
+            </button>
+          </div>
+
+          <!-- Instant Feedback & Step-by-Step Explanation Panel -->
+          <div id="feedback-panel" class="hidden rounded-2xl border p-5 sm:p-6 space-y-4 animate-pop">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <div id="feedback-icon-box" class="w-10 h-10 rounded-xl flex items-center justify-center text-lg">
+                  <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                  <h4 id="feedback-title" class="font-extrabold text-base sm:text-lg">Jawaban Tepat! +100 XP</h4>
+                  <p id="feedback-subtitle" class="text-xs text-slate-300">Mantap! Konsep fisika kamu sangat kuat.</p>
+                </div>
+              </div>
+              <div id="xp-earned-badge" class="px-3 py-1 rounded-full font-mono font-bold text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                +100 XP
+              </div>
+            </div>
+
+            <!-- Detailed Indonesian Explanation -->
+            <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-4 sm:p-5 space-y-2.5">
+              <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-400">
+                <i class="fa-solid fa-lightbulb"></i>
+                Pembahasan Lengkap & Kunci Konsep
+              </div>
+              <div id="explanation-text" class="text-sm sm:text-base text-slate-200 leading-relaxed space-y-2">
+                <!-- LaTeX explanation rendered here -->
+              </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="flex items-center justify-between pt-2 gap-3">
+              <button id="prev-q-btn" onclick="navigateQuestion(-1)" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition flex items-center gap-2">
+                <i class="fa-solid fa-chevron-left"></i>
+                Sebelumnya
+              </button>
+              <button id="next-q-btn" onclick="navigateQuestion(1)" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-500/20 transition flex items-center gap-2">
+                <span id="next-q-label">Misi Berikutnya</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MISSION COMPLETE SUMMARY ==================== -->
+    <section id="summary-view" class="hidden max-w-2xl mx-auto animate-pop">
+      <div class="rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-10 text-center space-y-6 shadow-2xl">
+        <div class="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-amber-400 to-orange-600 flex items-center justify-center text-white text-4xl shadow-lg shadow-amber-500/30">
+          <i class="fa-solid fa-trophy"></i>
+        </div>
+        <div class="space-y-2">
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Mission Debriefing</span>
+          <h2 id="summary-title" class="text-2xl sm:text-3xl font-extrabold text-white">Sektor Selesai!</h2>
+          <p id="summary-msg" class="text-sm text-slate-300">Kerja bagus, Agen Fisika! Terus pertahankan konsistensimu menuju ujian EASE 2.</p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+          <div>
+            <div id="sum-score" class="text-xl sm:text-2xl font-extrabold text-emerald-400 font-mono">8/10</div>
+            <div class="text-xs text-slate-400">Skor Misi</div>
+          </div>
+          <div>
+            <div id="sum-accuracy" class="text-xl sm:text-2xl font-extrabold text-cyan-400 font-mono">80%</div>
+            <div class="text-xs text-slate-400">Akurasi</div>
+          </div>
+          <div>
+            <div id="sum-xp" class="text-xl sm:text-2xl font-extrabold text-amber-400 font-mono">+850</div>
+            <div class="text-xs text-slate-400">Total XP</div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button onclick="goHome()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+            Kembali ke Peta Misi
+          </button>
+          <button id="sum-retry-wrong-btn" onclick="startMission('mistakes')" class="hidden w-full sm:w-auto px-6 py-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-rotate-left"></i>
+            Perbaiki Jawaban Salah
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL: FORMULA CODEX (BUKU SAKU RUMUS) ==================== -->
+  <div id="codex-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6">
+    <div class="bg-slate-900 border border-slate-700 rounded-3xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl animate-pop">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-book-journal-whills text-indigo-400 text-lg"></i>
+          <h3 class="font-extrabold text-white text-base sm:text-lg">Buku Saku Rumus — EASE 2 Physics G11</h3>
+        </div>
+        <button onclick="toggleCodex(false)" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="codex-content" class="p-5 sm:p-6 overflow-y-auto space-y-4 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <h4 class="font-bold text-cyan-400 mb-2">1. Kinematics (Kinematika)</h4>
+            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm">
+              <li>• $v = u + at$</li>
+              <li>• $s = ut + \frac{1}{2}at^2$</li>
+              <li>• $s = \frac{1}{2}(u + v)t$</li>
+              <li>• $v^2 = u^2 + 2as$</li>
+              <li>• Gradien grafik $v\text{-}t$ = Percepatan ($a$)</li>
+            </ul>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <h4 class="font-bold text-indigo-400 mb-2">2. Forces & Newton's Laws</h4>
+            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm">
+              <li>• $F_{\text{net}} = ma$</li>
+              <li>• Weight: $W = mg$ ($g \approx 9.81\text{ m s}^{-2}$)</li>
+              <li>• Terminal velocity: $F_{\text{up}} = F_{\text{down}}$</li>
+              <li>• Hukum III Newton: Aksi = $-$Reaksi (jenis gaya sama, benda berbeda)</li>
+            </ul>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <h4 class="font-bold text-amber-400 mb-2">3. Moments & Equilibrium</h4>
+            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm">
+              <li>• Moment: $\tau = F \cdot d_\perp = F L \sin\theta$</li>
+              <li>• Torque of a couple: $\tau = F \times d$</li>
+              <li>• Equilibrium: $\sum F = 0$ dan $\sum \tau = 0$</li>
+            </ul>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <h4 class="font-bold text-emerald-400 mb-2">4. Work, Energy & Power</h4>
+            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm">
+              <li>• Work: $W = F s \cos\theta$</li>
+              <li>• Kinetic Energy: $E_k = \frac{1}{2}mv^2$</li>
+              <li>• Gravitational PE: $\Delta E_p = mg\Delta h$</li>
+              <li>• Power: $P = \frac{W}{t} = Fv$</li>
+            </ul>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <h4 class="font-bold text-rose-400 mb-2">5. Momentum & Collisions</h4>
+            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm">
+              <li>• Momentum: $p = mv$</li>
+              <li>• Impulse: $J = F\Delta t = \Delta p$</li>
+              <li>• Gradien grafik $p\text{-}t$ = Gaya ($F$)</li>
+              <li>• Elastic: $p$ & $E_k$ kekal. Inelastic: hanya $p$ kekal.</li>
+            </ul>
+          </div>
+          <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4">
+            <h4 class="font-bold text-purple-400 mb-2">6. Density, Pressure & Springs</h4>
+            <ul class="space-y-1.5 text-slate-300 text-xs sm:text-sm">
+              <li>• Density: $\rho = \frac{m}{V}$</li>
+              <li>• Hydrostatic Pressure: $p = \rho g h$</li>
+              <li>• Hooke's Law: $F = kx$</li>
+              <li>• Elastic PE: $E = \frac{1}{2}Fx = \frac{1}{2}kx^2$</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Confirmation Modal (No browser confirm/alert) -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl animate-pop">
+      <h4 class="font-bold text-white text-lg">Reset Semua Progres?</h4>
+      <p class="text-sm text-slate-300">Semua XP, streak, dan riwayat jawaban 50 soal akan dikembalikan ke awal.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-sm font-semibold">Batal</button>
+        <button onclick="executeResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold">Ya, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SYNTHESIZED SOUND ENGINE (Web Audio API - Zero External URLs)
+    // =========================================================================
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'select') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.07);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          // Futuristic ascending major triad chime
+          const freqs = [523.25, 659.25, 783.99, 1046.50];
+          freqs.forEach((f, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.frequency.setValueAtTime(f, now + idx * 0.06);
+            g.gain.setValueAtTime(0.12, now + idx * 0.06);
+            g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.06 + 0.28);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(now + idx * 0.06);
+            o.stop(now + idx * 0.06 + 0.29);
+          });
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(220, now);
+          osc.frequency.linearRampToValueAtTime(145, now + 0.25);
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+          osc.start(now);
+          osc.stop(now + 0.29);
+        }
+      } catch (e) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      icon.className = soundEnabled ? 'fa-solid fa-volume-high text-xs text-cyan-400' : 'fa-solid fa-volume-xmark text-xs text-slate-500';
+    }
+
+    // =========================================================================
+    // 2. CONFETTI PARTICLE SYSTEM
+    // =========================================================================
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function spawnConfetti(count = 45) {
+      const colors = ['#38BDF8', '#818CF8', '#34D399', '#FBBF24', '#F472B6'];
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+          y: window.innerHeight * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.8) * 14 - 3,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1,
+          rot: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 12
+        });
+      }
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter(p => p.alpha > 0.02);
+      particles.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.35; // gravity
+        p.alpha -= 0.016;
+        p.rot += p.vRot;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+      });
+      requestAnimationFrame(animateConfetti);
+    }
+    animateConfetti();
+
+    // =========================================================================
+    // 3. CUSTOM SVG ILLUSTRATIONS FOR VISUAL QUESTIONS
+    // =========================================================================
+    const SVGS = {
+      // Item 2 Option Graphs (A, B, C, D)
+      item2A: `<svg viewBox="0 0 180 120" class="w-full h-28">
+        <line x1="28" y1="95" x2="165" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="28" y1="15" x2="28" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="10" y="22" fill="#94A3B8" font-size="8">100</text>
+        <text x="14" y="50" fill="#94A3B8" font-size="8">60</text>
+        <text x="14" y="78" fill="#94A3B8" font-size="8">20</text>
+        <text x="24" y="106" fill="#94A3B8" font-size="8">0</text>
+        <text x="58" y="106" fill="#94A3B8" font-size="8">30</text>
+        <text x="84" y="106" fill="#94A3B8" font-size="8">50</text>
+        <text x="110" y="106" fill="#94A3B8" font-size="8">70</text>
+        <text x="145" y="106" fill="#94A3B8" font-size="8">100</text>
+        <polyline points="28,95 64,48 90,48 116,18" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      item2B: `<svg viewBox="0 0 180 120" class="w-full h-28">
+        <line x1="28" y1="95" x2="165" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="28" y1="15" x2="28" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="10" y="22" fill="#94A3B8" font-size="8">100</text>
+        <text x="14" y="50" fill="#94A3B8" font-size="8">60</text>
+        <text x="14" y="78" fill="#94A3B8" font-size="8">20</text>
+        <text x="24" y="106" fill="#94A3B8" font-size="8">0</text>
+        <text x="58" y="106" fill="#94A3B8" font-size="8">30</text>
+        <text x="84" y="106" fill="#94A3B8" font-size="8">50</text>
+        <text x="110" y="106" fill="#94A3B8" font-size="8">70</text>
+        <text x="145" y="106" fill="#94A3B8" font-size="8">100</text>
+        <polyline points="28,95 64,48 90,48 116,78" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      item2C: `<svg viewBox="0 0 180 120" class="w-full h-28">
+        <line x1="28" y1="95" x2="165" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="28" y1="15" x2="28" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="10" y="22" fill="#94A3B8" font-size="8">100</text>
+        <text x="14" y="50" fill="#94A3B8" font-size="8">60</text>
+        <text x="14" y="78" fill="#94A3B8" font-size="8">20</text>
+        <text x="24" y="106" fill="#94A3B8" font-size="8">0</text>
+        <text x="58" y="106" fill="#94A3B8" font-size="8">30</text>
+        <text x="84" y="106" fill="#94A3B8" font-size="8">50</text>
+        <text x="110" y="106" fill="#94A3B8" font-size="8">70</text>
+        <text x="145" y="106" fill="#94A3B8" font-size="8">100</text>
+        <polyline points="28,95 64,48 90,48 142,18" fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>`,
+      item2D: `<svg viewBox="0 0 180 120" class="w-full h-28">
+        <line x1="28" y1="95" x2="165" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <line x1="28" y1="15" x2="28" y2="95" stroke="#94A3B8" stroke-width="1.5"/>
+        <text x="10" y="22" fill="#94A3B8" font-size="8">100</text>
+        <text x="14" y="50" fill="#94A3B8" font-size="8">60</text>
+        <text x="14" y="78" fill="#94A3B8" font-size="8">20</text>
+        <text x="24" y="106" fill="#94A3B8" font-size="8">0</text>
+        <text x="58" y="106" fill="#94A3B8" font-size="8">30</text>
+        <text x="84" y="106" fill="#94A3B8" font-size="8">50</text>
+        <text x="110" y="106" fill="#94A3B8" font-size="8">70</text>
+        <text x="145" y="106" fill="#94A3B8" font-size="8">100</text>
+        <line x1="28" y1="95" x2="116" y2="18" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>`,
+
+      // Item 3: Velocity-time graph
+      item3: `<svg viewBox="0 0 320 210" class="w-full max-w-sm">
+        <g stroke="#1E293B" stroke-width="1">
+          <line x1="50" y1="30" x2="290" y2="30"/><line x1="50" y1="60" x2="290" y2="60"/>
+          <line x1="50" y1="90" x2="290" y2="90"/><line x1="50" y1="120" x2="290" y2="120"/>
+          <line x1="50" y1="150" x2="290" y2="150"/>
+          <line x1="90" y1="20" x2="90" y2="180"/><line x1="130" y1="20" x2="130" y2="180"/>
+          <line x1="170" y1="20" x2="170" y2="180"/><line x1="210" y1="20" x2="210" y2="180"/>
+          <line x1="250" y1="20" x2="250" y2="180"/><line x1="290" y1="20" x2="290" y2="180"/>
+        </g>
+        <line x1="50" y1="180" x2="300" y2="180" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="50" y1="15" x2="50" y2="180" stroke="#94A3B8" stroke-width="2"/>
+        <text x="28" y="34" fill="#CBD5E1" font-size="11">10</text>
+        <text x="34" y="64" fill="#CBD5E1" font-size="11">8</text>
+        <text x="34" y="94" fill="#CBD5E1" font-size="11">6</text>
+        <text x="34" y="124" fill="#CBD5E1" font-size="11">4</text>
+        <text x="34" y="154" fill="#CBD5E1" font-size="11">2</text>
+        <text x="34" y="184" fill="#CBD5E1" font-size="11">0</text>
+        <text x="47" y="196" fill="#CBD5E1" font-size="11">0</text>
+        <text x="87" y="196" fill="#CBD5E1" font-size="11">1</text>
+        <text x="127" y="196" fill="#CBD5E1" font-size="11">2</text>
+        <text x="167" y="196" fill="#CBD5E1" font-size="11">3</text>
+        <text x="207" y="196" fill="#CBD5E1" font-size="11">4</text>
+        <text x="247" y="196" fill="#CBD5E1" font-size="11">5</text>
+        <text x="287" y="196" fill="#CBD5E1" font-size="11">6</text>
+        <text x="165" y="209" fill="#38BDF8" font-size="11" font-weight="bold">t / s</text>
+        <text x="12" y="110" fill="#38BDF8" font-size="11" font-weight="bold" transform="rotate(-90 12 110)">v / m s⁻¹</text>
+        <!-- Line: (0,3)->(50,135), (2,7)->(130,75), (6,10)->(290,30) -->
+        <polyline points="50,135 130,75 290,30" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="135" r="3.5" fill="#FBBF24"/>
+        <circle cx="130" cy="75" r="4" fill="#FBBF24"/>
+        <circle cx="290" cy="30" r="3.5" fill="#FBBF24"/>
+      </svg>`,
+
+      // Item 6: t^2 vs h graph
+      item6: `<svg viewBox="0 0 260 180" class="w-full max-w-xs">
+        <line x1="45" y1="150" x2="235" y2="150" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="45" y1="20" x2="45" y2="150" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="45" y1="150" x2="220" y2="35" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
+        <text x="130" y="170" fill="#CBD5E1" font-size="12" font-weight="bold">h / m</text>
+        <text x="18" y="95" fill="#CBD5E1" font-size="12" font-weight="bold" transform="rotate(-90 18 95)">t² / s²</text>
+        <text x="125" y="75" fill="#34D399" font-size="11">Gradient = G</text>
+      </svg>`,
+
+      // Item 10: Vector triangle
+      item10: `<svg viewBox="0 0 280 220" class="w-full max-w-xs">
+        <defs>
+          <marker id="arrowCyan" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#38BDF8"/>
+          </marker>
+          <marker id="arrowAmber" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#FBBF24"/>
+          </marker>
+          <marker id="arrowEmerald" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L7,3 z" fill="#34D399"/>
+          </marker>
+        </defs>
+        <!-- North dashed reference -->
+        <line x1="190" y1="205" x2="190" y2="20" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="185" y="15" fill="#CBD5E1" font-size="12" font-weight="bold">N</text>
+        <!-- Aircraft airspeed vector (500 km/h) -->
+        <line x1="190" y1="195" x2="80" y2="55" stroke="#38BDF8" stroke-width="2.5" marker-end="url(#arrowCyan)"/>
+        <text x="58" y="135" fill="#38BDF8" font-size="11" font-weight="bold">500 km/h</text>
+        <!-- Wind vector (300 km/h) -->
+        <line x1="80" y1="55" x2="185" y2="55" stroke="#FBBF24" stroke-width="2.5" marker-end="url(#arrowAmber)"/>
+        <text x="92" y="45" fill="#FBBF24" font-size="11" font-weight="bold">wind 300 km/h</text>
+        <!-- Resultant (North) -->
+        <line x1="190" y1="195" x2="190" y2="62" stroke="#34D399" stroke-width="2.5" stroke-dasharray="6 3" marker-end="url(#arrowEmerald)"/>
+        <text x="198" y="122" fill="#34D399" font-size="11" font-weight="bold">resultant</text>
+        <text x="198" y="136" fill="#34D399" font-size="11">(north)</text>
+        <!-- Angle theta arc -->
+        <path d="M 190 160 A 35 35 0 0 0 168 167" fill="none" stroke="#F472B6" stroke-width="2"/>
+        <text x="171" y="153" fill="#F472B6" font-size="12" font-weight="bold">θ</text>
+      </svg>`,
+
+      // Item 13: Truck v-t graph (cm/s)
+      item13: `<svg viewBox="0 0 300 200" class="w-full max-w-sm">
+        <g stroke="#1E293B" stroke-width="1">
+          <line x1="55" y1="30" x2="265" y2="30"/><line x1="55" y1="60" x2="265" y2="60"/>
+          <line x1="55" y1="90" x2="265" y2="90"/><line x1="55" y1="120" x2="265" y2="120"/>
+          <line x1="55" y1="150" x2="265" y2="150"/>
+          <line x1="125" y1="20" x2="125" y2="170"/><line x1="195" y1="20" x2="195" y2="170"/>
+          <line x1="265" y1="20" x2="265" y2="170"/>
+        </g>
+        <line x1="55" y1="170" x2="275" y2="170" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="55" y1="15" x2="55" y2="170" stroke="#94A3B8" stroke-width="2"/>
+        <text x="26" y="64" fill="#CBD5E1" font-size="11">120</text>
+        <text x="32" y="100" fill="#CBD5E1" font-size="11">80</text>
+        <text x="32" y="136" fill="#CBD5E1" font-size="11">40</text>
+        <text x="38" y="172" fill="#CBD5E1" font-size="11">0</text>
+        <text x="52" y="186" fill="#CBD5E1" font-size="11">0</text>
+        <text x="122" y="186" fill="#CBD5E1" font-size="11">1</text>
+        <text x="192" y="186" fill="#CBD5E1" font-size="11">2</text>
+        <text x="262" y="186" fill="#CBD5E1" font-size="11">3</text>
+        <text x="155" y="198" fill="#38BDF8" font-size="11" font-weight="bold">t / s</text>
+        <text x="14" y="115" fill="#38BDF8" font-size="11" font-weight="bold" transform="rotate(-90 14 115)">v / cm s⁻¹</text>
+        <!-- Line from (0,40) -> (55,132) to (3,130) -> (265,51) -->
+        <line x1="55" y1="132" x2="265" y2="51" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="55" cy="132" r="3.5" fill="#FBBF24"/>
+        <circle cx="265" cy="51" r="3.5" fill="#FBBF24"/>
+        <text x="225" y="43" fill="#FBBF24" font-size="10">(3.0, 130)</text>
+      </svg>`,
+
+      // Item 16: Sledge on rough snow slope P to Q
+      item16: `<svg viewBox="0 0 300 160" class="w-full max-w-sm">
+        <line x1="25" y1="135" x2="275" y2="135" stroke="#64748B" stroke-width="2"/>
+        <line x1="25" y1="30" x2="275" y2="135" stroke="#94A3B8" stroke-width="3"/>
+        <!-- Sledge at P -->
+        <g transform="translate(52, 41) rotate(22.8)">
+          <rect x="-12" y="-12" width="24" height="12" rx="2" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.5"/>
+          <text x="-4" y="-18" fill="#FBBF24" font-size="12" font-weight="bold">P</text>
+        </g>
+        <!-- Sledge at Q -->
+        <g transform="translate(225, 114) rotate(22.8)">
+          <rect x="-12" y="-12" width="24" height="12" rx="2" fill="#818CF8" stroke="#E0E7FF" stroke-width="1.5"/>
+          <text x="-4" y="-18" fill="#FBBF24" font-size="12" font-weight="bold">Q</text>
+        </g>
+      </svg>`,
+
+      // Item 17: Skydiver velocity-time graph
+      item17: `<svg viewBox="0 0 300 190" class="w-full max-w-sm">
+        <line x1="45" y1="160" x2="280" y2="160" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="45" y1="20" x2="45" y2="160" stroke="#94A3B8" stroke-width="2"/>
+        <!-- Curve -->
+        <path d="M 45 40 L 115 40 Q 135 115 200 122 L 265 122" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        <!-- Ticks t1 and t3 -->
+        <line x1="115" y1="155" x2="115" y2="165" stroke="#FBBF24" stroke-width="2"/>
+        <line x1="200" y1="155" x2="200" y2="165" stroke="#FBBF24" stroke-width="2"/>
+        <text x="110" y="178" fill="#FBBF24" font-size="11" font-weight="bold">t₁</text>
+        <text x="195" y="178" fill="#FBBF24" font-size="11" font-weight="bold">t₃</text>
+        <text x="150" y="182" fill="#CBD5E1" font-size="11">time</text>
+        <text x="16" y="105" fill="#CBD5E1" font-size="11" transform="rotate(-90 16 105)">velocity</text>
+      </svg>`,
+
+      // Item 18: Marble in syrup options A, B, C, D
+      item18A: `<svg viewBox="0 0 150 135" class="w-full h-32">
+        <defs>
+          <marker id="arrUp" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,6 L6,3 L0,0 z" fill="#34D399"/></marker>
+          <marker id="arrDn" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,6 L6,3 L0,0 z" fill="#F43F5E"/></marker>
+        </defs>
+        <circle cx="75" cy="65" r="11" fill="#94A3B8" stroke="#F8FAFC" stroke-width="1.5"/>
+        <!-- Upthrust (22px) + Drag (33px) = 55px up -->
+        <line x1="69" y1="54" x2="69" y2="32" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="18" y="42" fill="#34D399" font-size="9">upthrust</text>
+        <line x1="81" y1="54" x2="81" y2="21" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="87" y="34" fill="#34D399" font-size="9">drag</text>
+        <!-- Weight (55px down) -->
+        <line x1="75" y1="76" x2="75" y2="128" stroke="#F43F5E" stroke-width="2.2" marker-end="url(#arrDn)"/>
+        <text x="82" y="108" fill="#F43F5E" font-size="9">weight</text>
+      </svg>`,
+      item18B: `<svg viewBox="0 0 150 135" class="w-full h-32">
+        <circle cx="75" cy="65" r="11" fill="#94A3B8" stroke="#F8FAFC" stroke-width="1.5"/>
+        <!-- Two long upward arrows -->
+        <line x1="69" y1="54" x2="69" y2="16" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="18" y="34" fill="#34D399" font-size="9">upthrust</text>
+        <line x1="81" y1="54" x2="81" y2="16" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="87" y="34" fill="#34D399" font-size="9">drag</text>
+        <!-- Weight -->
+        <line x1="75" y1="76" x2="75" y2="122" stroke="#F43F5E" stroke-width="2.2" marker-end="url(#arrDn)"/>
+        <text x="82" y="104" fill="#F43F5E" font-size="9">weight</text>
+      </svg>`,
+      item18C: `<svg viewBox="0 0 150 135" class="w-full h-32">
+        <circle cx="75" cy="65" r="11" fill="#94A3B8" stroke="#F8FAFC" stroke-width="1.5"/>
+        <!-- Two short upward arrows -->
+        <line x1="69" y1="54" x2="69" y2="35" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="18" y="42" fill="#34D399" font-size="9">upthrust</text>
+        <line x1="81" y1="54" x2="81" y2="35" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="87" y="42" fill="#34D399" font-size="9">drag</text>
+        <!-- Long Weight -->
+        <line x1="75" y1="76" x2="75" y2="128" stroke="#F43F5E" stroke-width="2.2" marker-end="url(#arrDn)"/>
+        <text x="82" y="108" fill="#F43F5E" font-size="9">weight</text>
+      </svg>`,
+      item18D: `<svg viewBox="0 0 150 135" class="w-full h-32">
+        <circle cx="75" cy="65" r="11" fill="#94A3B8" stroke="#F8FAFC" stroke-width="1.5"/>
+        <line x1="69" y1="54" x2="69" y2="35" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="18" y="42" fill="#34D399" font-size="9">upthrust</text>
+        <line x1="81" y1="54" x2="81" y2="18" stroke="#34D399" stroke-width="2.2" marker-end="url(#arrUp)"/>
+        <text x="87" y="34" fill="#34D399" font-size="9">drag</text>
+        <!-- Weight equal to drag alone -->
+        <line x1="75" y1="76" x2="75" y2="112" stroke="#F43F5E" stroke-width="2.2" marker-end="url(#arrDn)"/>
+        <text x="82" y="98" fill="#F43F5E" font-size="9">weight</text>
+      </svg>`,
+
+      // Item 24: Spanner with angle 30 deg
+      item24: `<svg viewBox="0 0 320 140" class="w-full max-w-sm">
+        <!-- Spanner handle -->
+        <rect x="45" y="64" width="195" height="10" rx="3" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.5"/>
+        <!-- Nut -->
+        <circle cx="42" cy="69" r="16" fill="#475569" stroke="#CBD5E1" stroke-width="2"/>
+        <text x="32" y="100" fill="#CBD5E1" font-size="11">nut</text>
+        <!-- Dashed horizontal reference -->
+        <line x1="240" y1="69" x2="305" y2="69" stroke="#64748B" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <!-- Force F at 30 deg -->
+        <line x1="240" y1="69" x2="295" y2="37" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrowCyan)"/>
+        <text x="298" y="34" fill="#38BDF8" font-size="13" font-weight="bold">F</text>
+        <!-- Angle arc -->
+        <path d="M 272 69 A 32 32 0 0 0 267 53" fill="none" stroke="#FBBF24" stroke-width="1.8"/>
+        <text x="275" y="62" fill="#FBBF24" font-size="11" font-weight="bold">30°</text>
+        <!-- Length L dimension -->
+        <line x1="42" y1="115" x2="240" y2="115" stroke="#34D399" stroke-width="1.5"/>
+        <line x1="42" y1="110" x2="42" y2="120" stroke="#34D399" stroke-width="1.5"/>
+        <line x1="240" y1="76" x2="240" y2="120" stroke="#64748B" stroke-width="1" stroke-dasharray="2 2"/>
+        <text x="137" y="131" fill="#34D399" font-size="12" font-weight="bold">L</text>
+      </svg>`,
+
+      // Item 25: Couple 12N, 0.50m
+      item25: `<svg viewBox="0 0 300 150" class="w-full max-w-sm">
+        <rect x="45" y="70" width="210" height="10" rx="2" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.5"/>
+        <!-- Left 12 N Up -->
+        <line x1="50" y1="70" x2="50" y2="20" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrowCyan)"/>
+        <text x="60" y="32" fill="#38BDF8" font-size="12" font-weight="bold">12 N</text>
+        <!-- Right 12 N Down -->
+        <line x1="250" y1="80" x2="250" y2="130" stroke="#38BDF8" stroke-width="3" marker-end="url(#arrowCyan)"/>
+        <text x="210" y="132" fill="#38BDF8" font-size="12" font-weight="bold">12 N</text>
+        <!-- Distance 0.50 m -->
+        <line x1="55" y1="100" x2="245" y2="100" stroke="#FBBF24" stroke-width="1.5"/>
+        <text x="130" y="116" fill="#FBBF24" font-size="12" font-weight="bold">0.50 m</text>
+      </svg>`,
+
+      // Item 26: Uniform beam pivoted at P
+      item26: `<svg viewBox="0 0 320 175" class="w-full max-w-sm">
+        <!-- Beam -->
+        <rect x="30" y="65" width="260" height="10" rx="2" fill="#94A3B8" stroke="#E2E8F0" stroke-width="1.5"/>
+        <!-- Pivot P at 0.30m from left (30 + 0.3*260 = 108) -->
+        <polygon points="108,75 96,98 120,98" fill="#FBBF24" stroke="#FEF3C7" stroke-width="1.5"/>
+        <text x="104" y="114" fill="#FBBF24" font-size="12" font-weight="bold">P</text>
+        <!-- 3.0 kg load at left end (x=36) -->
+        <line x1="36" y1="75" x2="36" y2="105" stroke="#CBD5E1" stroke-width="1.8"/>
+        <rect x="22" y="105" width="28" height="24" rx="3" fill="#475569" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="27" y="121" fill="#F8FAFC" font-size="10">3.0</text>
+        <text x="18" y="143" fill="#38BDF8" font-size="11" font-weight="bold">3.0 kg</text>
+        <!-- 5.0 kg load at 0.40m right of P (108 + 0.4*260 = 212) -->
+        <line x1="212" y1="75" x2="212" y2="105" stroke="#CBD5E1" stroke-width="1.8"/>
+        <rect x="198" y="105" width="28" height="24" rx="3" fill="#475569" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="203" y="121" fill="#F8FAFC" font-size="10">5.0</text>
+        <text x="194" y="143" fill="#38BDF8" font-size="11" font-weight="bold">5.0 kg</text>
+        <!-- Dimensions -->
+        <line x1="36" y1="25" x2="108" y2="25" stroke="#34D399" stroke-width="1.5"/>
+        <text x="54" y="19" fill="#34D399" font-size="11" font-weight="bold">0.30 m</text>
+        <line x1="108" y1="45" x2="212" y2="45" stroke="#34D399" stroke-width="1.5"/>
+        <text x="142" y="39" fill="#34D399" font-size="11" font-weight="bold">0.40 m</text>
+      </svg>`,
+
+      // Item 28: Lamp hanging + 4 Vector Triangles
+      item28Main: `<svg viewBox="0 0 260 130" class="w-full max-w-xs">
+        <line x1="30" y1="20" x2="230" y2="20" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="40" y1="20" x2="130" y2="72" stroke="#38BDF8" stroke-width="2.5"/>
+        <line x1="220" y1="20" x2="130" y2="72" stroke="#38BDF8" stroke-width="2.5"/>
+        <circle cx="130" cy="72" r="4" fill="#FBBF24"/>
+        <line x1="130" y1="72" x2="130" y2="112" stroke="#F43F5E" stroke-width="2.5" marker-end="url(#arrDn)"/>
+        <text x="138" y="102" fill="#F43F5E" font-size="12" font-weight="bold">20 N</text>
+        <text x="65" y="34" fill="#CBD5E1" font-size="10">30°</text>
+        <text x="180" y="34" fill="#CBD5E1" font-size="10">30°</text>
+      </svg>`,
+      item28A: `<svg viewBox="0 0 150 110" class="w-full h-24">
+        <circle cx="75" cy="55" r="3" fill="#FBBF24"/>
+        <line x1="75" y1="55" x2="30" y2="28" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <line x1="75" y1="55" x2="120" y2="28" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <line x1="75" y1="55" x2="75" y2="100" stroke="#F43F5E" stroke-width="2" marker-end="url(#arrDn)"/>
+        <text x="82" y="92" fill="#F43F5E" font-size="10">20 N</text>
+      </svg>`,
+      item28B: `<svg viewBox="0 0 150 110" class="w-full h-24">
+        <!-- Open triangle -->
+        <line x1="45" y1="20" x2="45" y2="85" stroke="#F43F5E" stroke-width="2" marker-end="url(#arrDn)"/>
+        <line x1="45" y1="88" x2="105" y2="55" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <line x1="108" y1="52" x2="65" y2="28" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <text x="20" y="56" fill="#F43F5E" font-size="9">20 N</text>
+      </svg>`,
+      item28C: `<svg viewBox="0 0 150 110" class="w-full h-24">
+        <!-- Closed head-to-tail triangle -->
+        <line x1="45" y1="18" x2="45" y2="88" stroke="#F43F5E" stroke-width="2" marker-end="url(#arrDn)"/>
+        <line x1="45" y1="92" x2="108" y2="55" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <line x1="110" y1="53" x2="48" y2="18" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <text x="18" y="56" fill="#F43F5E" font-size="9">20 N</text>
+      </svg>`,
+      item28D: `<svg viewBox="0 0 150 110" class="w-full h-24">
+        <!-- Head-to-head collision -->
+        <line x1="45" y1="18" x2="45" y2="88" stroke="#F43F5E" stroke-width="2" marker-end="url(#arrDn)"/>
+        <line x1="45" y1="92" x2="108" y2="55" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <line x1="45" y1="18" x2="108" y2="52" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+        <text x="18" y="56" fill="#F43F5E" font-size="9">20 N</text>
+      </svg>`,
+
+      // Item 30: Truck rolling down 25m slope
+      item30: `<svg viewBox="0 0 300 165" class="w-full max-w-sm">
+        <path d="M 35 35 Q 115 135 265 135" fill="none" stroke="#94A3B8" stroke-width="3"/>
+        <line x1="35" y1="35" x2="35" y2="135" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="35" y1="135" x2="80" y2="135" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <!-- Height 25 m -->
+        <line x1="55" y1="38" x2="55" y2="132" stroke="#FBBF24" stroke-width="1.5"/>
+        <text x="62" y="90" fill="#FBBF24" font-size="11" font-weight="bold">25 m</text>
+        <!-- Truck X -->
+        <rect x="28" y="20" width="24" height="14" rx="2" fill="#38BDF8" transform="rotate(35 35 35)"/>
+        <text x="65" y="28" fill="#38BDF8" font-size="11" font-weight="bold">X (at rest)</text>
+        <!-- Truck Y -->
+        <rect x="220" y="120" width="26" height="14" rx="2" fill="#34D399"/>
+        <text x="195" y="153" fill="#34D399" font-size="11" font-weight="bold">Y (12 m s⁻¹)</text>
+      </svg>`,
+
+      // Item 37: Momentum-time graph
+      item37: `<svg viewBox="0 0 310 205" class="w-full max-w-sm">
+        <line x1="55" y1="170" x2="285" y2="170" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="55" y1="20" x2="55" y2="170" stroke="#94A3B8" stroke-width="2"/>
+        <text x="20" y="34" fill="#CBD5E1" font-size="10">5000</text>
+        <text x="20" y="61" fill="#CBD5E1" font-size="10">4000</text>
+        <text x="20" y="88" fill="#CBD5E1" font-size="10">3000</text>
+        <text x="20" y="115" fill="#CBD5E1" font-size="10">2000</text>
+        <text x="20" y="142" fill="#CBD5E1" font-size="10">1000</text>
+        <text x="38" y="172" fill="#CBD5E1" font-size="10">0</text>
+        <text x="52" y="185" fill="#CBD5E1" font-size="10">0</text>
+        <text x="87" y="185" fill="#CBD5E1" font-size="10">1</text>
+        <text x="122" y="185" fill="#CBD5E1" font-size="10">2</text>
+        <text x="157" y="185" fill="#CBD5E1" font-size="10">3</text>
+        <text x="192" y="185" fill="#CBD5E1" font-size="10">4</text>
+        <text x="227" y="185" fill="#CBD5E1" font-size="10">5</text>
+        <text x="262" y="185" fill="#CBD5E1" font-size="10">6</text>
+        <text x="160" y="199" fill="#38BDF8" font-size="11" font-weight="bold">t / s</text>
+        <text x="12" y="118" fill="#38BDF8" font-size="10" font-weight="bold" transform="rotate(-90 12 118)">p / kg m s⁻¹</text>
+        <polyline points="55,170 195,30 270,30" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="195" cy="30" r="3.5" fill="#FBBF24"/>
+      </svg>`,
+
+      // Item 43: Solid copper cylinder
+      item43: `<svg viewBox="0 0 220 150" class="w-full max-w-xs">
+        <line x1="30" y1="125" x2="190" y2="125" stroke="#94A3B8" stroke-width="2"/>
+        <rect x="85" y="35" width="46" height="90" fill="#D97706" fill-opacity="0.35" stroke="#F59E0B" stroke-width="2"/>
+        <ellipse cx="108" cy="35" rx="23" ry="6" fill="#F59E0B" fill-opacity="0.5" stroke="#FBBF24" stroke-width="1.5"/>
+        <text x="35" y="82" fill="#FBBF24" font-size="11" font-weight="bold">copper</text>
+        <line x1="145" y1="35" x2="145" y2="125" stroke="#38BDF8" stroke-width="1.5"/>
+        <text x="153" y="83" fill="#38BDF8" font-size="12" font-weight="bold">h</text>
+      </svg>`,
+
+      // Item 46: Force-extension curve P, Q, R, S
+      item46: `<svg viewBox="0 0 280 190" class="w-full max-w-xs">
+        <line x1="45" y1="160" x2="255" y2="160" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="45" y1="20" x2="45" y2="160" stroke="#94A3B8" stroke-width="2"/>
+        <!-- Straight line to Q, then curve to R and break at S -->
+        <path d="M 45 160 L 135 65 Q 175 42 235 38" fill="none" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="90" cy="112" r="4" fill="#FBBF24"/><text x="95" y="125" fill="#FBBF24" font-size="11" font-weight="bold">P</text>
+        <circle cx="135" cy="65" r="4" fill="#FBBF24"/><text x="138" y="80" fill="#FBBF24" font-size="11" font-weight="bold">Q</text>
+        <circle cx="185" cy="44" r="4" fill="#FBBF24"/><text x="185" y="60" fill="#FBBF24" font-size="11" font-weight="bold">R</text>
+        <circle cx="235" cy="38" r="4" fill="#F43F5E"/><text x="237" y="54" fill="#F43F5E" font-size="11" font-weight="bold">S</text>
+        <text x="125" y="180" fill="#CBD5E1" font-size="11">extension</text>
+        <text x="18" y="100" fill="#CBD5E1" font-size="11" transform="rotate(-90 18 100)">force</text>
+      </svg>`,
+
+      // Item 47: Extension vs force graph
+      item47: `<svg viewBox="0 0 300 200" class="w-full max-w-sm">
+        <line x1="55" y1="165" x2="275" y2="165" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="55" y1="20" x2="55" y2="165" stroke="#94A3B8" stroke-width="2"/>
+        <text x="25" y="34" fill="#CBD5E1" font-size="10">0.04</text>
+        <text x="25" y="67" fill="#CBD5E1" font-size="10">0.03</text>
+        <text x="25" y="100" fill="#CBD5E1" font-size="10">0.02</text>
+        <text x="25" y="133" fill="#CBD5E1" font-size="10">0.01</text>
+        <text x="25" y="166" fill="#CBD5E1" font-size="10">0.00</text>
+        <text x="52" y="180" fill="#CBD5E1" font-size="10">0</text>
+        <text x="87" y="180" fill="#CBD5E1" font-size="10">1</text>
+        <text x="122" y="180" fill="#CBD5E1" font-size="10">2</text>
+        <text x="157" y="180" fill="#CBD5E1" font-size="10">3</text>
+        <text x="192" y="180" fill="#CBD5E1" font-size="10">4</text>
+        <text x="227" y="180" fill="#CBD5E1" font-size="10">5</text>
+        <text x="262" y="180" fill="#CBD5E1" font-size="10">6</text>
+        <text x="145" y="196" fill="#38BDF8" font-size="11" font-weight="bold">force / N</text>
+        <text x="14" y="118" fill="#38BDF8" font-size="10" font-weight="bold" transform="rotate(-90 14 118)">extension / m</text>
+        <line x1="55" y1="165" x2="265" y2="31" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="265" cy="31" r="3.5" fill="#FBBF24"/>
+      </svg>`,
+
+      // Item 49: Composite wires
+      item49: `<svg viewBox="0 0 320 140" class="w-full max-w-sm">
+        <text x="35" y="20" fill="#CBD5E1" font-size="11">first wire: 2.0 m of P + 2.0 m of Q</text>
+        <rect x="40" y="28" width="120" height="18" fill="#64748B" stroke="#E2E8F0" stroke-width="1.5"/>
+        <text x="95" y="41" fill="#FFFFFF" font-size="11" font-weight="bold">P</text>
+        <rect x="160" y="28" width="120" height="18" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.5"/>
+        <text x="215" y="41" fill="#38BDF8" font-size="11" font-weight="bold">Q</text>
+
+        <text x="35" y="78" fill="#CBD5E1" font-size="11">second wire: 3.0 m of P + 1.0 m of Q</text>
+        <rect x="40" y="86" width="180" height="18" fill="#64748B" stroke="#E2E8F0" stroke-width="1.5"/>
+        <text x="125" y="99" fill="#FFFFFF" font-size="11" font-weight="bold">P</text>
+        <rect x="220" y="86" width="60" height="18" fill="#1E293B" stroke="#E2E8F0" stroke-width="1.5"/>
+        <text x="245" y="99" fill="#38BDF8" font-size="11" font-weight="bold">Q</text>
+      </svg>`,
+
+      // Item 50: Work done area under F-x graph
+      item50: `<svg viewBox="0 0 260 180" class="w-full max-w-xs">
+        <line x1="45" y1="150" x2="235" y2="150" stroke="#94A3B8" stroke-width="2"/>
+        <line x1="45" y1="20" x2="45" y2="150" stroke="#94A3B8" stroke-width="2"/>
+        <polygon points="45,150 205,40 205,150" fill="#38BDF8" fill-opacity="0.15"/>
+        <line x1="45" y1="150" x2="205" y2="40" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+        <line x1="45" y1="40" x2="205" y2="40" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <line x1="205" y1="40" x2="205" y2="150" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="28" y="44" fill="#FBBF24" font-size="12" font-weight="bold">F</text>
+        <text x="201" y="166" fill="#FBBF24" font-size="12" font-weight="bold">x</text>
+        <text x="115" y="172" fill="#CBD5E1" font-size="11">extension</text>
+        <text x="18" y="95" fill="#CBD5E1" font-size="11" transform="rotate(-90 18 95)">force</text>
+      </svg>`
+    };
+
+    // =========================================================================
+    // 4. COMPLETE DATASET OF ALL 50 EASE 2 PHYSICS QUESTIONS
+    // =========================================================================
+    const SECTORS = [
+      { id: 1, name: "Sector 1: Kinematics & Free Fall", desc: "Gerak lurus, grafik jarak/kecepatan, persamaan GLBB, gerak jatuh bebas & proyektil.", icon: "fa-gauge-high", color: "cyan", range: [1, 10] },
+      { id: 2, name: "Sector 2: Vectors & Newton's Laws", desc: "Skalar & vektor, resultan vektor, inersia, hukum Newton, gaya gesek & terminal velocity.", icon: "fa-compass-drafting", color: "indigo", range: [11, 20] },
+      { id: 3, name: "Sector 3: Moments, Equilibrium & Energy", desc: "Satuan SI, momen gaya (torsi), kopel, kesetimbangan benda tegar, usaha & kekekalan energi.", icon: "fa-scale-balanced", color: "amber", range: [21, 30] },
+      { id: 4, name: "Sector 4: Power, Momentum & Collisions", desc: "Efisiensi, daya mekanik, energi kinetik/potensial, impuls, momentum & tumbukan.", icon: "fa-burst", color: "emerald", range: [31, 40] },
+      { id: 5, name: "Sector 5: Density, Pressure & Deformation", desc: "Massa jenis, tekanan hidrostatis, gaya apung (upthrust), hukum Hooke & energi pegas.", icon: "fa-cubes-stacked", color: "purple", range: [41, 50] }
+    ];
+
+    const QUESTIONS = [
+      {
+        id: 1, sector: 1, topic: "Distance, Speed and Acceleration", skill: "Knowing", difficulty: "Easy",
+        question: "What is the definition of velocity?",
+        options: [
+          "distance moved per unit time",
+          "displacement multiplied by time",
+          "change in speed per unit time",
+          "rate of change of displacement"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Konsep Utama:</strong> Kecepatan (<em>velocity</em>) adalah besaran vektor yang menyatakan seberapa cepat posisi suatu benda berpindah ke arah tertentu.</p>
+        <p>$$v = \\frac{\\Delta s}{\\Delta t}$$</p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Opsi A</strong> adalah definisi <em>speed</em> (kelajuan, besaran skalar).</li>
+          <li><strong>Opsi C</strong> mirip dengan percepatan (<em>acceleration</em>).</li>
+          <li><strong>Opsi D</strong> (<em>rate of change of displacement</em> / laju perubahan perpindahan) adalah definisi paling tepat untuk <em>velocity</em>.</li>
+        </ul>`
+      },
+      {
+        id: 2, sector: 1, topic: "Motion Graphs", skill: "Understanding", difficulty: "Medium",
+        question: "A runner jogs away from the start for a distance of $60\\text{ m}$ in a time of $30\\text{ s}$.<br>The runner rests for $20\\text{ s}$ and then jogs $40\\text{ m}$ back towards the start in a time of $20\\text{ s}$.<br>Which graph shows the <strong>distance travelled</strong> by the runner against time?",
+        optionSvgs: [SVGS.item2A, SVGS.item2B, SVGS.item2C, SVGS.item2D],
+        options: [
+          "Naik ke $60\\text{ m}$ ($30\\text{ s}$), datar hingga $50\\text{ s}$, lalu naik ke $100\\text{ m}$ pada $70\\text{ s}$",
+          "Naik ke $60\\text{ m}$ ($30\\text{ s}$), datar hingga $50\\text{ s}$, lalu turun ke $20\\text{ m}$ pada $70\\text{ s}$",
+          "Naik ke $60\\text{ m}$ ($30\\text{ s}$), datar hingga $50\\text{ s}$, lalu naik ke $100\\text{ m}$ pada $90\\text{ s}$",
+          "Garis lurus tunggal dari $0\\text{ m}$ ke $100\\text{ m}$ pada $70\\text{ s}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Hati-hati Jebakan Grafik!</strong> Soal menanyakan <strong>distance travelled</strong> (jarak tempuh = skalar), BUKAN <em>displacement</em> (perpindahan = vektor).</p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>$0 - 30\\text{ s}$:</strong> Lari sejauh $60\\text{ m} \\rightarrow$ grafik naik dari $0$ ke $60\\text{ m}$.</li>
+          <li><strong>$30 - 50\\text{ s}$:</strong> Istirahat $20\\text{ s} \\rightarrow$ jarak tidak bertambah (garis datar di $60\\text{ m}$).</li>
+          <li><strong>$50 - 70\\text{ s}$:</strong> Lari kembali $40\\text{ m}$ dalam $20\\text{ s}$. Karena jarak (<em>distance</em>) selalu bertambah dan tidak pernah berkurang, total jarak menjadi $60 + 40 = 100\\text{ m}$ pada waktu $50 + 20 = 70\\text{ s}$.</li>
+        </ul>
+        <p class="text-amber-300 text-xs mt-1">*Catatan: Grafik B adalah grafik <em>displacement</em> (perpindahan $60 - 40 = 20\\text{ m}$), bukan <em>distance</em>!</p>`
+      },
+      {
+        id: 3, sector: 1, topic: "Velocity-Time Graphs", skill: "Applying", difficulty: "Easy",
+        question: "The graph shows how the velocity of a vehicle changes with time.<br>What is the acceleration of the vehicle at $t = 4.0\\text{ s}$?",
+        diagram: SVGS.item3,
+        options: [
+          "$0.75\\text{ m s}^{-2}$",
+          "$1.4\\text{ m s}^{-2}$",
+          "$2.0\\text{ m s}^{-2}$",
+          "$2.5\\text{ m s}^{-2}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Langkah Penyelesaian:</strong> Pada grafik kecepatan terhadap waktu ($v\\text{-}t$), percepatan ($a$) adalah <strong>gradien (kemiringan) garis</strong>.</p>
+        <p>Waktu $t = 4.0\\text{ s}$ berada pada segmen garis lurus kedua dari $t = 2.0\\text{ s}$ hingga $t = 6.0\\text{ s}$:</p>
+        <p>$$a = \\frac{\\Delta v}{\\Delta t} = \\frac{10.0 - 7.0}{6.0 - 2.0} = \\frac{3.0}{4.0} = 0.75\\text{ m s}^{-2}$$</p>`
+      },
+      {
+        id: 4, sector: 1, topic: "Equations of Motion", skill: "Understanding", difficulty: "Easy",
+        question: "Which equation of uniformly accelerated motion follows directly from the definition of acceleration?",
+        options: [
+          "$s = \\frac{1}{2}(u + v)t$",
+          "$s = ut + \\frac{1}{2}at^2$",
+          "$v^2 = u^2 + 2as$",
+          "$v = u + at$"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Penurunan Rumus:</strong> Percepatan didefinisikan sebagai laju perubahan kecepatan:</p>
+        <p>$$a = \\frac{v - u}{t}$$</p>
+        <p>Jika kedua ruas dikalikan $t$, diperoleh $at = v - u$, sehingga langsung menjadi:</p>
+        <p>$$v = u + at$$</p>`
+      },
+      {
+        id: 5, sector: 1, topic: "Uniform Acceleration Problems", skill: "Applying", difficulty: "Easy",
+        question: "A cyclist has initial velocity $u$ and accelerates uniformly at $a$ for a time $t$. In this time the cyclist travels a displacement $s$.<br>Which expression gives $u$?",
+        options: [
+          "$(s/t) - at$",
+          "$(s/t) + \\frac{1}{2}at$",
+          "$s - \\frac{1}{2}at^2$",
+          "$(s/t) - \\frac{1}{2}at$"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Aljabar Persamaan Kinematika:</strong> Gunakan persamaan perpindahan GLBB:</p>
+        <p>$$s = ut + \\frac{1}{2}at^2$$</p>
+        <p>Pindahkan $\\frac{1}{2}at^2$ ke ruas kiri:</p>
+        <p>$$ut = s - \\frac{1}{2}at^2$$</p>
+        <p>Bagi seluruh suku dengan $t$:</p>
+        <p>$$u = \\frac{s}{t} - \\frac{1}{2}at$$</p>`
+      },
+      {
+        id: 6, sector: 1, topic: "Free Fall", skill: "Applying", difficulty: "Easy",
+        question: "A ball is dropped from rest from a height $h$ and hits the ground after a time $t$. This is repeated for different heights. A graph of $t^2$ against $h$ is drawn and its gradient is $G$.<br>Which expression gives the acceleration of the ball?",
+        diagram: SVGS.item6,
+        options: [
+          "$2/G$",
+          "$2G$",
+          "$G/2$",
+          "$1/(2G)$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Analisis Gradien Grafik:</strong> Benda dijatuhkan dari keadaan diam ($u = 0$), sehingga:</p>
+        <p>$$h = \\frac{1}{2}gt^2 \\implies t^2 = \\left(\\frac{2}{g}\\right) h$$</p>
+        <p>Bandingkan dengan persamaan garis lurus $y = mx$, di mana $y = t^2$ dan $x = h$, maka gradien grafik adalah:</p>
+        <p>$$G = \\frac{2}{g} \\implies g = \\frac{2}{G}$$</p>`
+      },
+      {
+        id: 7, sector: 1, topic: "Measuring g", skill: "Understanding", difficulty: "Easy",
+        question: "An experiment to measure the acceleration of free fall $g$ throws a ball vertically downwards from a bridge. The initial speed $u$, the final speed $v$ and the time $t$ between the two measurements are used to calculate $g$.<br>Which quantity is <strong>NOT</strong> required for the calculation of $g$?",
+        options: [
+          "the initial speed of the ball",
+          "the final speed of the ball",
+          "the mass of the ball",
+          "the time between the two speed measurements"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Prinsip Jatuh Bebas Galileo:</strong> Percepatan gravitasi $g$ dihitung menggunakan:</p>
+        <p>$$g = \\frac{v - u}{t}$$</p>
+        <p>Rumus tersebut hanya membutuhkan kecepatan awal ($u$), kecepatan akhir ($v$), dan waktu ($t$). Jika hambatan udara diabaikan, <strong>massa bola tidak memengaruhi</strong> percepatan jatuh bebas.</p>`
+      },
+      {
+        id: 8, sector: 1, topic: "Projectile Motion", skill: "Applying", difficulty: "Medium",
+        question: "An astronaut on the Moon, where there is no air resistance, throws a ball. The initial velocity has a vertical component of $5.00\\text{ m s}^{-1}$ upwards and a horizontal component of $2.00\\text{ m s}^{-1}$. The acceleration of free fall on the Moon is $1.62\\text{ m s}^{-2}$.<br>What is the speed of the ball $6.00\\text{ s}$ after being thrown?",
+        options: [
+          "$4.72\\text{ m s}^{-1}$",
+          "$5.13\\text{ m s}^{-1}$",
+          "$14.7\\text{ m s}^{-1}$",
+          "$14.9\\text{ m s}^{-1}$"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Analisis Gerak Parabola (2 Dimensi):</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Komponen Horizontal ($v_x$):</strong> Tidak ada percepatan horizontal, sehingga tetap konstan: $v_x = 2.00\\text{ m s}^{-1}$.</li>
+          <li><strong>Komponen Vertikal ($v_y$):</strong> Dipengaruhi gravitasi Bulan ke bawah ($a_y = -1.62\\text{ m s}^{-2}$):
+          $$v_y = u_y + a_y t = 5.00 - (1.62 \\times 6.00) = 5.00 - 9.72 = -4.72\\text{ m s}^{-1}$$</li>
+          <li><strong>Kelajuan Total (Resultan):</strong> Gunakan Pythagoras:
+          $$v = \\sqrt{v_x^2 + v_y^2} = \\sqrt{2.00^2 + (-4.72)^2} = \\sqrt{4.00 + 22.28} = \\sqrt{26.28} \\approx 5.13\\text{ m s}^{-1}$$</li>
+        </ul>`
+      },
+      {
+        id: 9, sector: 1, topic: "Scalars and Vectors", skill: "Knowing", difficulty: "Easy",
+        question: "Which quantity is a <strong>scalar</strong> quantity?",
+        options: [
+          "weight",
+          "force",
+          "velocity",
+          "power"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Perbedaan Skalar vs Vektor:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Weight (Berat):</strong> Vektor (gaya gravitasi berarah ke pusat bumi).</li>
+          <li><strong>Force (Gaya):</strong> Vektor (memiliki besar dan arah).</li>
+          <li><strong>Velocity (Kecepatan):</strong> Vektor (memiliki besar dan arah).</li>
+          <li><strong>Power (Daya):</strong> <strong>Skalar</strong> (laju transfer energi $P = E/t$, hanya memiliki nilai tanpa arah).</li>
+        </ul>`
+      },
+      {
+        id: 10, sector: 1, topic: "Adding Vectors", skill: "Applying", difficulty: "Hard",
+        question: "An aircraft flies at an airspeed of $500\\text{ km h}^{-1}$ in a direction west of north. A wind blows at $300\\text{ km h}^{-1}$ from west to east. The resultant velocity of the aircraft is due north.<br>What is the angle $\\theta$ west of north and the magnitude of the resultant velocity?",
+        diagram: SVGS.item10,
+        options: [
+          "$\\theta = 37^\\circ$; resultant velocity $= 800\\text{ km h}^{-1}$",
+          "$\\theta = 53^\\circ$; resultant velocity $= 400\\text{ km h}^{-1}$",
+          "$\\theta = 37^\\circ$; resultant velocity $= 400\\text{ km h}^{-1}$",
+          "$\\theta = 53^\\circ$; resultant velocity $= 700\\text{ km h}^{-1}$"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Trigonometri Segitiga Vektor Siku-Siku:</strong></p>
+        <p>Perhatikan segitiga siku-siku pada diagram di atas (sisi miring $= 500\\text{ km h}^{-1}$, sisi depan sudut $\\theta = 300\\text{ km h}^{-1}$):</p>
+        <p>$$\\sin\\theta = \\frac{\\text{depan}}{\\text{miring}} = \\frac{300}{500} = 0.6 \\implies \\theta = \\arcsin(0.6) \\approx 36.9^\\circ \\approx 37^\\circ$$</p>
+        <p>Untuk kecepatan resultan (sisi samping sudut $\\theta$), gunakan Pythagoras (tripel Pythagoras $3\\text{-}4\\text{-}5$):</p>
+        <p>$$v_{\\text{resultant}} = \\sqrt{500^2 - 300^2} = 400\\text{ km h}^{-1}$$</p>`
+      },
+      {
+        id: 11, sector: 2, topic: "Vector Components", skill: "Applying", difficulty: "Easy",
+        question: "A velocity of $40\\text{ m s}^{-1}$ is directed $30^\\circ$ east of north.<br>What are the components of the velocity in the northerly and easterly directions?",
+        options: [
+          "northerly: $20\\text{ m s}^{-1}$; easterly: $35\\text{ m s}^{-1}$",
+          "northerly: $35\\text{ m s}^{-1}$; easterly: $35\\text{ m s}^{-1}$",
+          "northerly: $20\\text{ m s}^{-1}$; easterly: $20\\text{ m s}^{-1}$",
+          "northerly: $35\\text{ m s}^{-1}$; easterly: $20\\text{ m s}^{-1}$"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Penguraian Komponen Vektor:</strong> Sudut $30^\\circ$ diukur dari arah Utara (<em>North</em>) ke Timur (<em>East</em>).</p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Komponen Utara (mengapit sudut $30^\\circ$):</strong>
+          $$v_N = 40 \\cos 30^\\circ = 40 \\times 0.866 \\approx 34.6\\text{ m s}^{-1} \\approx 35\\text{ m s}^{-1}$$</li>
+          <li><strong>Komponen Timur (di depan sudut $30^\\circ$):</strong>
+          $$v_E = 40 \\sin 30^\\circ = 40 \\times 0.5 = 20\\text{ m s}^{-1}$$</li>
+        </ul>`
+      },
+      {
+        id: 12, sector: 2, topic: "Mass and Inertia", skill: "Knowing", difficulty: "Easy",
+        question: "What is meant by the <strong>inertia</strong> of an object?",
+        options: [
+          "its weight",
+          "the pull of the Earth on it",
+          "its resistance to a change in its state of motion",
+          "the volume that it occupies"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Hukum I Newton (Kelembaman / Inertia):</strong> Inersia adalah sifat alami suatu benda untuk <strong>mempertahankan keadaan geraknya</strong> (menolak perubahan kecepatan/arah gerak). Semakin besar massa benda, semakin besar pula inersianya.</p>`
+      },
+      {
+        id: 13, sector: 2, topic: "Force, Mass and Acceleration", skill: "Applying", difficulty: "Medium",
+        question: "A truck is accelerated by a constant resultant force of $450\\text{ N}$ for $3.0\\text{ s}$.<br>The variation with time of the velocity, in $\\text{cm s}^{-1}$, of the truck is shown.<br>What is the mass of the truck?",
+        diagram: SVGS.item13,
+        options: [
+          "$1500\\text{ kg}$",
+          "$150\\,000\\text{ kg}$",
+          "$15\\text{ kg}$",
+          "$150\\text{ kg}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Perhatikan Satuan Sumbu Y!</strong> Satuannya adalah $\\text{cm s}^{-1}$, harus dikonversi ke $\\text{m s}^{-1}$ terlebih dahulu:</p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li>Pada $t = 0\\text{ s}$, $u = 40\\text{ cm s}^{-1} = 0.40\\text{ m s}^{-1}$.</li>
+          <li>Pada $t = 3.0\\text{ s}$, $v = 130\\text{ cm s}^{-1} = 1.30\\text{ m s}^{-1}$.</li>
+          <li><strong>Hitung percepatan ($a$):</strong>
+          $$a = \\frac{1.30 - 0.40}{3.0} = \\frac{0.90}{3.0} = 0.30\\text{ m s}^{-2}$$</li>
+          <li><strong>Hitung massa ($m$) dengan Hukum II Newton:</strong>
+          $$m = \\frac{F}{a} = \\frac{450}{0.30} = 1500\\text{ kg}$$</li>
+        </ul>`
+      },
+      {
+        id: 14, sector: 2, topic: "Weight", skill: "Knowing", difficulty: "Easy",
+        question: "Which statement describes the <strong>weight</strong> of an object?",
+        options: [
+          "It is the force on the object due to a gravitational field.",
+          "It is the property of the object that resists change in motion.",
+          "It is the object's mass multiplied by its velocity.",
+          "It is the total number of atoms in the object."
+        ],
+        correct: 0,
+        explanation: `<p><strong>Definisi Berat ($W$):</strong> Berat adalah gaya gravitasi yang bekerja pada suatu benda bermassa akibat berada dalam medan gravitasi ($W = mg$). Opsi B adalah definisi <em>inertia</em>, dan opsi C adalah <em>momentum</em>.</p>`
+      },
+      {
+        id: 15, sector: 2, topic: "Newton's Laws", skill: "Knowing", difficulty: "Easy",
+        question: "Which statement about a pair of forces that obey <strong>Newton's third law of motion</strong> is correct?",
+        options: [
+          "The forces act on the same object.",
+          "The forces cancel each other out.",
+          "The forces have different magnitudes if the masses are different.",
+          "The forces are of the same type, for example both gravitational."
+        ],
+        correct: 3,
+        explanation: `<p><strong>Syarat Mutlak Pasangan Aksi–Reaksi (Hukum III Newton):</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li>Besarnya selalu sama ($F_{\\text{aksi}} = -F_{\\text{reaksi}}$), meskipun massa kedua benda berbeda.</li>
+          <li>Bekerja pada <strong>dua benda yang berbeda</strong> (sehingga tidak saling meniadakan pada satu benda).</li>
+          <li>Harus merupakan <strong>jenis gaya yang sama</strong> (misalnya gaya gravitasi Bumi pada Bulan & gaya gravitasi Bulan pada Bumi).</li>
+        </ul>`
+      },
+      {
+        id: 16, sector: 2, topic: "Friction and Drag", skill: "Understanding", difficulty: "Easy",
+        question: "A sledge slides with increasing speed down a rough snow slope from P to Q. The snow exerts a constant frictional force. Air resistance also acts.<br>Which row describes the changes from P to Q in the magnitude of the acceleration and of the total resistive force?",
+        diagram: SVGS.item16,
+        options: [
+          "acceleration: increases; total resistive force: increases",
+          "acceleration: decreases; total resistive force: increases",
+          "acceleration: decreases; total resistive force: decreases",
+          "acceleration: increases; total resistive force: decreases"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Analisis Dinamika Bidang Miring:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li>Saat kereta luncur melaju makin cepat dari P ke Q, <strong>hambatan udara (<em>air resistance / drag</em>) meningkat</strong> karena gaya hambat fluida bertambah seiring bertambahnya kelajuan. Akibatnya, <strong>total gaya hambat meningkat</strong>.</li>
+          <li>Komponen gaya berat sejajar bidang miring ($mg\\sin\\theta$) tetap konstan. Karena gaya hambat melawan gerak membesar, resultan gaya ke bawah ($F_{\\text{net}} = mg\\sin\\theta - F_{\\text{resistive}}$) menjadi <strong>berkurang</strong>.</li>
+          <li>Karena $a = F_{\\text{net}}/m$, maka <strong>percepatan berkurang (<em>decreases</em>)</strong>.</li>
+        </ul>`
+      },
+      {
+        id: 17, sector: 2, topic: "Motion with Air Resistance", skill: "Analyzing", difficulty: "Medium",
+        question: "A skydiver falls at constant velocity. At time $t_1$ she opens her parachute. She then slows down and falls at a smaller constant velocity from time $t_3$ onwards.<br>Which statements are correct?<br><span class='text-cyan-300'>1</span> The magnitude of her acceleration is greatest just after $t_1$.<br><span class='text-cyan-300'>2</span> The drag force at $t_3$ is equal to the drag force just before $t_1$.<br><span class='text-cyan-300'>3</span> The drag force is smallest just after $t_1$.",
+        diagram: SVGS.item17,
+        options: [
+          "1 and 3",
+          "1 and 2",
+          "2 only",
+          "3 only"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Analisis Grafik Kecepatan Penerjun Payung:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Pernyataan 1 (BENAR):</strong> Tepat setelah parasut dibuka pada $t_1$, kemiringan (gradien) kurva $v\\text{-}t$ paling curam ke bawah. Gradien paling curam = perlambatan/percepatan terbesar!</li>
+          <li><strong>Pernyataan 2 (BENAR):</strong> Sebelum $t_1$ dan setelah $t_3$, grafik mendatar (kecepatan konstan / <em>terminal velocity</em>). Pada kecepatan terminal, gaya hambat udara ($F_{\\text{drag}}$) tepat menyeimbangkan berat penerjun ($W$). Jadi, keduanya sama besar dengan $W$!</li>
+          <li><strong>Pernyataan 3 (SALAH):</strong> Tepat setelah $t_1$, luas permukaan parasut membesar mendadak saat kecepatan masih tinggi, sehingga gaya hambat justru <strong>paling besar</strong>.</li>
+        </ul>`
+      },
+      {
+        id: 18, sector: 2, topic: "Terminal Velocity", skill: "Understanding", difficulty: "Easy",
+        question: "A marble sinks through syrup at a <strong>constant speed</strong>.<br>Three forces act on it.<br>Which diagram, showing these three forces to scale, is correct?",
+        optionSvgs: [SVGS.item18A, SVGS.item18B, SVGS.item18C, SVGS.item18D],
+        options: [
+          "Jumlah panjang dua panah ke atas (upthrust + drag) sama dengan panah ke bawah (weight)",
+          "Jumlah panjang dua panah ke atas lebih panjang dari panah ke bawah",
+          "Jumlah panjang dua panah ke atas lebih pendek dari panah ke bawah",
+          "Panah ke bawah sama panjang dengan panah drag saja"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Kesetimbangan pada Kecepatan Terminal:</strong></p>
+        <p>Kelereng tenggelam dengan <strong>kecepatan konstan</strong> (percepatan $a = 0$). Berdasarkan Hukum I Newton, resultan gaya harus sama dengan nol:</p>
+        <p>$$\\sum F_{\\text{atas}} = \\sum F_{\\text{bawah}} \\implies F_{\\text{upthrust}} + F_{\\text{drag}} = W_{\\text{weight}}$$</p>
+        <p>Oleh karena itu, total panjang panah <em>upthrust</em> + <em>drag</em> ke atas harus tepat sama dengan panjang panah <em>weight</em> ke bawah (Diagram A).</p>`
+      },
+      {
+        id: 19, sector: 2, topic: "SI Base Quantities", skill: "Knowing", difficulty: "Easy",
+        question: "Which quantity is an <strong>SI base quantity</strong>?",
+        options: [
+          "charge",
+          "energy",
+          "current",
+          "force"
+        ],
+        correct: 2,
+        explanation: `<p><strong>7 Besaran Pokok SI (SI Base Quantities):</strong></p>
+        <p>Massa ($\text{kg}$), Panjang ($\text{m}$), Waktu ($\text{s}$), <strong>Arus Listrik / Current ($\text{A}$)</strong>, Suhu ($\text{K}$), Jumlah Zat ($\text{mol}$), dan Intensitas Cahaya ($\text{cd}$).</p>
+        <p class="text-xs text-slate-400">Catatan: Muatan listrik (<em>charge</em>, $Q = It$) adalah besaran turunan, sedangkan arus listrik (<em>current</em>) adalah besaran pokok!</p>`
+      },
+      {
+        id: 20, sector: 3, topic: "Derived Units", skill: "Knowing", difficulty: "Easy",
+        question: "What is a unit of <strong>energy</strong>?",
+        options: [
+          "$\\text{N s}$",
+          "$\\text{N m}^{-1}$",
+          "$\\text{kg m s}^{-1}$",
+          "$\\text{W s}$"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Analisis Satuan Turunan:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Opsi A ($\\text{N s}$) & C ($\\text{kg m s}^{-1}$):</strong> Keduanya adalah satuan momentum/impuls.</li>
+          <li><strong>Opsi B ($\\text{N m}^{-1}$):</strong> Satuan konstanta pegas ($k = F/x$).</li>
+          <li><strong>Opsi D ($\\text{W s}$):</strong> Watt ($\\text{W}$) adalah satuan daya ($P = E/t$), sehingga $E = P \\times t$ memiliki satuan $\\text{Watt} \\times \\text{sekon} = \\text{W s}$ (setara dengan Joule).</li>
+        </ul>`
+      },
+      {
+        id: 21, sector: 3, topic: "Homogeneity of Equations", skill: "Applying", difficulty: "Medium",
+        question: "A spring obeys $F = kx$, where $F$ is force and $x$ is extension.<br>What are the <strong>SI base units</strong> of the spring constant $k$?",
+        options: [
+          "$\\text{kg s}^{-2}$",
+          "$\\text{kg m s}^{-2}$",
+          "$\\text{kg m}^{-1}\\text{ s}^{-2}$",
+          "$\\text{kg m}^2\\text{ s}^{-2}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Penurunan Satuan Dasar SI untuk Konstanta Pegas ($k$):</strong></p>
+        <p>$$k = \\frac{F}{x}$$</p>
+        <p>Diketahui satuan dasar gaya $F = ma$ adalah $\\text{kg m s}^{-2}$, dan satuan pertambahan panjang $x$ adalah $\\text{m}$:</p>
+        <p>$$\\text{Satuan } k = \\frac{\\text{kg m s}^{-2}}{\\text{m}} = \\text{kg s}^{-2}$$</p>`
+      },
+      {
+        id: 22, sector: 3, topic: "Unit Prefixes", skill: "Applying", difficulty: "Easy",
+        question: "What is a frequency of $5.6\\text{ MHz}$ when expressed in kilohertz?",
+        options: [
+          "$5.6 \\times 10^{-3}\\text{ kHz}$",
+          "$5.6 \\times 10^{3}\\text{ KHz}$",
+          "$5.6 \\times 10^{3}\\text{ kHz}$",
+          "$5.6 \\times 10^{-3}\\text{ KHz}$"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Konversi Awalan SI & Penulisan Simbol:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li>Mega ($\\text{M}$) $= 10^6$, sedangkan kilo ($\\text{k}$) $= 10^3$.</li>
+          <li>Maka $5.6\\text{ MHz} = 5.6 \\times 10^6\\text{ Hz} = 5.6 \\times 10^3\\text{ kHz}$.</li>
+          <li><strong>Hati-hati simbol SI!</strong> Awalan <em>kilo</em> ditulis dengan huruf kecil <strong>k</strong> ($\\text{kHz}$), bukan huruf kapital K ($\\text{KHz}$).</li>
+        </ul>`
+      },
+      {
+        id: 23, sector: 3, topic: "Centre of Gravity", skill: "Knowing", difficulty: "Easy",
+        question: "Which description matches the <strong>centre of gravity</strong> of an object?",
+        options: [
+          "the geometrical centre of the object",
+          "the single point through which the whole weight of the object appears to act",
+          "the point where the density is greatest",
+          "the point where gravity is strongest"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Definisi Titik Berat (Centre of Gravity):</strong> Titik berat adalah satu titik tunggal pada suatu benda di mana seluruh gaya berat benda tersebut dianggap bekerja (terpusat).</p>`
+      },
+      {
+        id: 24, sector: 3, topic: "Moment of a Force", skill: "Applying", difficulty: "Easy",
+        question: "A force $F$ is applied to a spanner at an angle of $30^\\circ$ to the line of the spanner. The force acts at a distance $L$ from the nut.<br>What is the moment of the force about the nut?",
+        diagram: SVGS.item24,
+        options: [
+          "$FL$",
+          "$2FL$",
+          "$FL\\sqrt{3}/2$",
+          "$FL/2$"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Perhitungan Momen Gaya (Torsi):</strong></p>
+        <p>Momen gaya adalah hasil kali gaya dengan jarak tegak lurus terhadap poros, atau $M = F \\cdot L \\sin\\theta$:</p>
+        <p>$$M = F \\cdot L \\sin 30^\\circ = F \\cdot L \\cdot \\frac{1}{2} = \\frac{FL}{2}$$</p>`
+      },
+      {
+        id: 25, sector: 3, topic: "Torque of a Couple", skill: "Knowing", difficulty: "Easy",
+        question: "A couple consists of two forces, each of magnitude $12\\text{ N}$, acting perpendicular to a bar at its two ends. The bar is $0.50\\text{ m}$ long.<br>What is the <strong>torque of the couple</strong>?",
+        diagram: SVGS.item25,
+        options: [
+          "$3.0\\text{ N m}$",
+          "$6.0\\text{ N m}$",
+          "$12\\text{ N m}$",
+          "$24\\text{ N m}$"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Rumus Torsi Kopel (Torque of a Couple):</strong></p>
+        <p>Torsi kopel dihitung dengan mengalikan <strong>salah satu gaya</strong> ($F$) dengan <strong>jarak tegak lurus antara kedua garis kerja gaya</strong> ($d$):</p>
+        <p>$$\\tau = F \\times d = 12\\text{ N} \\times 0.50\\text{ m} = 6.0\\text{ N m}$$</p>
+        <p class="text-xs text-amber-300">*Jebakan umum: Jangan kalikan $12\\text{ N}$ dengan $2$ lagi!</p>`
+      },
+      {
+        id: 26, sector: 3, topic: "Principle of Moments", skill: "Applying", difficulty: "Medium",
+        question: "A uniform beam of mass $2.0\\text{ kg}$ and length $1.00\\text{ m}$ is pivoted at P, which is $0.30\\text{ m}$ from the left end. A $3.0\\text{ kg}$ load hangs from the left end and a $5.0\\text{ kg}$ load hangs $0.40\\text{ m}$ to the right of P. Use $g = 9.81\\text{ m s}^{-2}$.<br>What extra torque, besides the weights of the beam and the loads, must be applied to the beam to keep it in equilibrium?",
+        diagram: SVGS.item26,
+        options: [
+          "$8.8\\text{ N m}$",
+          "$14.7\\text{ N m}$",
+          "$23.5\\text{ N m}$",
+          "$32.4\\text{ N m}$"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Langkah Analisis Kesetimbangan Momen terhadap Poros P:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>1. Momen Berlawanan Jarum Jam (Anticlockwise) oleh beban $3.0\\text{ kg}$:</strong>
+          $$M_{\\text{acw}} = (3.0 \\times 9.81) \\times 0.30 = 8.829\\text{ N m}$$</li>
+          <li><strong>2. Titik berat batang homogen ($2.0\\text{ kg}$):</strong> berada di tengah batang ($0.50\\text{ m}$ dari ujung kiri), yaitu $0.50 - 0.30 = 0.20\\text{ m}$ di sebelah kanan P (searah jarum jam).</li>
+          <li><strong>3. Total Momen Searah Jarum Jam (Clockwise):</strong>
+          $$M_{\\text{cw}} = [(2.0 \\times 9.81) \\times 0.20] + [(5.0 \\times 9.81) \\times 0.40] = 3.924 + 19.62 = 23.544\\text{ N m}$$</li>
+          <li><strong>4. Torsi Tambahan yang Dibutuhkan:</strong>
+          $$\\Delta M = 23.544 - 8.829 = 14.715\\text{ N m} \\approx 14.7\\text{ N m}$$</li>
+        </ul>`
+      },
+      {
+        id: 27, sector: 3, topic: "Equilibrium", skill: "Knowing", difficulty: "Easy",
+        question: "Which statement about <strong>equilibrium</strong> is correct?",
+        options: [
+          "A system in equilibrium has no forces acting on it.",
+          "A system is in equilibrium if there is no resultant torque.",
+          "A system is in equilibrium if there is no resultant force.",
+          "A system is in equilibrium only if there is no resultant force and no resultant torque."
+        ],
+        correct: 3,
+        explanation: `<p><strong>Dua Syarat Kesetimbangan Benda Tegar:</strong></p>
+        <ol class="list-decimal pl-5 space-y-1 text-slate-300">
+          <li>Kesetimbangan Translasi: Resultan gaya sama dengan nol ($\\sum F = 0$).</li>
+          <li>Kesetimbangan Rotasi: Resultan momen gaya/torsi sama dengan nol ($\\sum \\tau = 0$).</li>
+        </ol>
+        <p>Keduanya wajib terpenuhi secara bersamaan!</p>`
+      },
+      {
+        id: 28, sector: 3, topic: "Vector Triangles", skill: "Understanding", difficulty: "Medium",
+        question: "A lamp of weight $20\\text{ N}$ hangs at rest from the knot where two cables meet. Each cable makes $30^\\circ$ with the horizontal.<br>The three forces on the knot are in equilibrium. Which diagram shows the three forces as a <strong>vector triangle</strong>?",
+        diagram: SVGS.item28Main,
+        optionSvgs: [SVGS.item28A, SVGS.item28B, SVGS.item28C, SVGS.item28D],
+        options: [
+          "Ketiga panah berpangkal di satu titik yang sama",
+          "Panah sambung-menyambung tetapi segitiga tidak tertutup",
+          "Ketiga panah sambung-menyambung (head-to-tail) membentuk segitiga tertutup",
+          "Dua panah saling bertemu kepala-dengan-kepala (head-to-head)"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Aturan Segitiga Vektor Kesetimbangan:</strong></p>
+        <p>Jika tiga gaya berada dalam kesetimbangan ($\\sum \\vec{F} = 0$), maka ketika digambarkan secara <strong>sambung-menyambung (ujung panah bertemu pangkal panah berikutnya / <em>head-to-tail</em>)</strong>, ketiganya harus membentuk <strong>segitiga tertutup</strong> yang kembali ke titik awal (Diagram C).</p>`
+      },
+      {
+        id: 29, sector: 3, topic: "Work Done", skill: "Applying", difficulty: "Easy",
+        question: "A rope of length $30\\text{ m}$ needs a constant force of $15\\text{ N}$ to pull it in.<br>What is the work done in pulling in the whole rope?",
+        options: [
+          "$2.0\\text{ J}$",
+          "$45\\text{ J}$",
+          "$450\\text{ J}$",
+          "$4500\\text{ J}$"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Rumus Usaha Mekanik (Work Done):</strong></p>
+        <p>$$W = F \\times s = 15\\text{ N} \\times 30\\text{ m} = 450\\text{ J}$$</p>`
+      },
+      {
+        id: 30, sector: 3, topic: "Conservation of Energy", skill: "Applying", difficulty: "Hard",
+        question: "A truck of mass $800\\text{ kg}$ is at rest at X on a slope. The brakes are released and it rolls down with the engine off. At Y it has moved through a vertical height of $25\\text{ m}$ and has a speed of $12\\text{ m s}^{-1}$. Use $g = 9.81\\text{ m s}^{-2}$.<br>What is the energy dissipated by frictional forces from X to Y?",
+        diagram: SVGS.item30,
+        options: [
+          "$5.8 \\times 10^4\\text{ J}$",
+          "$1.4 \\times 10^5\\text{ J}$",
+          "$2.0 \\times 10^5\\text{ J}$",
+          "$2.5 \\times 10^5\\text{ J}$"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Hukum Kekekalan Energi Mekanik dengan Gesekan:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Energi Potensial Gravitasi yang hilang ($\\Delta E_p$):</strong>
+          $$\\Delta E_p = mgh = 800 \\times 9.81 \\times 25 = 196\\,200\\text{ J}$$</li>
+          <li><strong>Energi Kinetik yang diperoleh di Y ($E_k$):</strong>
+          $$E_k = \\frac{1}{2}mv^2 = \\frac{1}{2} \\times 800 \\times 12^2 = 57\\,600\\text{ J}$$</li>
+          <li><strong>Energi yang hilang menjadi panas/gesekan:</strong>
+          $$E_{\\text{dissipated}} = 196\\,200 - 57\\,600 = 138\\,600\\text{ J} \\approx 1.4 \\times 10^5\\text{ J}$$</li>
+        </ul>`
+      },
+      {
+        id: 31, sector: 4, topic: "Efficiency", skill: "Applying", difficulty: "Hard",
+        question: "A small petrol generator uses $1.2 \\times 10^4\\text{ cm}^3$ of fuel per hour to produce a useful power output of $30\\text{ kW}$. Assume that $36\\text{ kJ}$ of energy is transferred to the generator when it uses $1.0\\text{ cm}^3$ of fuel.<br>What is the rate of transfer of <strong>wasted energy</strong>?",
+        options: [
+          "$30\\text{ kW}$",
+          "$90\\text{ kW}$",
+          "$120\\text{ kW}$",
+          "$150\\text{ kW}$"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Perhitungan Daya Masuk vs Daya Terbuang:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Total energi masuk per jam ($1\\text{ jam} = 3600\\text{ s}$):</strong>
+          $$E_{\\text{in}} = (1.2 \\times 10^4\\text{ cm}^3) \\times 36\\text{ kJ/cm}^3 = 432\\,000\\text{ kJ}$$</li>
+          <li><strong>Daya Masuk Total ($P_{\\text{in}}$):</strong>
+          $$P_{\\text{in}} = \\frac{E_{\\text{in}}}{t} = \\frac{432\\,000\\text{ kJ}}{3600\\text{ s}} = 120\\text{ kW}$$</li>
+          <li><strong>Daya Terbuang ($P_{\\text{wasted}}$):</strong>
+          $$P_{\\text{wasted}} = P_{\\text{in}} - P_{\\text{out}} = 120\\text{ kW} - 30\\text{ kW} = 90\\text{ kW}$$</li>
+        </ul>`
+      },
+      {
+        id: 32, sector: 4, topic: "Power", skill: "Knowing", difficulty: "Easy",
+        question: "Which quotient is equal to <strong>power</strong>?",
+        options: [
+          "force $\\div$ time",
+          "work done $\\div$ time",
+          "energy $\\times$ time",
+          "force $\\times$ distance"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Definisi Daya ($P$):</strong> Daya adalah laju dilakukannya usaha atau laju transfer energi per satuan waktu:</p>
+        <p>$$P = \\frac{W}{t} = \\frac{\\Delta E}{t}$$</p>`
+      },
+      {
+        id: 33, sector: 4, topic: "Power and Velocity", skill: "Understanding", difficulty: "Medium",
+        question: "A tractor pulls a trailer at a constant velocity $v$ along a straight road. The force of the tractor on the trailer and the velocity are in the same direction.<br>Which additional information is required to determine the <strong>work done per unit time</strong> by the tractor on the trailer?",
+        options: [
+          "the mass of the trailer",
+          "the force exerted by the tractor on the trailer",
+          "the distance travelled by the trailer",
+          "the total energy used by the tractor"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Hubungan Daya, Gaya, dan Kecepatan:</strong></p>
+        <p>"Work done per unit time" adalah definisi dari <strong>daya ($P$)</strong>. Ketika benda bergerak pada kecepatan konstan $v$ searah gaya $F$, berlaku:</p>
+        <p>$$P = \\frac{W}{t} = \\frac{F \\cdot s}{t} = Fv$$</p>
+        <p>Karena $v$ sudah diketahui, kita hanya membutuhkan besarnya <strong>gaya ($F$) yang dikerjakan traktor pada trailer</strong>.</p>`
+      },
+      {
+        id: 34, sector: 4, topic: "Gravitational Potential Energy", skill: "Applying", difficulty: "Easy",
+        question: "A coin of mass $8.0\\text{ g}$ falls vertically from the surface of a table that is $750\\text{ mm}$ above the ground. Air resistance is negligible. Use $g = 9.81\\text{ m s}^{-2}$.<br>What is the kinetic energy of the coin when it hits the ground?",
+        options: [
+          "$0.059\\text{ J}$",
+          "$0.59\\text{ J}$",
+          "$59\\text{ J}$",
+          "$5.9 \\times 10^4\\text{ J}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Konversi Satuan ke SI & Kekekalan Energi:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li>Massa: $m = 8.0\\text{ g} = 0.0080\\text{ kg}$.</li>
+          <li>Tinggi: $h = 750\\text{ mm} = 0.750\\text{ m}$.</li>
+          <li>Seluruh energi potensial berubah menjadi energi kinetik saat menyentuh lantai:
+          $$E_k = mgh = 0.0080 \\times 9.81 \\times 0.750 = 0.05886\\text{ J} \\approx 0.059\\text{ J}$$</li>
+        </ul>`
+      },
+      {
+        id: 35, sector: 4, topic: "Kinetic Energy", skill: "Applying", difficulty: "Easy",
+        question: "An object travelling at $8.0\\text{ m s}^{-1}$ has kinetic energy $960\\text{ J}$. Its speed is increased to $24\\text{ m s}^{-1}$.<br>What is its new kinetic energy?",
+        options: [
+          "$2880\\text{ J}$",
+          "$5760\\text{ J}$",
+          "$8640\\text{ J}$",
+          "$25\\,920\\text{ J}$"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Trik Perbandingan Kuadrat ($E_k \\propto v^2$):</strong></p>
+        <p>Kelajuan meningkat dari $8.0\\text{ m s}^{-1}$ menjadi $24\\text{ m s}^{-1}$, artinya kelajuan menjadi <strong>$3\\times$ lipat</strong>.</p>
+        <p>Karena $E_k = \\frac{1}{2}mv^2$, maka energi kinetik meningkat sebesar $3^2 = 9\\times$ lipat:</p>
+        <p>$$E_{k,\\text{baru}} = 9 \\times 960\\text{ J} = 8640\\text{ J}$$</p>`
+      },
+      {
+        id: 36, sector: 4, topic: "Linear Momentum", skill: "Knowing", difficulty: "Easy",
+        question: "What is the definition of <strong>impulse</strong>?",
+        options: [
+          "rate of change of momentum",
+          "product of mass and velocity",
+          "product of force and the time for which it acts",
+          "product of force and distance"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Definisi Impuls ($J$):</strong> Impuls adalah hasil kali gaya dengan selang waktu bekerjanya gaya tersebut:</p>
+        <p>$$J = F \\Delta t = \\Delta p$$</p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300 text-xs mt-1">
+          <li>Opsi A = Gaya (Hukum II Newton: $F = \\Delta p / \\Delta t$).</li>
+          <li>Opsi B = Momentum ($p = mv$).</li>
+          <li>Opsi D = Usaha ($W = Fs$).</li>
+        </ul>`
+      },
+      {
+        id: 37, sector: 4, topic: "Force and Momentum Change", skill: "Applying", difficulty: "Medium",
+        question: "The graph shows how the momentum $p$ of a trolley changes with time $t$.<br>What is the resultant force on the trolley at $t = 2.0\\text{ s}$?",
+        diagram: SVGS.item37,
+        options: [
+          "$1250\\text{ N}$",
+          "$5000\\text{ N}$",
+          "$0$",
+          "$2500\\text{ N}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Hukum II Newton dalam Bentuk Momentum:</strong></p>
+        <p>$$F = \\frac{\\Delta p}{\\Delta t}$$</p>
+        <p>Pada grafik momentum terhadap waktu ($p\\text{-}t$), gaya resultan adalah <strong>gradien garis</strong>. Pada $t = 2.0\\text{ s}$, grafik merupakan garis lurus dari $(0, 0)$ ke $(4.0, 5000)$:</p>
+        <p>$$F = \\frac{5000 - 0}{4.0 - 0} = 1250\\text{ N}$$</p>`
+      },
+      {
+        id: 38, sector: 4, topic: "Conservation of Momentum", skill: "Knowing", difficulty: "Easy",
+        question: "What is a statement of the <strong>principle of conservation of momentum</strong>?",
+        options: [
+          "Total momentum is conserved only in elastic collisions.",
+          "The momentum of each object stays constant.",
+          "Total momentum and total kinetic energy are both always conserved.",
+          "The total momentum of a system is constant provided no resultant external force acts."
+        ],
+        correct: 3,
+        explanation: `<p><strong>Hukum Kekekalan Momentum:</strong> Total momentum suatu sistem tertutup adalah konstan (kekal) selama <strong>tidak ada resultan gaya luar</strong> yang bekerja pada sistem tersebut. Berlaku untuk <em>semua</em> jenis tumbukan (lenting maupun tidak lenting).</p>`
+      },
+      {
+        id: 39, sector: 4, topic: "Momentum in Collisions", skill: "Applying", difficulty: "Hard",
+        question: "A lead pellet of mass $10\\text{ g}$ is shot vertically upwards into a stationary clay block of mass $490\\text{ g}$, which can rise freely. The pellet hits at $150\\text{ m s}^{-1}$ and embeds itself. Use $g = 9.81\\text{ m s}^{-2}$.<br>How high does the block rise above its initial position?",
+        options: [
+          "$0.46\\text{ m}$",
+          "$0.92\\text{ m}$",
+          "$4.6\\text{ m}$",
+          "$9.2\\text{ m}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Gabungan Tumbukan Tidak Lenting & Kekekalan Energi:</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Tahap 1 — Kekekalan Momentum saat peluru bersarang di balok:</strong>
+          $$m_1 u_1 + m_2 u_2 = (m_1 + m_2) v$$
+          $$(0.010\\text{ kg} \\times 150) + 0 = (0.010 + 0.490)\\text{ kg} \\times v$$
+          $$1.50 = 0.500 v \\implies v = 3.0\\text{ m s}^{-1}$$</li>
+          <li><strong>Tahap 2 — Kekekalan Energi saat balok naik ke ketinggian maksimum $h$:</strong>
+          $$\\frac{1}{2}mv^2 = mgh \\implies h = \\frac{v^2}{2g} = \\frac{3.0^2}{2 \\times 9.81} = \\frac{9.0}{19.62} \\approx 0.459\\text{ m} \\approx 0.46\\text{ m}$$</li>
+        </ul>`
+      },
+      {
+        id: 40, sector: 4, topic: "Elastic Collisions", skill: "Knowing", difficulty: "Easy",
+        question: "Which statement about a <strong>perfectly elastic collision</strong> between two objects is correct?",
+        options: [
+          "Momentum is not conserved.",
+          "The relative speed of approach is less than the relative speed of separation.",
+          "The total kinetic energy before and after the collision is the same.",
+          "It can only happen if the objects have equal masses."
+        ],
+        correct: 2,
+        explanation: `<p><strong>Ciri Tumbukan Lenting Sempurna (Perfectly Elastic Collision):</strong></p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li>Total momentum kekal.</li>
+          <li><strong>Total energi kinetik sebelum dan sesudah tumbukan sama (kekal).</strong></li>
+          <li>Kelajuan relatif mendekat sama dengan kelajuan relatif menjauh ($u_1 - u_2 = v_2 - v_1$).</li>
+        </ul>`
+      },
+      {
+        id: 41, sector: 5, topic: "Inelastic Collisions", skill: "Understanding", difficulty: "Easy",
+        question: "Two trolleys on a frictionless track collide and stick together.<br>What happens to the total kinetic energy and the total momentum?",
+        options: [
+          "total kinetic energy: conserved; total momentum: conserved",
+          "total kinetic energy: conserved; total momentum: reduced",
+          "total kinetic energy: reduced; total momentum: reduced",
+          "total kinetic energy: reduced; total momentum: conserved"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Tumbukan Tidak Lenting Sama Sekali (Inelastic Collision):</strong></p>
+        <p>Ketika dua troli bertumbukan dan menyatu, sebagian energi kinetik berubah menjadi panas dan bunyi, sehingga <strong>total energi kinetik berkurang (<em>reduced</em>)</strong>. Namun, karena lintasan licin tanpa gaya luar, <strong>total momentum tetap kekal (<em>conserved</em>)</strong>.</p>`
+      },
+      {
+        id: 42, sector: 5, topic: "Density", skill: "Knowing", difficulty: "Easy",
+        question: "Which statement defines <strong>density</strong>?",
+        options: [
+          "volume per unit mass",
+          "mass multiplied by volume",
+          "mass per unit volume",
+          "weight per unit volume"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Definisi Massa Jenis (Density, $\\rho$):</strong> Massa per satuan volume:</p>
+        <p>$$\\rho = \\frac{m}{V}$$</p>`
+      },
+      {
+        id: 43, sector: 5, topic: "Pressure", skill: "Knowing", difficulty: "Easy",
+        question: "A solid copper cylinder of height $h$ stands on its flat base on a horizontal surface.<br>What gives the pressure exerted by its weight on the surface?",
+        diagram: SVGS.item43,
+        options: [
+          "the product of $g$, the density and the volume",
+          "the product of $g$, the density and the area of the base",
+          "the product of the density and $h$",
+          "the product of $g$, the density and $h$"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Penurunan Rumus Tekanan Kolom Seragam:</strong></p>
+        <p>$$p = \\frac{F}{A} = \\frac{mg}{A} = \\frac{(\\rho V) g}{A} = \\frac{(\\rho A h) g}{A} = \\rho g h$$</p>
+        <p>Jadi tekanannya adalah hasil kali dari percepatan gravitasi ($g$), massa jenis ($\\rho$), dan tinggi ($h$).</p>`
+      },
+      {
+        id: 44, sector: 5, topic: "Hydrostatic Pressure", skill: "Applying", difficulty: "Medium",
+        question: "A container with a uniform cross-section holds $90\\text{ cm}^3$ of liquid. At a point that has $30\\text{ cm}^3$ of liquid above it, the pressure due to the liquid is $900\\text{ Pa}$.<br>What is the pressure due to the liquid at the base of the container?",
+        options: [
+          "$600\\text{ Pa}$",
+          "$900\\text{ Pa}$",
+          "$1350\\text{ Pa}$",
+          "$2700\\text{ Pa}$"
+        ],
+        correct: 3,
+        explanation: `<p><strong>Proporsionalitas Tekanan Hidrostatis ($p = \\rho g h$):</strong></p>
+        <p>Karena wadah memiliki luas penampang seragam ($A$ tetap), kedalaman cairan $h = V/A$ berbanding lurus dengan volume cairan di atas titik tersebut:</p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li>Volume di atas titik uji $= 30\\text{ cm}^3 \\rightarrow p = 900\\text{ Pa}$.</li>
+          <li>Volume di atas dasar wadah $= 90\\text{ cm}^3$ ($3\\times$ lebih dalam!).</li>
+          <li>Maka tekanan di dasar wadah: $p_{\\text{base}} = 3 \\times 900\\text{ Pa} = 2700\\text{ Pa}$.</li>
+        </ul>`
+      },
+      {
+        id: 45, sector: 5, topic: "Upthrust", skill: "Understanding", difficulty: "Easy",
+        question: "An object is fully submerged in a liquid.<br>Which statement about the <strong>upthrust</strong> on the object is correct?",
+        options: [
+          "It is proportional to the density of the object.",
+          "It is proportional to the weight of the object.",
+          "It is proportional to the volume of the object.",
+          "It is proportional to the depth of the object."
+        ],
+        correct: 2,
+        explanation: `<p><strong>Prinsip Archimedes:</strong> Gaya apung (<em>upthrust</em>) sama dengan berat fluida yang dipindahkan oleh benda:</p>
+        <p>$$F_{\\text{upthrust}} = \\rho_{\\text{fluid}} \\cdot V_{\\text{displaced}} \\cdot g$$</p>
+        <p>Saat benda tercelup seluruhnya, $V_{\\text{displaced}} = V_{\\text{object}}$, sehingga gaya apung <strong>berbanding lurus dengan volume benda</strong> (dan massa jenis fluida, bukan massa jenis benda).</p>`
+      },
+      {
+        id: 46, sector: 5, topic: "Deformation of Materials", skill: "Knowing", difficulty: "Easy",
+        question: "A force-extension graph is plotted for a copper wire that is stretched until it breaks. Four points P, Q, R and S are marked on the graph.<br>At which point does the wire reach its <strong>limit of proportionality</strong>?",
+        diagram: SVGS.item46,
+        options: [
+          "P",
+          "Q",
+          "R",
+          "S"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Batas Proporsionalitas (Limit of Proportionality):</strong></p>
+        <p>Hukum Hooke ($F = kx$) berlaku selama grafik gaya terhadap pertambahan panjang berupa <strong>garis lurus dari titik asal</strong>. Garis lurus tersebut berakhir tepat di titik <strong>Q</strong> sebelum kurva mulai melengkung. Titik S adalah titik putus (<em>breaking point</em>).</p>`
+      },
+      {
+        id: 47, sector: 5, topic: "Springs and Hooke's Law", skill: "Applying", difficulty: "Easy",
+        question: "The graph shows how the extension of a spring varies with the force applied to it.<br>What is the spring constant?",
+        diagram: SVGS.item47,
+        options: [
+          "$150\\text{ N m}^{-1}$",
+          "$6.7 \\times 10^{-3}\\text{ N m}^{-1}$",
+          "$0.24\\text{ N m}^{-1}$",
+          "$1.5\\text{ N m}^{-1}$"
+        ],
+        correct: 0,
+        explanation: `<p><strong>Perhatikan Sumbu Grafik!</strong> Sumbu vertikal adalah <em>extension</em> ($x$), sedangkan sumbu horizontal adalah <em>force</em> ($F$).</p>
+        <p>Dari titik $(6.0\\text{ N}, 0.040\\text{ m})$, konstanta pegas $k$ adalah:</p>
+        <p>$$k = \\frac{F}{x} = \\frac{6.0\\text{ N}}{0.040\\text{ m}} = 150\\text{ N m}^{-1}$$</p>
+        <p class="text-xs text-amber-300">*Jebakan: Jangan langsung mengambil gradien $0.040 / 6.0$, karena sumbu $F$ dan $x$ ditukar!</p>`
+      },
+      {
+        id: 48, sector: 5, topic: "Elastic and Plastic Deformation", skill: "Knowing", difficulty: "Easy",
+        question: "A wire is stretched beyond its <strong>elastic limit</strong> and the load is then removed.<br>Which statement is correct?",
+        options: [
+          "The wire returns to its original length.",
+          "The wire has a permanent extension.",
+          "The wire becomes shorter than its original length.",
+          "The wire breaks."
+        ],
+        correct: 1,
+        explanation: `<p><strong>Deformasi Plastis:</strong> Jika kawat ditarik melampaui batas elastisitasnya (<em>elastic limit</em>), kawat mengalami deformasi plastis sehingga saat beban dilepas, kawat <strong>tidak dapat kembali ke panjang semula dan memiliki pertambahan panjang permanen (<em>permanent extension</em>)</strong>.</p>`
+      },
+      {
+        id: 49, sector: 5, topic: "Extension of Composite Wires", skill: "Applying", difficulty: "Hard",
+        question: "A wire has a uniform cross-section and consists of a $2.0\\text{ m}$ length of metal P joined to a $2.0\\text{ m}$ length of metal Q. A load makes P extend by $1.0\\text{ mm}$ and Q extend by $3.0\\text{ mm}$. The same load is hung from a second wire of the same cross-section made of $3.0\\text{ m}$ of P and $1.0\\text{ m}$ of Q. Both wires stay within the limit of proportionality.<br>What is the total extension of the second wire?",
+        diagram: SVGS.item49,
+        options: [
+          "$2.0\\text{ mm}$",
+          "$2.5\\text{ mm}$",
+          "$3.0\\text{ mm}$",
+          "$4.0\\text{ mm}$"
+        ],
+        correct: 2,
+        explanation: `<p><strong>Proporsionalitas Pertambahan Panjang terhadap Panjang Awal ($\\Delta L \\propto L_0$):</strong></p>
+        <p>Untuk gaya dan luas penampang yang sama, pertambahan panjang suatu logam sebanding dengan panjang awalnya:</p>
+        <ul class="list-disc pl-5 space-y-1 text-slate-300">
+          <li><strong>Logam P:</strong> $2.0\\text{ m}$ memanjang $1.0\\text{ mm}$ ($0.5\\text{ mm/m}$). Maka untuk $3.0\\text{ m}$:
+          $$\\Delta L_P = \\frac{3.0}{2.0} \\times 1.0\\text{ mm} = 1.5\\text{ mm}$$</li>
+          <li><strong>Logam Q:</strong> $2.0\\text{ m}$ memanjang $3.0\\text{ mm}$ ($1.5\\text{ mm/m}$). Maka untuk $1.0\\text{ m}$:
+          $$\\Delta L_Q = \\frac{1.0}{2.0} \\times 3.0\\text{ mm} = 1.5\\text{ mm}$$</li>
+          <li><strong>Total Pertambahan Panjang Kawat Kedua:</strong>
+          $$\\Delta L_{\\text{total}} = 1.5\\text{ mm} + 1.5\\text{ mm} = 3.0\\text{ mm}$$</li>
+        </ul>`
+      },
+      {
+        id: 50, sector: 5, topic: "Energy Stored in Deformation", skill: "Understanding", difficulty: "Easy",
+        question: "The force-extension graph of a spring is a straight line through the origin. The spring is stretched from zero extension to extension $x$ by a force $F$.<br>What is the <strong>work done</strong>?",
+        diagram: SVGS.item50,
+        options: [
+          "$Fx$",
+          "$\\frac{1}{2}Fx$",
+          "the gradient of the graph",
+          "$F / x$"
+        ],
+        correct: 1,
+        explanation: `<p><strong>Energi Potensial Elastis (Luas Daerah di Bawah Grafik $F\\text{-}x$):</strong></p>
+        <p>Karena gaya bertambah secara linear dari $0$ hingga $F$, usaha yang dilakukan sama dengan <strong>luas segitiga</strong> di bawah grafik:</p>
+        <p>$$W = \\text{Luas Segitiga} = \\frac{1}{2} \\times \\text{alas} \\times \\text{tinggi} = \\frac{1}{2}Fx$$</p>`
+      }
+    ];
+
+    // =========================================================================
+    // 5. GAME STATE & PERSISTENCE
+    // =========================================================================
+    let state = {
+      xp: 0,
+      streak: 0,
+      answers: {}, // { [questionId]: { selected: number, isCorrect: boolean } }
+    };
+
+    let currentQueue = []; // array of question objects
+    let currentIndex = 0;
+    let selectedOption = null;
+    let sessionXp = 0;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem('ease2_physics_game_v1');
+        if (saved) {
+          state = JSON.parse(saved);
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('ease2_physics_game_v1', JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getRank(xp) {
+      if (xp >= 4500) return { title: "Grandmaster of Mechanics", color: "text-amber-400" };
+      if (xp >= 3000) return { title: "Chief Physicist", color: "text-purple-400" };
+      if (xp >= 1500) return { title: "Quantum Specialist", color: "text-emerald-400" };
+      if (xp >= 500)  return { title: "Lab Technician", color: "text-indigo-400" };
+      return { title: "Cadet", color: "text-cyan-400" };
+    }
+
+    // =========================================================================
+    // 6. UI RENDERING & KATEX HELPER
+    // =========================================================================
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        renderMathInElement(el, {
+          delimiters: [
+            { left: '$$', right: '$$', display: true },
+            { left: '$', right: '$', display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    function updateHUD() {
+      document.getElementById('xp-count').textContent = `${state.xp} XP`;
+      document.getElementById('streak-count').textContent = `${state.streak}x`;
+      const streakPill = document.getElementById('streak-pill');
+      if (state.streak >= 3) {
+        streakPill.classList.add('border-amber-500/70', 'bg-amber-500/15', 'scale-105');
+      } else {
+        streakPill.classList.remove('border-amber-500/70', 'bg-amber-500/15', 'scale-105');
+      }
+
+      const rank = getRank(state.xp);
+      document.getElementById('rank-badge').innerHTML = `Rank: <span class="${rank.color} font-semibold">${rank.title}</span>`;
+
+      // Overall stats
+      const answeredKeys = Object.keys(state.answers);
+      const correctCount = answeredKeys.filter(k => state.answers[k].isCorrect).length;
+      const wrongCount = answeredKeys.filter(k => !state.answers[k].isCorrect).length;
+      const pct = Math.round((correctCount / QUESTIONS.length) * 100);
+
+      document.getElementById('overall-percent').textContent = `${pct}%`;
+      document.getElementById('overall-bar').style.width = `${pct}%`;
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-answered').textContent = `${answeredKeys.length}/50`;
+
+      const reviewBtn = document.getElementById('review-mistakes-btn');
+      if (wrongCount > 0) {
+        reviewBtn.classList.remove('hidden');
+        document.getElementById('mistake-count').textContent = wrongCount;
+      } else {
+        reviewBtn.classList.add('hidden');
+      }
+    }
+
+    function renderLobby() {
+      updateHUD();
+
+      // Render Sectors
+      const sectorsGrid = document.getElementById('sectors-grid');
+      sectorsGrid.innerHTML = SECTORS.map(sec => {
+        const secQuestions = QUESTIONS.filter(q => q.sector === sec.id);
+        const solved = secQuestions.filter(q => state.answers[q.id]?.isCorrect).length;
+        const pct = Math.round((solved / secQuestions.length) * 100);
+
+        const colorMap = {
+          cyan: 'from-cyan-500/20 to-cyan-900/10 border-cyan-500/30 text-cyan-400',
+          indigo: 'from-indigo-500/20 to-indigo-900/10 border-indigo-500/30 text-indigo-400',
+          amber: 'from-amber-500/20 to-amber-900/10 border-amber-500/30 text-amber-400',
+          emerald: 'from-emerald-500/20 to-emerald-900/10 border-emerald-500/30 text-emerald-400',
+          purple: 'from-purple-500/20 to-purple-900/10 border-purple-500/30 text-purple-400'
+        };
+
+        return `
+          <div onclick="startMission('sector', ${sec.id})" class="group cursor-pointer rounded-2xl bg-gradient-to-br ${colorMap[sec.color]} bg-slate-900/90 border p-5 hover:scale-[1.02] transition-all shadow-lg flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-xl bg-slate-950/70 border border-slate-800 flex items-center justify-center text-lg">
+                  <i class="fa-solid ${sec.icon}"></i>
+                </span>
+                <span class="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-slate-950/70 text-slate-300">
+                  Items ${sec.range[0]}–${sec.range[1]}
+                </span>
+              </div>
+              <h4 class="font-extrabold text-white text-base group-hover:text-cyan-300 transition">${sec.name}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">${sec.desc}</p>
+            </div>
+            <div class="space-y-1.5 pt-2">
+              <div class="flex justify-between text-xs font-semibold">
+                <span class="text-slate-400">Terselesaikan</span>
+                <span class="font-mono text-white">${solved}/${secQuestions.length}</span>
+              </div>
+              <div class="w-full h-2 bg-slate-950/80 rounded-full overflow-hidden">
+                <div class="h-full bg-current rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Radar Grid (1..50)
+      const radarGrid = document.getElementById('radar-grid');
+      radarGrid.innerHTML = QUESTIONS.map(q => {
+        const ans = state.answers[q.id];
+        let btnClass = 'bg-slate-800/90 hover:bg-slate-700 text-slate-300 border-slate-700';
+        if (ans) {
+          btnClass = ans.isCorrect
+            ? 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border-emerald-500/50 font-bold'
+            : 'bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border-rose-500/50 font-bold';
+        }
+        return `
+          <button onclick="jumpToQuestion(${q.id})" class="h-10 rounded-xl border text-xs font-mono transition flex items-center justify-center ${btnClass}">
+            ${q.id}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function showView(viewId) {
+      ['lobby-view', 'arena-view', 'summary-view'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      showView('lobby-view');
+      renderLobby();
+    }
+
+    // =========================================================================
+    // 7. MISSION FLOW & QUESTION RENDERER
+    // =========================================================================
+    function startMission(mode, param = null) {
+      sessionXp = 0;
+      if (mode === 'all') {
+        currentQueue = [...QUESTIONS];
+      } else if (mode === 'sector') {
+        currentQueue = QUESTIONS.filter(q => q.sector === param);
+      } else if (mode === 'mistakes') {
+        currentQueue = QUESTIONS.filter(q => state.answers[q.id] && !state.answers[q.id].isCorrect);
+        if (currentQueue.length === 0) currentQueue = [...QUESTIONS];
+      }
+      currentIndex = 0;
+      showView('arena-view');
+      renderQuestion();
+    }
+
+    function jumpToQuestion(qId) {
+      sessionXp = 0;
+      currentQueue = [...QUESTIONS];
+      currentIndex = QUESTIONS.findIndex(q => q.id === qId);
+      if (currentIndex < 0) currentIndex = 0;
+      showView('arena-view');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = currentQueue[currentIndex];
+      const sectorObj = SECTORS.find(s => s.id === q.sector);
+
+      // Update Arena Header
+      document.getElementById('mission-sector-label').textContent = sectorObj ? sectorObj.name : 'All Missions';
+      document.getElementById('mission-counter').textContent = `Soal ${currentIndex + 1} / ${currentQueue.length}`;
+      const progressPct = ((currentIndex + 1) / currentQueue.length) * 100;
+      document.getElementById('mission-progress-bar').style.width = `${progressPct}%`;
+
+      // Difficulty badge
+      const diffBadge = document.getElementById('difficulty-badge');
+      diffBadge.textContent = q.difficulty;
+      diffBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg border ' + (
+        q.difficulty === 'Hard' ? 'bg-rose-500/15 text-rose-300 border-rose-500/30' :
+        q.difficulty === 'Medium' ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' :
+        'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+      );
+
+      // Question card details
+      document.getElementById('q-number-pill').textContent = `ITEM #${q.id}`;
+      document.getElementById('q-topic-text').textContent = q.topic;
+      document.getElementById('q-skill-badge').textContent = q.skill;
+
+      const qTextEl = document.getElementById('q-text');
+      qTextEl.innerHTML = q.question;
+
+      // Diagram
+      const diagWrap = document.getElementById('q-diagram-wrapper');
+      const diagBox = document.getElementById('q-diagram');
+      if (q.diagram) {
+        diagWrap.classList.remove('hidden');
+        diagBox.innerHTML = q.diagram;
+      } else {
+        diagWrap.classList.add('hidden');
+        diagBox.innerHTML = '';
+      }
+
+      // Reset selection & feedback
+      selectedOption = null;
+      const submitBtn = document.getElementById('submit-answer-btn');
+      submitBtn.disabled = true;
+      document.getElementById('submit-bar').classList.remove('hidden');
+      document.getElementById('feedback-panel').classList.add('hidden');
+
+      // Render Options
+      const letters = ['A', 'B', 'C', 'D'];
+      const optContainer = document.getElementById('options-container');
+      optContainer.innerHTML = q.options.map((optText, idx) => {
+        const svgContent = q.optionSvgs ? `<div class="mb-2 bg-slate-950/80 rounded-xl p-2 border border-slate-800/80">${q.optionSvgs[idx]}</div>` : '';
+        return `
+          <button type="button" id="opt-btn-${idx}" onclick="selectOption(${idx})" class="option-card text-left p-4 rounded-2xl bg-slate-800/60 border-2 border-slate-700/80 flex flex-col justify-between gap-2 focus:outline-none">
+            ${svgContent}
+            <div class="flex items-start gap-3">
+              <span id="opt-letter-${idx}" class="w-8 h-8 shrink-0 rounded-xl bg-slate-900 border border-slate-700 text-slate-300 font-mono font-bold text-sm flex items-center justify-center transition">
+                ${letters[idx]}
+              </span>
+              <span class="text-sm sm:text-base text-slate-100 font-medium pt-1 leading-snug">${optText}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      // Prev / Next button states
+      document.getElementById('prev-q-btn').disabled = currentIndex === 0;
+      document.getElementById('prev-q-btn').classList.toggle('opacity-40', currentIndex === 0);
+      document.getElementById('next-q-label').textContent = currentIndex === currentQueue.length - 1 ? 'Selesaikan Misi' : 'Misi Berikutnya';
+
+      // Render KaTeX across arena
+      renderMath(document.getElementById('question-card'));
+    }
+
+    function selectOption(idx) {
+      // Prevent changing if already submitted
+      if (!document.getElementById('feedback-panel').classList.contains('hidden')) return;
+
+      playSound('select');
+      selectedOption = idx;
+      document.getElementById('submit-answer-btn').disabled = false;
+
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-btn-${i}`);
+        const letter = document.getElementById(`opt-letter-${i}`);
+        if (i === idx) {
+          btn.classList.remove('border-slate-700/80', 'bg-slate-800/60');
+          btn.classList.add('border-cyan-400', 'bg-cyan-500/15', 'shadow-lg', 'shadow-cyan-500/10');
+          letter.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-700');
+          letter.classList.add('bg-cyan-500', 'text-slate-950', 'border-cyan-400');
+        } else {
+          btn.classList.add('border-slate-700/80', 'bg-slate-800/60');
+          btn.classList.remove('border-cyan-400', 'bg-cyan-500/15', 'shadow-lg', 'shadow-cyan-500/10');
+          letter.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-700');
+          letter.classList.remove('bg-cyan-500', 'text-slate-950', 'border-cyan-400');
+        }
+      }
+    }
+
+    function submitAnswer() {
+      if (selectedOption === null) return;
+
+      const q = currentQueue[currentIndex];
+      const isCorrect = selectedOption === q.correct;
+      const letters = ['A', 'B', 'C', 'D'];
+
+      // Lock all option buttons & highlight correct/incorrect
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`opt-btn-${i}`);
+        const letter = document.getElementById(`opt-letter-${i}`);
+        btn.disabled = true;
+        btn.classList.remove('border-cyan-400', 'bg-cyan-500/15');
+
+        if (i === q.correct) {
+          btn.classList.remove('border-slate-700/80', 'bg-slate-800/60');
+          btn.classList.add('border-emerald-500', 'bg-emerald-500/15');
+          letter.classList.remove('bg-slate-900', 'bg-cyan-500', 'text-slate-300');
+          letter.classList.add('bg-emerald-500', 'text-slate-950', 'border-emerald-400');
+        } else if (i === selectedOption && !isCorrect) {
+          btn.classList.remove('border-slate-700/80', 'bg-slate-800/60');
+          btn.classList.add('border-rose-500', 'bg-rose-500/15');
+          letter.classList.remove('bg-slate-900', 'bg-cyan-500', 'text-slate-300');
+          letter.classList.add('bg-rose-500', 'text-white', 'border-rose-400');
+        }
+      }
+
+      // Calculate XP & Update State
+      let earnedXp = 0;
+      if (isCorrect) {
+        state.streak += 1;
+        const streakBonus = Math.min(state.streak - 1, 4) * 25;
+        earnedXp = 100 + streakBonus;
+        state.xp += earnedXp;
+        sessionXp += earnedXp;
+        playSound('correct');
+        spawnConfetti(state.streak >= 3 ? 70 : 35);
+      } else {
+        state.streak = 0;
+        playSound('wrong');
+        const card = document.getElementById('question-card');
+        card.classList.remove('animate-shake');
+        void card.offsetWidth; // trigger reflow
+        card.classList.add('animate-shake');
+      }
+
+      state.answers[q.id] = { selected: selectedOption, isCorrect };
+      saveState();
+      updateHUD();
+
+      // Show Feedback & Explanation
+      document.getElementById('submit-bar').classList.add('hidden');
+      const fbPanel = document.getElementById('feedback-panel');
+      const fbIconBox = document.getElementById('feedback-icon-box');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbSubtitle = document.getElementById('feedback-subtitle');
+      const xpBadge = document.getElementById('xp-earned-badge');
+
+      fbPanel.classList.remove('hidden', 'border-emerald-500/40', 'bg-emerald-950/20', 'border-rose-500/40', 'bg-rose-950/20');
+
+      if (isCorrect) {
+        fbPanel.classList.add('border-emerald-500/40', 'bg-emerald-950/20');
+        fbIconBox.className = 'w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center text-lg';
+        fbIconBox.innerHTML = '<i class="fa-solid fa-check"></i>';
+        fbTitle.textContent = state.streak >= 3 ? `Luar Biasa! Combo ${state.streak}x!` : 'Jawaban Benar!';
+        fbTitle.className = 'font-extrabold text-base sm:text-lg text-emerald-300';
+        fbSubtitle.textContent = `Pilihan ${letters[q.correct]} tepat sekali. Pahami konsepnya di bawah ini:`;
+        xpBadge.textContent = `+${earnedXp} XP`;
+        xpBadge.className = 'px-3 py-1 rounded-full font-mono font-bold text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+      } else {
+        fbPanel.classList.add('border-rose-500/40', 'bg-rose-950/20');
+        fbIconBox.className = 'w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 border border-rose-500/40 flex items-center justify-center text-lg';
+        fbIconBox.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+        fbTitle.textContent = `Kurang Tepat — Jawaban Benar: ${letters[q.correct]}`;
+        fbTitle.className = 'font-extrabold text-base sm:text-lg text-rose-300';
+        fbSubtitle.textContent = 'Jangan khawatir! Pelajari pembahasannya agar tidak terjebak lagi di ujian:';
+        xpBadge.textContent = 'Streak Reset';
+        xpBadge.className = 'px-3 py-1 rounded-full font-mono font-bold text-xs bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      }
+
+      const expEl = document.getElementById('explanation-text');
+      expEl.innerHTML = q.explanation;
+      renderMath(fbPanel);
+
+      fbPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function navigateQuestion(delta) {
+      const nextIdx = currentIndex + delta;
+      if (nextIdx < 0) return;
+      if (nextIdx >= currentQueue.length) {
+        showSummary();
+        return;
+      }
+      currentIndex = nextIdx;
+      renderQuestion();
+    }
+
+    function showSummary() {
+      showView('summary-view');
+      spawnConfetti(60);
+
+      const total = currentQueue.length;
+      const correctInQueue = currentQueue.filter(q => state.answers[q.id]?.isCorrect).length;
+      const wrongInQueue = currentQueue.filter(q => state.answers[q.id] && !state.answers[q.id].isCorrect).length;
+      const acc = Math.round((correctInQueue / total) * 100);
+
+      document.getElementById('sum-score').textContent = `${correctInQueue}/${total}`;
+      document.getElementById('sum-accuracy').textContent = `${acc}%`;
+      document.getElementById('sum-xp').textContent = `+${sessionXp}`;
+
+      const retryBtn = document.getElementById('sum-retry-wrong-btn');
+      if (wrongInQueue > 0) {
+        retryBtn.classList.remove('hidden');
+      } else {
+        retryBtn.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 8. MODALS (FORMULA CODEX & RESET CONFIRMATION)
+    // =========================================================================
+    function toggleCodex(open) {
+      const modal = document.getElementById('codex-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+        renderMath(document.getElementById('codex-content'));
+      } else {
+        modal.classList.add('hidden');
+      }
+    }
+
+    function resetProgressConfirm() {
+      document.getElementById('confirm-modal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirm-modal').classList.add('hidden');
+    }
+
+    function executeResetProgress() {
+      state = { xp: 0, streak: 0, answers: {} };
+      saveState();
+      closeConfirmModal();
+      renderLobby();
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderLobby();
+    });
+  </script>
+</body>
+</html>
