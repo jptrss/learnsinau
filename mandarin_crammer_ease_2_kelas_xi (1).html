@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mandarin Crammer Pro — EASE 2 Kelas XI</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        hanzi: ['"Noto Sans SC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .hanzi {
+            font-family: 'Noto Sans SC', sans-serif;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.95); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300 min-h-screen flex flex-col">
+
+    <!-- Top Sticky Header -->
+    <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/80 dark:bg-slate-900/80 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white font-hanzi font-black text-xl shadow-lg shadow-indigo-500/30">
+                    汉
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-base sm:text-lg tracking-tight">Mandarin Crammer</h1>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-full bg-amber-100 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300">EASE 2 XI</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Mode Kebut 1 Jam • Fokus Jebakan Hanzi & Pinyin</p>
+                </div>
+            </div>
+
+            <!-- Right Controls: Countdown Timer & Theme Toggle -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- 1-Hour Cramming Countdown -->
+                <div class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200/70 dark:border-rose-800/60 text-rose-700 dark:text-rose-300">
+                    <i data-lucide="timer" class="w-4 h-4 animate-pulse"></i>
+                    <span id="timer-display" class="font-mono font-bold text-sm">59:59</span>
+                    <button onclick="toggleTimer()" id="timer-btn" title="Pause/Resume Timer" class="p-1 hover:bg-rose-200/50 dark:hover:bg-rose-800/50 rounded-lg transition">
+                        <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+
+                <!-- Dark Mode Toggle -->
+                <button onclick="toggleDarkMode()" aria-label="Ganti Tema" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-5xl mx-auto px-4 pb-3">
+            <nav class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100/90 dark:bg-slate-800/90 border border-slate-200/50 dark:border-slate-700/50">
+                <button onclick="switchTab('study')" id="tab-btn-study" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm">
+                    <i data-lucide="book-open-check" class="w-4 h-4 shrink-0"></i>
+                    <span>Pembahasan <span class="hidden sm:inline">40 Soal</span></span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-btn-quiz" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 shrink-0"></i>
+                    <span>Latihan Soal</span>
+                </button>
+                <button onclick="switchTab('vocab')" id="tab-btn-vocab" class="tab-btn flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+                    <i data-lucide="zap" class="w-4 h-4 shrink-0"></i>
+                    <span>Drill Vocab</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: PEMBAHASAN 40 SOAL                                 -->
+        <!-- ========================================================= -->
+        <section id="section-study" class="space-y-5 animate-pop">
+            <!-- Control Bar -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-extrabold">Bedah Kisi-Kisi 40 Soal</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Klik kartu soal untuk melihat jawaban, arti kata per kata, dan jebakan huruf mirip.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="toggleAllStudy(true)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-50 text-indigo-600 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:text-indigo-300 dark:hover:bg-indigo-500/25 transition flex items-center gap-1.5">
+                        <i data-lucide="eye" class="w-3.5 h-3.5"></i> Buka Semua
+                    </button>
+                    <button onclick="toggleAllStudy(false)" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+                        <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> Tutup Semua
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="filterStudy('all')" id="filter-all" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shadow-sm shrink-0">Semua (40)</button>
+                <button onclick="filterStudy('vocab')" id="filter-vocab" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shrink-0">Kosakata & Arti</button>
+                <button onclick="filterStudy('grammar')" id="filter-grammar" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shrink-0">Lengkapi Kalimat</button>
+                <button onclick="filterStudy('translate')" id="filter-translate" class="filter-pill px-4 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shrink-0">Terjemahan Kalimat</button>
+            </div>
+
+            <!-- Study Cards Grid -->
+            <div id="study-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: LATIHAN SOAL (SIMULASI UJIAN MULTIPLE CHOICE)      -->
+        <!-- ========================================================= -->
+        <section id="section-quiz" class="hidden space-y-5 animate-pop">
+            <!-- Scoreboard & Progress Bar -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-lg font-extrabold flex items-center gap-2">
+                            Simulasi Ujian Pilihan Ganda
+                            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300">Auto-Koreksi</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Hati-hati! Pilihan jawaban sengaja dibuat mirip secara bentuk (Hanzi) & bunyi (Pinyin).</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="shuffleQuiz()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5">
+                            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Acak Soal
+                        </button>
+                        <button onclick="retryWrongQuiz()" id="btn-retry-wrong" class="hidden px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition flex items-center gap-1.5 shadow-sm">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Ulangi yang Salah (<span id="wrong-count-btn">0</span>)
+                        </button>
+                        <button onclick="resetQuiz()" class="px-3 py-2 rounded-xl text-xs font-bold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/20 dark:hover:bg-indigo-500/30 text-indigo-600 dark:text-indigo-300 transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live Stats -->
+                <div class="grid grid-cols-3 gap-3 pt-1">
+                    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/50 dark:border-slate-700/50 text-center">
+                        <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">Terjawab</div>
+                        <div class="text-lg sm:text-xl font-black text-slate-800 dark:text-white"><span id="quiz-answered">0</span><span class="text-xs font-semibold text-slate-400">/<span id="quiz-total">40</span></span></div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/60 dark:border-emerald-800/50 text-center">
+                        <div class="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 uppercase">Benar</div>
+                        <div id="quiz-correct" class="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400">0</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200/60 dark:border-indigo-800/50 text-center">
+                        <div class="text-[11px] font-semibold text-indigo-600 dark:text-indigo-400 uppercase">Skor Nilai</div>
+                        <div id="quiz-score" class="text-lg sm:text-xl font-black text-indigo-600 dark:text-indigo-400">0</div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Quiz Question List -->
+            <div id="quiz-container" class="space-y-4">
+                <!-- Rendered via JS -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: DRILL VOCAB & JEBAKAN HANZI/PINYIN                 -->
+        <!-- ========================================================= -->
+        <section id="section-vocab" class="hidden space-y-5 animate-pop">
+            <!-- Header Card -->
+            <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-700 rounded-2xl p-5 text-white shadow-lg shadow-indigo-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-md text-xs font-bold mb-2">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i> 28 Kosakata Wajib EASE 2
+                    </div>
+                    <h2 class="text-xl font-extrabold">Drill Vocab & Jebakan Nada / Hanzi</h2>
+                    <p class="text-xs sm:text-sm text-indigo-100 mt-1">Kombinasi acak Hanzi mirip, Pinyin beda nada (tone 1-4), dan terjemahan tanpa bocoran!</p>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <div class="bg-white/15 backdrop-blur-md rounded-xl px-4 py-2.5 text-center border border-white/20">
+                        <div class="text-[10px] uppercase tracking-wider text-indigo-100 font-bold">Streak</div>
+                        <div class="text-2xl font-black flex items-center justify-center gap-1">
+                            <span id="vocab-streak">0</span> 🔥
+                        </div>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-md rounded-xl px-4 py-2.5 text-center border border-white/20">
+                        <div class="text-[10px] uppercase tracking-wider text-indigo-100 font-bold">Hafal</div>
+                        <div class="text-2xl font-black"><span id="vocab-mastered">0</span>/<span id="vocab-total-count">28</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Selector Pills -->
+            <div class="max-w-2xl mx-auto flex items-center gap-2 overflow-x-auto pb-1">
+                <button onclick="setVocabMode('mixed')" id="vmode-mixed" class="vmode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm shrink-0 flex items-center gap-1.5">
+                    <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Campur (Semua)
+                </button>
+                <button onclick="setVocabMode('hanzi')" id="vmode-hanzi" class="vmode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shrink-0">
+                    Tebak Hanzi Mirip
+                </button>
+                <button onclick="setVocabMode('pinyin')" id="vmode-pinyin" class="vmode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shrink-0">
+                    Tebak Nada Pinyin
+                </button>
+                <button onclick="setVocabMode('meaning')" id="vmode-meaning" class="vmode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 shrink-0">
+                    Tebak Arti
+                </button>
+                <button onclick="setVocabMode('hardcore')" id="vmode-hardcore" class="vmode-pill px-3.5 py-2 rounded-xl text-xs font-bold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-rose-400 shrink-0">
+                    🔥 Hardcore (Arti → Hanzi)
+                </button>
+            </div>
+
+            <!-- Interactive Vocab Drill Arena -->
+            <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-8 border border-slate-200/80 dark:border-slate-800 shadow-xl shadow-slate-200/40 dark:shadow-none">
+                <!-- Top Meta -->
+                <div class="flex items-center justify-between gap-2 mb-5">
+                    <div class="flex items-center gap-2">
+                        <span id="vocab-mode-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300">
+                            Tebak Hanzi
+                        </span>
+                        <span id="vocab-pos-badge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                            k.kerja
+                        </span>
+                    </div>
+                    <button onclick="speakCurrentVocab()" id="btn-vocab-audio" title="Dengarkan Pelafalan Mandarin" class="p-2 rounded-xl bg-amber-100 hover:bg-amber-200 dark:bg-amber-500/20 dark:hover:bg-amber-500/30 text-amber-700 dark:text-amber-300 transition flex items-center gap-1.5 text-xs font-bold">
+                        <i data-lucide="volume-2" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Audio</span>
+                    </button>
+                </div>
+
+                <!-- Prompt Display -->
+                <div class="text-center py-4 px-3 rounded-2xl bg-slate-50/80 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800/80 space-y-2">
+                    <p id="vocab-prompt-label" class="text-xs font-bold uppercase tracking-wider text-slate-400">Pilih Hanzi yang tepat:</p>
+                    <div id="vocab-main-prompt" class="text-3xl sm:text-5xl font-black text-slate-900 dark:text-white tracking-wide py-1">
+                        Membeli
+                    </div>
+                    <div id="vocab-sub-prompt" class="text-base sm:text-lg font-bold text-indigo-600 dark:text-indigo-400 min-h-[24px]">
+                        mǎi
+                    </div>
+                </div>
+
+                <!-- 4 Multiple Choice Options (Uniform Format) -->
+                <div id="vocab-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+                    <!-- Rendered via JS -->
+                </div>
+
+                <!-- Feedback & Complete Flashcard Summary -->
+                <div id="vocab-feedback" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border transition-all animate-pop">
+                    <div class="flex items-start gap-3">
+                        <div id="vocab-feedback-icon" class="mt-0.5 shrink-0"></div>
+                        <div class="flex-1">
+                            <h4 id="vocab-feedback-title" class="font-extrabold text-sm sm:text-base"></h4>
+                            
+                            <!-- Complete Summary Card (Hanzi + Pinyin + Kelas Kata + Arti) -->
+                            <div class="mt-3 p-3.5 rounded-xl bg-white/90 dark:bg-slate-900/90 border border-black/5 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-3">
+                                    <span id="summary-hanzi" class="hanzi text-3xl font-black text-indigo-600 dark:text-indigo-400">买</span>
+                                    <div>
+                                        <div class="flex items-center gap-2">
+                                            <span id="summary-pinyin" class="font-extrabold text-sm text-slate-800 dark:text-slate-100">mǎi</span>
+                                            <span id="summary-pos" class="text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">k.kerja</span>
+                                        </div>
+                                        <div id="summary-meaning" class="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-0.5">Membeli</div>
+                                    </div>
+                                </div>
+                                <button onclick="speakCurrentVocab()" class="p-2.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/20 dark:hover:bg-indigo-500/30 text-indigo-600 dark:text-indigo-300 transition" title="Putar Ulang Suara">
+                                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <p id="vocab-feedback-desc" class="text-xs mt-3 leading-relaxed opacity-90"></p>
+                        </div>
+                    </div>
+                    <button onclick="nextVocabQuestion()" class="mt-4 w-full py-3 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 transition flex items-center justify-center gap-2">
+                        <span>Soal Vocab Berikutnya</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cheat Sheet Jebakan Kembar & Nada -->
+            <div class="max-w-2xl mx-auto bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 rounded-2xl p-5">
+                <h3 class="text-sm font-extrabold text-amber-800 dark:text-amber-300 flex items-center gap-2 mb-3">
+                    <i data-lucide="alert-triangle" class="w-4 h-4"></i> Cheat Sheet Jebakan Hanzi & Nada (28 Kosakata):
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                    <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/50 dark:border-amber-800/40">
+                        <span class="font-hanzi font-bold text-base text-indigo-600 dark:text-indigo-400">买</span> (mǎi, nada 3) = <b>Membeli</b> <br>
+                        <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">卖</span> (mài, nada 4) = <b>Menjual</b> (ada 十 di atas)
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/50 dark:border-amber-800/40">
+                        <span class="font-hanzi font-bold text-base text-indigo-600 dark:text-indigo-400">干</span> (gàn, nada 4) = <b>Melakukan</b> <br>
+                        <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">千</span> (qiān) = Ribu | <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">于</span> (yú) = Di/Pada
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/50 dark:border-amber-800/40">
+                        <span class="font-hanzi font-bold text-base text-indigo-600 dark:text-indigo-400">做</span> (zuò) = <b>Mengerjakan</b> (做作业) <br>
+                        <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">坐</span> (zuò) = <b>Duduk</b> | <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">作</span> (zuò) = Karya
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/50 dark:border-amber-800/40">
+                        <span class="font-hanzi font-bold text-base text-indigo-600 dark:text-indigo-400">商场</span> (shāngchǎng) = <b>Mall</b> <br>
+                        <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">商店</span> (shāngdiàn) = <b>Toko</b> | <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">饭店</span> = Restoran
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/50 dark:border-amber-800/40">
+                        <span class="font-hanzi font-bold text-base text-indigo-600 dark:text-indigo-400">游泳</span> (yóuyǒng, nada 2-3) = <b>Renang</b> <br>
+                        <span class="font-hanzi font-bold text-base text-rose-600 dark:text-rose-400">跑步</span> (pǎobù, nada 3-4) = <b>Jogging</b>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 border border-amber-200/50 dark:border-amber-800/40">
+                        <span class="font-hanzi font-bold text-base text-indigo-600 dark:text-indigo-400">写</span> (xiě, nada 3) = <b>Menulis</b> (mirip 与 yǔ) <br>
+                        <span class="font-hanzi font-bold text-base text-indigo-600 dark:text-indigo-400">去</span> (qù, nada 4) = <b>Pergi</b> (mirip 云 yún)
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/80 dark:border-slate-800 py-5 text-center text-xs text-slate-500 dark:text-slate-400">
+        <p class="font-hanzi text-sm font-bold text-indigo-600 dark:text-indigo-400 mb-1">祝你考试顺利！Zhù nǐ kǎoshì shùnlì!</p>
+        <p>Semoga ujian EASE 2 Bahasa Mandarin-mu lancar & mendapat nilai terbaik!</p>
+    </footer>
+
+    <!-- JAVASCRIPT DATA & LOGIC -->
+    <script>
+        // =========================================================================
+        // 1. EXAM QUESTIONS DATABASE (40 KISI-KISI SOAL + JEBAKAN HANZI/PINYIN)
+        // =========================================================================
+        const examQuestions = [
+            {
+                id: 1, category: 'vocab', qHanzi: '买',
+                qText: '买 mǎi memiliki arti ....',
+                answer: 'Membeli',
+                options: ['Membeli', 'Menjual', 'Membaca', 'Menulis'],
+                breakdown: '买 (mǎi, nada 3) = membeli.',
+                trapNote: 'Jebakan kembar! 买 (mǎi) = membeli, sedangkan 卖 (mài, nada 4, ada tanda 十 di atas) = menjual.'
+            },
+            {
+                id: 2, category: 'translate', qHanzi: '你在干什么？',
+                qText: '你在干什么？ Nǐ zài gàn shénme? memiliki arti ....',
+                answer: 'Kamu sedang melakukan apa?',
+                options: [
+                    'Kamu sedang melakukan apa?',
+                    'Kamu mau pergi ke mana?',
+                    'Kamu hari ini punya rencana apa?',
+                    'Kamu sedang mengerjakan PR apa?'
+                ],
+                breakdown: '你 (nǐ = kamu) + 在 (zài = sedang) + 干什么 (gàn shénme = melakukan apa).',
+                trapNote: 'Partikel 在 (zài) sebelum kata kerja menunjukkan aktivitas yang SEDANG berlangsung.'
+            },
+            {
+                id: 3, category: 'vocab', qHanzi: '图书馆',
+                qText: 'Bahasa Mandarin dari "Perpustakaan" adalah ....',
+                answer: '图书馆 (túshūguǎn)',
+                options: [
+                    '图书馆 (túshūguǎn)',
+                    '博物馆 (bówùguǎn)',
+                    '体育馆 (tǐyùguǎn)',
+                    '电影院 (diànyǐngyuàn)'
+                ],
+                breakdown: '图书 (túshū = buku/gambar) + 馆 (guǎn = gedung/tempat).',
+                trapNote: 'Jangan tertukar dengan 博物馆 (bówùguǎn = museum) karena sama-sama berakhiran 馆 (guǎn).'
+            },
+            {
+                id: 4, category: 'grammar', qHanzi: '我在_____汉语。',
+                qText: 'Lengkapilah kalimat berikut! 我在_____汉语。 Wǒ zài _____ Hànyǔ.',
+                answer: '学习 (xuéxí)',
+                options: [
+                    '学习 (xuéxí)',
+                    '复习 (fùxí)',
+                    '练习 (liànxí)',
+                    '写字 (xiězì)'
+                ],
+                breakdown: '我在学习汉语 = Saya sedang belajar bahasa Mandarin.',
+                trapNote: '学习 (xuéxí) = belajar hal baru, sedangkan 复习 (fùxí) = mengulang pelajaran (review).'
+            },
+            {
+                id: 5, category: 'vocab', qHanzi: '跑步',
+                qText: '跑步 pǎobù memiliki arti ....',
+                answer: 'Jogging / Berlari',
+                options: ['Jogging / Berlari', 'Berenang', 'Menari', 'Berjalan kaki'],
+                breakdown: '跑 (pǎo = lari) + 步 (bù = langkah).',
+                trapNote: 'Perhatikan radikal kaki ⻊ di sebelah kiri huruf 跑 (pǎo).'
+            },
+            {
+                id: 6, category: 'translate', qHanzi: '我在做作业。',
+                qText: '我在做作业。 Wǒ zài zuò zuòyè. memiliki arti ....',
+                answer: 'Saya sedang mengerjakan PR.',
+                options: [
+                    'Saya sedang mengerjakan PR.',
+                    'Saya sedang duduk mengerjakan tugas.',
+                    'Saya besok mau mengerjakan PR.',
+                    'Saya suka mengerjakan PR.'
+                ],
+                breakdown: '我 (saya) + 在 (sedang) + 做 (mengerjakan) + 作业 (PR).',
+                trapNote: 'Hati-hati dengan homofon zuò: 做 (mengerjakan), 坐 (duduk), 作 (karya/tugas).'
+            },
+            {
+                id: 7, category: 'vocab', qHanzi: '打算',
+                qText: 'Bahasa Mandarin dari "Rencana" adalah ....',
+                answer: '打算 (dǎsuàn)',
+                options: [
+                    '打算 (dǎsuàn)',
+                    '计算 (jìsuàn)',
+                    '作业 (zuòyè)',
+                    '事情 (shìqing)'
+                ],
+                breakdown: '打算 (dǎsuàn, nada 3-4) = rencana / berencana.',
+                trapNote: 'Bentuk huruf 打算 memakai radikal tangan 扌 di huruf 打 (dǎ).'
+            },
+            {
+                id: 8, category: 'vocab', qHanzi: '音乐',
+                qText: '音乐 yīnyuè memiliki arti ....',
+                answer: 'Musik',
+                options: ['Musik', 'Bahasa Inggris', 'Film', 'Suara'],
+                breakdown: '音 (yīn = bunyi/nada) + 乐 (yuè = musik).',
+                trapNote: 'Jebakan Pinyin! 音乐 (yīnyuè = musik) mirip bunyinya dengan 英语 (Yīngyǔ = Bahasa Inggris). Huruf 乐 di sini dibaca yuè, bukan lè.'
+            },
+            {
+                id: 9, category: 'grammar', qHanzi: '今天我要去_____买东西。',
+                qText: 'Lengkapilah kalimat berikut! 今天我要去_____买东西。 Jīntiān wǒ yào qù _____ mǎi dōngxī.',
+                answer: '商场 (shāngchǎng)',
+                options: [
+                    '商场 (shāngchǎng)',
+                    '医院 (yīyuàn)',
+                    '邮局 (yóujú)',
+                    '图书馆 (túshūguǎn)'
+                ],
+                breakdown: 'Hari ini saya mau pergi ke mall membeli barang.',
+                trapNote: 'Kata kunci kalimat adalah 买东西 (membeli barang), sehingga tempat yang paling logis adalah 商场 (mall).'
+            },
+            {
+                id: 10, category: 'vocab', qHanzi: '跳舞',
+                qText: '跳舞 tiàowǔ memiliki arti ....',
+                answer: 'Menari',
+                options: ['Menari', 'Menyanyi', 'Berlari', 'Berenang'],
+                breakdown: '跳 (tiào = melompat) + 舞 (wǔ = tarian).',
+                trapNote: 'Sama seperti 跑步, huruf 跳 memakai radikal kaki ⻊.'
+            },
+            {
+                id: 11, category: 'translate', qHanzi: '你今天有什么打算？',
+                qText: '你今天有什么打算？ Nǐ jīntiān yǒu shénme dǎsuàn? memiliki arti ....',
+                answer: 'Kamu hari ini punya rencana apa?',
+                options: [
+                    'Kamu hari ini punya rencana apa?',
+                    'Kamu besok mau pergi ke mana?',
+                    'Kamu hari ini sedang melakukan apa?',
+                    'Kamu hari ini ada PR apa?'
+                ],
+                breakdown: '你 (kamu) + 今天 (hari ini) + 有 (punya) + 什么 (apa) + 打算 (rencana).',
+                trapNote: 'Perhatikan keterangan waktu 今天 (jīntiān = hari ini), jangan tertukar dengan 明天 (míngtiān = besok).'
+            },
+            {
+                id: 12, category: 'vocab', qHanzi: '做',
+                qText: 'Bahasa Mandarin dari "Mengerjakan" adalah ....',
+                answer: '做 (zuò)',
+                options: [
+                    '做 (zuò)',
+                    '坐 (zuò)',
+                    '作 (zuò)',
+                    '昨 (zuó)'
+                ],
+                breakdown: '做 (zuò, nada 4) = mengerjakan / membuat.',
+                trapNote: 'Keempat pilihan dibaca mirip! 做 = mengerjakan, 坐 = duduk (dua orang di atas tanah), 作 = karya, 昨 = kemarin.'
+            },
+            {
+                id: 13, category: 'vocab', qHanzi: '电影院',
+                qText: '电影院 diànyǐngyuàn memiliki arti ....',
+                answer: 'Bioskop',
+                options: ['Bioskop', 'Rumah sakit', 'Film', 'Museum'],
+                breakdown: '电影 (diànyǐng = film) + 院 (yuàn = gedung/institusi).',
+                trapNote: 'Kalau hanya 电影 artinya Film; kalau ditambah 院 menjadi 电影院 artinya Bioskop.'
+            },
+            {
+                id: 14, category: 'grammar', qHanzi: '我喜欢听_____。',
+                qText: 'Lengkapilah kalimat berikut! 我喜欢听_____。 Wǒ xǐhuān tīng _____.',
+                answer: '音乐 (yīnyuè)',
+                options: [
+                    '音乐 (yīnyuè)',
+                    '电影 (diànyǐng)',
+                    '汉字 (Hànzì)',
+                    '作业 (zuòyè)'
+                ],
+                breakdown: '我喜欢听音乐 = Saya suka mendengarkan musik.',
+                trapNote: 'Kata kerja 听 (tīng = mendengar) pasangannya adalah 音乐 (musik).'
+            },
+            {
+                id: 15, category: 'vocab', qHanzi: '运动',
+                qText: 'Bahasa Mandarin dari "Olahraga" adalah ....',
+                answer: '运动 (yùndòng)',
+                options: [
+                    '运动 (yùndòng)',
+                    '跑步 (pǎobù)',
+                    '游泳 (yóuyǒng)',
+                    '动物 (dòngwù)'
+                ],
+                breakdown: '运动 (yùndòng, nada 4-4) = olahraga / berolahraga.',
+                trapNote: 'Jangan tertukar dengan 动物 (dòngwù = hewan) yang juga memakai huruf 动.'
+            },
+            {
+                id: 16, category: 'translate', qHanzi: '我喜欢看电影。',
+                qText: '我喜欢看电影。 Wǒ xǐhuān kàn diànyǐng. memiliki arti ....',
+                answer: 'Saya suka menonton film.',
+                options: [
+                    'Saya suka menonton film.',
+                    'Saya suka pergi ke bioskop.',
+                    'Saya suka mendengarkan musik.',
+                    'Saya suka membaca buku.'
+                ],
+                breakdown: '我 (saya) + 喜欢 (suka) + 看 (menonton/melihat) + 电影 (film).',
+                trapNote: '看 (kàn) bisa berarti melihat, menonton, atau membaca tergantung objeknya.'
+            },
+            {
+                id: 17, category: 'vocab', qHanzi: '邮局',
+                qText: '邮局 yóujú memiliki arti ....',
+                answer: 'Kantor pos',
+                options: ['Kantor pos', 'Perpustakaan', 'Museum', 'Taman'],
+                breakdown: '邮 (yóu = pos) + 局 (jú = kantor/biro).',
+                trapNote: 'Nada 2-2 (yóujú). Jangan tertukar dengan 游泳 (yóuyǒng = renang).'
+            },
+            {
+                id: 18, category: 'vocab', qHanzi: '唱歌',
+                qText: 'Bahasa Mandarin dari "Menyanyi" adalah ....',
+                answer: '唱歌 (chànggē)',
+                options: [
+                    '唱歌 (chànggē)',
+                    '跳舞 (tiàowǔ)',
+                    '听歌 (tīnggē)',
+                    '喝茶 (hēchá)'
+                ],
+                breakdown: '唱 (chàng = menyanyikan) + 歌 (gē = lagu).',
+                trapNote: 'Huruf 唱 punya radikal mulut 口 di sisi kiri karena menyanyi menggunakan mulut.'
+            },
+            {
+                id: 19, category: 'grammar', qHanzi: '我姐姐喜欢_____汉字。',
+                qText: 'Lengkapilah kalimat berikut! 我姐姐喜欢_____汉字。 Wǒ jiějie xǐhuān _____ Hànzì.',
+                answer: '写 (xiě)',
+                options: [
+                    '写 (xiě)',
+                    '听 (tīng)',
+                    '去 (qù)',
+                    '做 (zuò)'
+                ],
+                breakdown: 'Kakak perempuan saya suka menulis huruf Mandarin (Hanzi).',
+                trapNote: 'Objeknya adalah 汉字 (Hanzi), sehingga kata kerja yang tepat adalah 写 (xiě = menulis).'
+            },
+            {
+                id: 20, category: 'vocab', qHanzi: '饭店',
+                qText: '饭店 fàndiàn memiliki arti ....',
+                answer: 'Restoran',
+                options: ['Restoran', 'Mall', 'Toko', 'Rumah sakit'],
+                breakdown: '饭 (fàn = nasi/makanan) + 店 (diàn = toko/kedai).',
+                trapNote: '饭 (fàn) memiliki radikal makanan 饣 di kiri.'
+            },
+            {
+                id: 21, category: 'translate', qHanzi: '我今天早上要去图书馆看书。',
+                qText: '我今天早上要去图书馆看书。 Wǒ jīntiān zǎoshang yào qù túshūguǎn kànshū. memiliki arti ....',
+                answer: 'Hari ini pagi saya mau pergi ke perpustakaan membaca buku.',
+                options: [
+                    'Hari ini pagi saya mau pergi ke perpustakaan membaca buku.',
+                    'Hari ini sore saya mau pergi ke museum melihat pameran.',
+                    'Besok pagi saya mau pergi ke perpustakaan meminjam buku.',
+                    'Hari ini pagi saya sedang berada di perpustakaan membaca buku.'
+                ],
+                breakdown: '我 (saya) + 今天早上 (hari ini pagi) + 要去 (mau pergi) + 图书馆 (perpustakaan) + 看书 (membaca buku).',
+                trapNote: 'Perhatikan urutan waktu dalam Mandarin: 今天早上 (hari ini pagi) selalu diletakkan di awal kalimat.'
+            },
+            {
+                id: 22, category: 'vocab', qHanzi: '买',
+                qText: 'Bahasa Mandarin dari "Membeli" adalah ....',
+                answer: '买 (mǎi)',
+                options: [
+                    '买 (mǎi)',
+                    '卖 (mài)',
+                    '实 (shí)',
+                    '读 (dú)'
+                ],
+                breakdown: '买 (mǎi, nada 3) = membeli.',
+                trapNote: 'Lihat bagian atas huruf: 买 polos di atas (membeli), 卖 ada 十 di atas (menjual).'
+            },
+            {
+                id: 23, category: 'vocab', qHanzi: '作业',
+                qText: '作业 zuòyè memiliki arti ....',
+                answer: 'Pekerjaan rumah (PR)',
+                options: ['Pekerjaan rumah (PR)', 'Teks bacaan', 'Rencana', 'Pelajaran'],
+                breakdown: '作 (zuò) + 业 (yè) = tugas sekolah / PR.',
+                trapNote: 'Pasangan kata kerjanya adalah 做作业 (zuò zuòyè = mengerjakan PR).'
+            },
+            {
+                id: 24, category: 'grammar', qHanzi: '明天我要去_____。',
+                qText: 'Lengkapilah kalimat berikut! 明天我要去_____。 Míngtiān wǒ yào qù _____.',
+                answer: '公园 (gōngyuán)',
+                options: [
+                    '公园 (gōngyuán)',
+                    '作业 (zuòyè)',
+                    '音乐 (yīnyuè)',
+                    '课文 (kèwén)'
+                ],
+                breakdown: 'Besok saya mau pergi ke taman.',
+                trapNote: 'Kata 去 (qù = pergi) harus diikuti kata tempat (公园 = taman), bukan kata benda seperti PR/musik/teks.'
+            },
+            {
+                id: 25, category: 'vocab', qHanzi: '运动',
+                qText: '运动 yùndòng memiliki arti ....',
+                answer: 'Olahraga',
+                options: ['Olahraga', 'Jogging', 'Renang', 'Menari'],
+                breakdown: '运动 (yùndòng) = olahraga secara umum.',
+                trapNote: '跑步 = jogging/lari, 游泳 = renang, sedangkan 运动 = olahraga.'
+            },
+            {
+                id: 26, category: 'vocab', qHanzi: '公园',
+                qText: 'Bahasa Mandarin dari "Taman" adalah ....',
+                answer: '公园 (gōngyuán)',
+                options: [
+                    '公园 (gōngyuán)',
+                    '医院 (yīyuàn)',
+                    '校园 (xiàoyuán)',
+                    '花园 (huāyuán)'
+                ],
+                breakdown: '公 (gōng = umum) + 园 (yuán = kebun/taman).',
+                trapNote: 'Perhatikan pinyin yuán (nada 2) pada 公园, berbeda dengan yuàn (nada 4) pada 医院.'
+            },
+            {
+                id: 27, category: 'translate', qHanzi: '我在听音乐。',
+                qText: '我在听音乐。 Wǒ zài tīng yīnyuè. memiliki arti ....',
+                answer: 'Saya sedang mendengarkan musik.',
+                options: [
+                    'Saya sedang mendengarkan musik.',
+                    'Saya sedang belajar bahasa Inggris.',
+                    'Saya suka mendengarkan musik.',
+                    'Saya mau menyanyikan lagu.'
+                ],
+                breakdown: '我在 (saya sedang) + 听 (mendengar) + 音乐 (musik).',
+                trapNote: 'Ada 在 (zài) sebelum kata kerja = sedang berlangsung.'
+            },
+            {
+                id: 28, category: 'vocab', qHanzi: '东西',
+                qText: '东西 dōngxī memiliki arti ....',
+                answer: 'Barang / Sesuatu',
+                options: ['Barang / Sesuatu', 'Timur dan Barat', 'Makanan', 'Buku'],
+                breakdown: '东西 (dōngxī, nada 1-1) = barang / benda.',
+                trapNote: 'Dalam konteks 买东西 (mǎi dōngxī), artinya berbelanja / membeli barang.'
+            },
+            {
+                id: 29, category: 'grammar', qHanzi: '我在_____作业。',
+                qText: 'Lengkapilah kalimat berikut! 我在_____作业。 Wǒ zài _____ zuòyè.',
+                answer: '做 (zuò)',
+                options: [
+                    '做 (zuò)',
+                    '坐 (zuò)',
+                    '作 (zuò)',
+                    '去 (qù)'
+                ],
+                breakdown: 'Saya sedang mengerjakan PR.',
+                trapNote: 'Selalu gunakan 做 (zuò dengan radikal orang 亻) untuk 做作业.'
+            },
+            {
+                id: 30, category: 'vocab', qHanzi: '博物馆',
+                qText: '博物馆 bówùguǎn memiliki arti ....',
+                answer: 'Museum',
+                options: ['Museum', 'Perpustakaan', 'Bioskop', 'Mall'],
+                breakdown: '博物 (bówù = benda bersejarah/luas) + 馆 (guǎn = gedung).',
+                trapNote: '博物馆 = Museum; 图书馆 = Perpustakaan.'
+            },
+            {
+                id: 31, category: 'vocab', qHanzi: '跳舞',
+                qText: 'Bahasa Mandarin dari "Menari" adalah ....',
+                answer: '跳舞 (tiàowǔ)',
+                options: [
+                    '跳舞 (tiàowǔ)',
+                    '唱歌 (chànggē)',
+                    '跑步 (pǎobù)',
+                    '游泳 (yóuyǒng)'
+                ],
+                breakdown: '跳舞 (tiàowǔ, nada 4-3) = menari.',
+                trapNote: '跳舞 (tiàowǔ) = menari; 唱歌 (chànggē) = menyanyi.'
+            },
+            {
+                id: 32, category: 'translate', qHanzi: '今天下午爸爸要去跑步。',
+                qText: '今天下午爸爸要去跑步。 Jīntiān xiàwǔ bàba yào qù pǎobù. memiliki arti ....',
+                answer: 'Hari ini sore ayah mau pergi jogging.',
+                options: [
+                    'Hari ini sore ayah mau pergi jogging.',
+                    'Hari ini pagi ayah mau pergi berenang.',
+                    'Besok sore ayah sedang pergi jogging.',
+                    'Hari ini sore ibu mau pergi jogging.'
+                ],
+                breakdown: '今天下午 (hari ini sore) + 爸爸 (ayah) + 要去 (mau pergi) + 跑步 (jogging).',
+                trapNote: '下午 (xiàwǔ) = sore; 上午 (shàngwǔ) = pagi menjelang siang; 早上 (zǎoshang) = pagi.'
+            },
+            {
+                id: 33, category: 'vocab', qHanzi: '课文',
+                qText: '课文 kèwén memiliki arti ....',
+                answer: 'Teks (bacaan pelajaran)',
+                options: ['Teks (bacaan pelajaran)', 'Huruf Mandarin', 'Pekerjaan rumah', 'Bahasa Mandarin'],
+                breakdown: '课 (kè = pelajaran) + 文 (wén = tulisan/teks).',
+                trapNote: '课文 = teks bacaan; 汉字 (Hànzì) = aksara/huruf Mandarin.'
+            },
+            {
+                id: 34, category: 'grammar', qHanzi: '我喜欢写_____。',
+                qText: 'Lengkapilah kalimat berikut! 我喜欢写_____。 Wǒ xǐhuān xiě _____.',
+                answer: '汉字 (Hànzì)',
+                options: [
+                    '汉字 (Hànzì)',
+                    '音乐 (yīnyuè)',
+                    '电影 (diànyǐng)',
+                    '游泳 (yóuyǒng)'
+                ],
+                breakdown: 'Saya suka menulis huruf Mandarin (Hanzi).',
+                trapNote: '写 (menulis) paling tepat dipasangkan dengan 汉字 (huruf Mandarin).'
+            },
+            {
+                id: 35, category: 'vocab', qHanzi: '医院',
+                qText: 'Bahasa Mandarin dari "Rumah sakit" adalah ....',
+                answer: '医院 (yīyuàn)',
+                options: [
+                    '医院 (yīyuàn)',
+                    '电影院 (diànyǐngyuàn)',
+                    '公园 (gōngyuán)',
+                    '邮局 (yóujú)'
+                ],
+                breakdown: '医 (yī = medis/dokter) + 院 (yuàn = gedung/institusi).',
+                trapNote: 'Jangan tertukar dengan 电影院 (diànyǐngyuàn = bioskop).'
+            },
+            {
+                id: 36, category: 'vocab', qHanzi: '复习',
+                qText: '复习 fùxí memiliki arti ....',
+                answer: 'Mengulang pelajaran (Review)',
+                options: ['Mengulang pelajaran (Review)', 'Belajar hal baru', 'Menulis teks', 'Mengerjakan PR'],
+                breakdown: '复 (fù = mengulang) + 习 (xí = berlatih/belajar).',
+                trapNote: '复习 (fùxí) = mengulang pelajaran; 学习 (xuéxí) = belajar.'
+            },
+            {
+                id: 37, category: 'grammar', qHanzi: '我和朋友一起去_____。',
+                qText: 'Lengkapilah kalimat berikut! 我和朋友一起去_____。 Wǒ hé péngyou yīqǐ qù _____.',
+                answer: '看电影 (kàn diànyǐng)',
+                options: [
+                    '看电影 (kàn diànyǐng)',
+                    '作业 (zuòyè)',
+                    '课文 (kèwén)',
+                    '东西 (dōngxī)'
+                ],
+                breakdown: 'Saya dan teman bersama-sama pergi menonton film.',
+                trapNote: 'Pola 去 + Aktivitas (去游泳, 去跑步, 去买东西, 去图书馆看书, 去电影院/看电影).'
+            },
+            {
+                id: 38, category: 'translate', qHanzi: '我喜欢写汉字。',
+                qText: '我喜欢写汉字。 Wǒ xǐhuān xiě Hànzì. memiliki arti ....',
+                answer: 'Saya suka menulis huruf Mandarin.',
+                options: [
+                    'Saya suka menulis huruf Mandarin.',
+                    'Saya suka membaca teks Mandarin.',
+                    'Saya sedang belajar bahasa Mandarin.',
+                    'Saya tidak suka menulis huruf Mandarin.'
+                ],
+                breakdown: '我 (saya) + 喜欢 (suka) + 写 (menulis) + 汉字 (huruf Mandarin).',
+                trapNote: '写 (xiě) = menulis; 读/看 (dú/kàn) = membaca.'
+            },
+            {
+                id: 39, category: 'vocab', qHanzi: '电影院',
+                qText: 'Bahasa Mandarin dari "Bioskop" adalah ....',
+                answer: '电影院 (diànyǐngyuàn)',
+                options: [
+                    '电影院 (diànyǐngyuàn)',
+                    '电影 (diànyǐng)',
+                    '医院 (yīyuàn)',
+                    '博物馆 (bówùguǎn)'
+                ],
+                breakdown: '电影院 (diànyǐngyuàn, nada 4-3-4) = bioskop.',
+                trapNote: 'Pastikan ada akhiran 院 (yuàn) untuk tempatnya (bioskop).'
+            },
+            {
+                id: 40, category: 'translate', qHanzi: '我要去图书馆看书。',
+                qText: '我要去图书馆看书。 Wǒ yào qù túshūguǎn kànshū. memiliki arti ....',
+                answer: 'Saya mau pergi ke perpustakaan membaca buku.',
+                options: [
+                    'Saya mau pergi ke perpustakaan membaca buku.',
+                    'Saya mau pergi ke museum melihat barang.',
+                    'Saya sedang di perpustakaan menulis PR.',
+                    'Saya mau pergi ke toko buku membeli buku.'
+                ],
+                breakdown: '我 (saya) + 要 (mau/akan) + 去 (pergi) + 图书馆 (perpustakaan) + 看书 (membaca buku).',
+                trapNote: '要 (yào) sebelum kata kerja berarti "mau / akan".'
+            }
+        ];
+
+        // =========================================================================
+        // 2. VOCABULARY DRILL DATABASE (28 KOSAKATA WAJIB + JEBAKAN HANZI & TONE)
+        // =========================================================================
+        const vocabDeck = [
+            {
+                id: 1, hanzi: '买', pinyin: 'mǎi', pos: 'k.kerja', meaning: 'Membeli',
+                group: 'action',
+                similarHanzi: ['买', '卖', '实', '读'],
+                toneTraps: ['mǎi', 'mài', 'māi', 'mái'],
+                note: '买 (mǎi, nada 3) = Membeli. Jika ada tanda 十 di atas menjadi 卖 (mài, nada 4) = Menjual.'
+            },
+            {
+                id: 2, hanzi: '打算', pinyin: 'dǎsuàn', pos: 'k.kerja', meaning: 'Rencana',
+                group: 'study',
+                similarHanzi: ['打算', '计算', '拍算', '订算'],
+                toneTraps: ['dǎsuàn', 'dàsuàn', 'dāsuàn', 'dásuǎn'],
+                note: '打算 (dǎsuàn, nada 3-4) = Rencana / berencana. Contoh: 你有什么打算？'
+            },
+            {
+                id: 3, hanzi: '饭店', pinyin: 'fàndiàn', pos: 'k.benda', meaning: 'Restaurant',
+                group: 'place',
+                similarHanzi: ['饭店', '商店', '酒店', '饭馆'],
+                toneTraps: ['fàndiàn', 'fándiàn', 'fǎndiàn', 'fàndiǎn'],
+                note: '饭店 (fàndiàn, nada 4-4) = Restaurant. Jangan tertukar dengan 商店 (shāngdiàn = toko).'
+            },
+            {
+                id: 4, hanzi: '图书馆', pinyin: 'túshūguǎn', pos: 'k.benda', meaning: 'Perpustakaan',
+                group: 'place',
+                similarHanzi: ['图书馆', '博物馆', '体育馆', '咖啡馆'],
+                toneTraps: ['túshūguǎn', 'tǔshūguǎn', 'túshùguǎn', 'tūshūguǎn'],
+                note: '图书馆 (túshūguǎn, nada 2-1-3) = Perpustakaan. 图书 = buku/gambar, 馆 = gedung.'
+            },
+            {
+                id: 5, hanzi: '游泳', pinyin: 'yóuyǒng', pos: 'k.kerja', meaning: 'Renang',
+                group: 'sport',
+                similarHanzi: ['游泳', '旅游', '永远', '泳衣'],
+                toneTraps: ['yóuyǒng', 'yǒuyóu', 'yōuyǒng', 'yòuyǒng'],
+                note: '游泳 (yóuyǒng, nada 2-3) = Renang. Kedua hurufnya punya radikal tiga titik air 氵 di kiri!'
+            },
+            {
+                id: 6, hanzi: '跑步', pinyin: 'pǎobù', pos: 'k.kerja', meaning: 'Jogging',
+                group: 'sport',
+                similarHanzi: ['跑步', '散步', '跳舞', '进步'],
+                toneTraps: ['pǎobù', 'pàobù', 'páobù', 'pǎobǔ'],
+                note: '跑步 (pǎobù, nada 3-4) = Jogging / berlari. Huruf 跑 memakai radikal kaki ⻊.'
+            },
+            {
+                id: 7, hanzi: '电影院', pinyin: 'diànyǐngyuàn', pos: 'k.benda', meaning: 'Bioskop',
+                group: 'place',
+                similarHanzi: ['电影院', '医院', '学院', '法院'],
+                toneTraps: ['diànyǐngyuàn', 'diànyīngyuàn', 'diányǐngyuàn', 'diànyǐngyuǎn'],
+                note: '电影院 (diànyǐngyuàn, nada 4-3-4) = Bioskop (gedung pemutaran film).'
+            },
+            {
+                id: 8, hanzi: '商场', pinyin: 'shāngchǎng', pos: 'k.benda', meaning: 'Mall',
+                group: 'place',
+                similarHanzi: ['商场', '商店', '广场', '机场'],
+                toneTraps: ['shāngchǎng', 'shǎngchǎng', 'shāngchàng', 'shàngchǎng'],
+                note: '商场 (shāngchǎng, nada 1-3) = Mall / pusat perbelanjaan. Kalau 商店 = toko biasa.'
+            },
+            {
+                id: 9, hanzi: '医院', pinyin: 'yīyuàn', pos: 'k.benda', meaning: 'Rumah sakit',
+                group: 'place',
+                similarHanzi: ['医院', '电影院', '学院', '法院'],
+                toneTraps: ['yīyuàn', 'yǐyuàn', 'yíyuàn', 'yīyuǎn'],
+                note: '医院 (yīyuàn, nada 1-4) = Rumah sakit. 医 (yī) artinya medis/dokter.'
+            },
+            {
+                id: 10, hanzi: '博物馆', pinyin: 'bówùguǎn', pos: 'k.benda', meaning: 'Museum',
+                group: 'place',
+                similarHanzi: ['博物馆', '图书馆', '体育馆', '展览馆'],
+                toneTraps: ['bówùguǎn', 'bòwùguǎn', 'bówǔguǎn', 'bōwùguǎn'],
+                note: '博物馆 (bówùguǎn, nada 2-4-3) = Museum. Jangan tertukar dengan 图书馆 (perpustakaan).'
+            },
+            {
+                id: 11, hanzi: '邮局', pinyin: 'yóujú', pos: 'k.benda', meaning: 'Kantor pos',
+                group: 'place',
+                similarHanzi: ['邮局', '油局', '书局', '邮票'],
+                toneTraps: ['yóujú', 'yǒujú', 'yòujú', 'yóujǔ'],
+                note: '邮局 (yóujú, nada 2-2) = Kantor pos. 邮 (yóu) artinya pos/surat.'
+            },
+            {
+                id: 12, hanzi: '公园', pinyin: 'gōngyuán', pos: 'k.benda', meaning: 'Taman',
+                group: 'place',
+                similarHanzi: ['公园', '校园', '花园', '动物园'],
+                toneTraps: ['gōngyuán', 'gōngyuàn', 'gǒngyuán', 'gòngyuán'],
+                note: '公园 (gōngyuán, nada 1-2) = Taman umum. Perhatikan yuán (nada 2), beda dengan yuàn di 医院.'
+            },
+            {
+                id: 13, hanzi: '东西', pinyin: 'dōngxī', pos: 'k.benda', meaning: 'Barang',
+                group: 'object',
+                similarHanzi: ['东西', '南北', '东京', '西瓜'],
+                toneTraps: ['dōngxī', 'dǒngxī', 'dòngxī', 'dōngxí'],
+                note: '东西 (dōngxī, nada 1-1) = Barang / sesuatu. Sering dipakai dalam 买东西 (membeli barang).'
+            },
+            {
+                id: 14, hanzi: '干', pinyin: 'gàn', pos: 'k.kerja', meaning: 'Melakukan',
+                group: 'action',
+                similarHanzi: ['干', '千', '于', '天'],
+                toneTraps: ['gàn', 'gān', 'gǎn', 'gán'],
+                note: '干 (gàn, nada 4) = Melakukan/mengerjakan. Contoh: 你在干什么？ (Kamu sedang melakukan apa?).'
+            },
+            {
+                id: 15, hanzi: '做', pinyin: 'zuò', pos: 'k.kerja', meaning: 'Mengerjakan',
+                group: 'action',
+                similarHanzi: ['做', '作', '坐', '昨'],
+                toneTraps: ['zuò', 'zuǒ', 'zuó', 'zuō'],
+                note: '做 (zuò, nada 4) = Mengerjakan (做作业). Hati-hati dengan 作 (karya) dan 坐 (duduk).'
+            },
+            {
+                id: 16, hanzi: '写', pinyin: 'xiě', pos: 'k.kerja', meaning: 'Menulis',
+                group: 'study',
+                similarHanzi: ['写', '与', '军', '字'],
+                toneTraps: ['xiě', 'xiè', 'xié', 'xiē'],
+                note: '写 (xiě, nada 3) = Menulis. Contoh: 写汉字 (menulis aksara Mandarin).'
+            },
+            {
+                id: 17, hanzi: '听', pinyin: 'tīng', pos: 'k.kerja', meaning: 'Mendengar',
+                group: 'leisure',
+                similarHanzi: ['听', '厅', '近', '所'],
+                toneTraps: ['tīng', 'tǐng', 'tìng', 'tíng'],
+                note: '听 (tīng, nada 1) = Mendengar. Punya radikal mulut 口 di kiri (听音乐 = mendengar musik).'
+            },
+            {
+                id: 18, hanzi: '去', pinyin: 'qù', pos: 'k.kerja', meaning: 'Pergi',
+                group: 'action',
+                similarHanzi: ['去', '云', '丢', '法'],
+                toneTraps: ['qù', 'qǔ', 'qú', 'qū'],
+                note: '去 (qù, nada 4) = Pergi. Bentuknya mirip 云 (yún = awan) dan 丢 (diū = hilang).'
+            },
+            {
+                id: 19, hanzi: '作业', pinyin: 'zuòyè', pos: 'k.benda', meaning: 'Pekerjaan rumah (PR)',
+                group: 'study',
+                similarHanzi: ['作业', '职业', '工业', '毕业'],
+                toneTraps: ['zuòyè', 'zuóyè', 'zuǒyè', 'zuòyě'],
+                note: '作业 (zuòyè, nada 4-4) = Pekerjaan rumah (PR). Kata kerjanya: 做作业.'
+            },
+            {
+                id: 20, hanzi: '复习', pinyin: 'fùxí', pos: 'k.kerja', meaning: 'Mengulang',
+                group: 'study',
+                similarHanzi: ['复习', '学习', '练习', '预习'],
+                toneTraps: ['fùxí', 'fúxí', 'fǔxí', 'fùxǐ'],
+                note: '复习 (fùxí, nada 4-2) = Mengulang pelajaran (review). Beda dengan 学习 (xuéxí = belajar).'
+            },
+            {
+                id: 21, hanzi: '吃饭', pinyin: 'chīfàn', pos: 'k.kerja', meaning: 'Makan',
+                group: 'action',
+                similarHanzi: ['吃饭', '做饭', '早饭', '晚饭'],
+                toneTraps: ['chīfàn', 'chífàn', 'chǐfàn', 'chìfàn'],
+                note: '吃饭 (chīfàn, nada 1-4) = Makan (nasi/makanan).'
+            },
+            {
+                id: 22, hanzi: '唱歌', pinyin: 'chànggē', pos: 'k.kerja', meaning: 'Menyanyi',
+                group: 'leisure',
+                similarHanzi: ['唱歌', '跳舞', '听歌', '喝茶'],
+                toneTraps: ['chànggē', 'chánggē', 'chǎnggē', 'chànggě'],
+                note: '唱歌 (chànggē, nada 4-1) = Menyanyi. Huruf 唱 punya radikal mulut 口.'
+            },
+            {
+                id: 23, hanzi: '学习', pinyin: 'xuéxí', pos: 'k.kerja', meaning: 'Belajar',
+                group: 'study',
+                similarHanzi: ['学习', '复习', '练习', '学生'],
+                toneTraps: ['xuéxí', 'xuěxí', 'xuèxí', 'xuéxǐ'],
+                note: '学习 (xuéxí, nada 2-2) = Belajar. Contoh: 学习汉语 (belajar bahasa Mandarin).'
+            },
+            {
+                id: 24, hanzi: '音乐', pinyin: 'yīnyuè', pos: 'k.benda', meaning: 'Music',
+                group: 'leisure',
+                similarHanzi: ['音乐', '英语', '声音', '快乐'],
+                toneTraps: ['yīnyuè', 'yínyuè', 'yǐnyuè', 'yīnyuě'],
+                note: '音乐 (yīnyuè, nada 1-4) = Music. Hati-hati! Huruf 乐 di sini dibaca yuè (bukan lè).'
+            },
+            {
+                id: 25, hanzi: '跳舞', pinyin: 'tiàowǔ', pos: 'k.kerja', meaning: 'Menari',
+                group: 'leisure',
+                similarHanzi: ['跳舞', '唱歌', '跑步', '舞蹈'],
+                toneTraps: ['tiàowǔ', 'tiáowǔ', 'tiǎowǔ', 'tiàowù'],
+                note: '跳舞 (tiàowǔ, nada 4-3) = Menari. Huruf 跳 memakai radikal kaki ⻊.'
+            },
+            {
+                id: 26, hanzi: '课文', pinyin: 'kèwén', pos: 'k.benda', meaning: 'Teks',
+                group: 'study',
+                similarHanzi: ['课文', '中文', '英文', '作文'],
+                toneTraps: ['kèwén', 'kěwén', 'kéwén', 'kèwěn'],
+                note: '课文 (kèwén, nada 4-2) = Teks bacaan pelajaran.'
+            },
+            {
+                id: 27, hanzi: '电影', pinyin: 'diànyǐng', pos: 'k.benda', meaning: 'Film',
+                group: 'leisure',
+                similarHanzi: ['电影', '电视', '电脑', '电话'],
+                toneTraps: ['diànyǐng', 'diànyīng', 'diányǐng', 'diànyìng'],
+                note: '电影 (diànyǐng, nada 4-3) = Film. Kalau ditambah 院 menjadi 电影院 (bioskop).'
+            },
+            {
+                id: 28, hanzi: '运动', pinyin: 'yùndòng', pos: 'k.kerja', meaning: 'Olahraga',
+                group: 'sport',
+                similarHanzi: ['运动', '活动', '动物', '运动员'],
+                toneTraps: ['yùndòng', 'yúndòng', 'yǔndòng', 'yùndǒng'],
+                note: '运动 (yùndòng, nada 4-4) = Olahraga / berolahraga.'
+            }
+        ];
+
+        // =========================================================================
+        // 3. STATE MANAGEMENT
+        // =========================================================================
+        let currentTab = 'study';
+        let currentFilter = 'all';
+        let openStudyIds = new Set();
+
+        // Quiz State
+        let quizList = [...examQuestions];
+        let userQuizAnswers = {}; // { questionId: selectedOptionString }
+        let isRetryWrongMode = false;
+
+        // Vocab Drill State
+        let currentVocabIndex = 0;
+        let vocabOrder = [...Array(vocabDeck.length).keys()];
+        let vocabMode = 'mixed'; // 'mixed' | 'hanzi' | 'pinyin' | 'meaning' | 'hardcore'
+        let currentQuestionType = 'hanzi';
+        let currentCorrectOption = '';
+        let vocabStreak = 0;
+        let masteredVocabSet = new Set();
+        let vocabAnswered = false;
+
+        // Timer State (60 minutes = 3600 seconds)
+        let secondsRemaining = 3600;
+        let timerRunning = true;
+
+        // =========================================================================
+        // 4. INITIALIZATION & NAVIGATION
+        // =========================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderStudyList();
+            renderQuizList();
+            shuffleArray(vocabOrder);
+            loadVocabQuestion();
+            startCountdown();
+            lucide.createIcons();
+        });
+
+        function toggleDarkMode() {
+            document.documentElement.classList.toggle('dark');
+        }
+
+        function switchTab(tab) {
+            currentTab = tab;
+            ['study', 'quiz', 'vocab'].forEach(t => {
+                const sec = document.getElementById(`section-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (t === tab) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'dark:text-slate-400');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-indigo-600', 'dark:text-indigo-400', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'dark:text-slate-400');
+                }
+            });
+            lucide.createIcons();
+        }
+
+        // Countdown Timer Logic
+        function startCountdown() {
+            setInterval(() => {
+                if (!timerRunning || secondsRemaining <= 0) return;
+                secondsRemaining--;
+                const mins = Math.floor(secondsRemaining / 60);
+                const secs = secondsRemaining % 60;
+                document.getElementById('timer-display').textContent =
+                    `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function toggleTimer() {
+            timerRunning = !timerRunning;
+            const btn = document.getElementById('timer-btn');
+            btn.innerHTML = timerRunning
+                ? '<i data-lucide="pause" class="w-3.5 h-3.5"></i>'
+                : '<i data-lucide="play" class="w-3.5 h-3.5"></i>';
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 5. TAB 1: PEMBAHASAN 40 SOAL LOGIC
+        // =========================================================================
+        function filterStudy(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-pill').forEach(pill => {
+                pill.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+                pill.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+            });
+            const activePill = document.getElementById(`filter-${cat}`);
+            activePill.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+            activePill.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+            renderStudyList();
+        }
+
+        function toggleStudyCard(id) {
+            if (openStudyIds.has(id)) {
+                openStudyIds.delete(id);
+            } else {
+                openStudyIds.add(id);
+            }
+            renderStudyList();
+        }
+
+        function toggleAllStudy(open) {
+            if (open) {
+                examQuestions.forEach(q => openStudyIds.add(q.id));
+            } else {
+                openStudyIds.clear();
+            }
+            renderStudyList();
+        }
+
+        function speakText(text, event) {
+            if (event) event.stopPropagation();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'zh-CN';
+                utterance.rate = 0.85;
+                window.speechSynthesis.speak(utterance);
+            }
+        }
+
+        function renderStudyList() {
+            const container = document.getElementById('study-list');
+            const filtered = currentFilter === 'all'
+                ? examQuestions
+                : examQuestions.filter(q => q.category === currentFilter);
+
+            const catLabels = {
+                vocab: { label: 'Kosakata', color: 'bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300' },
+                grammar: { label: 'Kalimat', color: 'bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300' },
+                translate: { label: 'Terjemahan', color: 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300' }
+            };
+
+            container.innerHTML = filtered.map(q => {
+                const isOpen = openStudyIds.has(q.id);
+                const badge = catLabels[q.category];
+                const hasChinesePrompt = /[\u4e00-\u9fa5]/.test(q.qHanzi);
+
+                return `
+                <div onclick="toggleStudyCard(${q.id})" class="cursor-pointer group bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border ${isOpen ? 'border-indigo-400 dark:border-indigo-500 ring-2 ring-indigo-500/10' : 'border-slate-200/80 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-700'} transition-all shadow-sm flex flex-col justify-between">
+                    <div>
+                        <!-- Card Header -->
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <div class="flex items-center gap-2">
+                                <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-extrabold text-xs flex items-center justify-center">
+                                    ${q.id}
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${badge.color}">
+                                    ${badge.label}
+                                </span>
+                            </div>
+                            <div class="flex items-center gap-1.5">
+                                ${hasChinesePrompt ? `
+                                <button onclick="speakText('${q.qHanzi.replace(/_____/g, '')}', event)" title="Dengarkan Pelafalan" class="p-1.5 rounded-lg bg-slate-100 hover:bg-indigo-100 dark:bg-slate-800 dark:hover:bg-indigo-500/20 text-slate-600 dark:text-slate-300 hover:text-indigo-600 transition">
+                                    <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+                                </button>` : ''}
+                                <span class="text-xs font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                                    ${isOpen ? 'Tutup' : 'Pembahasan'}
+                                    <i data-lucide="${isOpen ? 'chevron-up' : 'chevron-down'}" class="w-4 h-4"></i>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Question Text -->
+                        <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                            ${formatQuestionHtml(q.qText)}
+                        </p>
+                    </div>
+
+                    <!-- Collapsible Answer & Breakdown -->
+                    ${isOpen ? `
+                    <div class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800 space-y-2.5 animate-pop" onclick="event.stopPropagation()">
+                        <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200/70 dark:border-emerald-800/50 flex items-center justify-between gap-2">
+                            <div>
+                                <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Jawaban Tepat</div>
+                                <div class="text-sm sm:text-base font-extrabold text-emerald-900 dark:text-emerald-200 hanzi mt-0.5">${q.answer}</div>
+                            </div>
+                            ${/[\u4e00-\u9fa5]/.test(q.answer) ? `
+                            <button onclick="speakText('${q.answer.replace(/[a-zA-Zāáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ\s\/]/g, '')}', event)" class="p-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 transition shrink-0">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                            </button>` : ''}
+                        </div>
+
+                        <div class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl">
+                            <span class="font-bold text-slate-800 dark:text-white">Bedah Kata:</span> ${q.breakdown}
+                        </div>
+
+                        <div class="text-xs text-amber-800 dark:text-amber-200 leading-relaxed bg-amber-50 dark:bg-amber-950/30 border border-amber-200/60 dark:border-amber-800/40 p-3 rounded-xl flex items-start gap-2">
+                            <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+                            <span>${q.trapNote}</span>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function formatQuestionHtml(text) {
+            // Highlight Chinese characters slightly larger for crisp readability
+            return text.replace(/([\u4e00-\u9fa5？。，！]+)/g, '<span class="hanzi font-extrabold text-indigo-950 dark:text-indigo-200 text-base sm:text-lg">$1</span>');
+        }
+
+        // =========================================================================
+        // 6. TAB 2: SIMULASI UJIAN MULTIPLE CHOICE (INSTANT FEEDBACK)
+        // =========================================================================
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        // Pre-shuffled options per question so they don't jump around when re-rendering
+        let questionShuffledOptions = {};
+        function initQuizOptions() {
+            examQuestions.forEach(q => {
+                const opts = [...q.options];
+                shuffleArray(opts);
+                questionShuffledOptions[q.id] = opts;
+            });
+        }
+        initQuizOptions();
+
+        function selectQuizOption(qId, selectedOpt) {
+            // Lock once answered so user gets immediate definitive feedback
+            if (userQuizAnswers[qId] !== undefined) return;
+            userQuizAnswers[qId] = selectedOpt;
+            updateQuizStats();
+            renderQuizList();
+        }
+
+        function updateQuizStats() {
+            const total = quizList.length;
+            let answered = 0;
+            let correct = 0;
+            let wrongIds = [];
+
+            quizList.forEach(q => {
+                if (userQuizAnswers[q.id] !== undefined) {
+                    answered++;
+                    if (userQuizAnswers[q.id] === q.answer) {
+                        correct++;
+                    } else {
+                        wrongIds.push(q.id);
+                    }
+                }
+            });
+
+            const score = total > 0 ? Math.round((correct / total) * 100) : 0;
+            const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            document.getElementById('quiz-total').textContent = total;
+            document.getElementById('quiz-answered').textContent = answered;
+            document.getElementById('quiz-correct').textContent = correct;
+            document.getElementById('quiz-score').textContent = score;
+            document.getElementById('quiz-progress-bar').style.width = `${pct}%`;
+
+            const retryBtn = document.getElementById('btn-retry-wrong');
+            if (wrongIds.length > 0) {
+                retryBtn.classList.remove('hidden');
+                document.getElementById('wrong-count-btn').textContent = wrongIds.length;
+            } else {
+                retryBtn.classList.add('hidden');
+            }
+        }
+
+        function shuffleQuiz() {
+            isRetryWrongMode = false;
+            quizList = [...examQuestions];
+            shuffleArray(quizList);
+            userQuizAnswers = {};
+            initQuizOptions();
+            updateQuizStats();
+            renderQuizList();
+        }
+
+        function resetQuiz() {
+            isRetryWrongMode = false;
+            quizList = [...examQuestions];
+            userQuizAnswers = {};
+            initQuizOptions();
+            updateQuizStats();
+            renderQuizList();
+        }
+
+        function retryWrongQuiz() {
+            const wrongQuestions = quizList.filter(q => userQuizAnswers[q.id] !== undefined && userQuizAnswers[q.id] !== q.answer);
+            if (wrongQuestions.length === 0) return;
+            isRetryWrongMode = true;
+            quizList = wrongQuestions;
+            userQuizAnswers = {};
+            initQuizOptions();
+            updateQuizStats();
+            renderQuizList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderQuizList() {
+            const container = document.getElementById('quiz-container');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            container.innerHTML = quizList.map((q, idx) => {
+                const chosen = userQuizAnswers[q.id];
+                const isAnswered = chosen !== undefined;
+                const isCorrect = chosen === q.answer;
+                const opts = questionShuffledOptions[q.id] || q.options;
+
+                return `
+                <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 border ${
+                    !isAnswered
+                        ? 'border-slate-200/80 dark:border-slate-800'
+                        : isCorrect
+                            ? 'border-emerald-400 dark:border-emerald-600'
+                            : 'border-rose-400 dark:border-rose-600'
+                } shadow-sm transition-all">
+                    <!-- Question Header -->
+                    <div class="flex items-start justify-between gap-3 mb-4">
+                        <div class="flex items-start gap-3">
+                            <span class="w-7 h-7 rounded-lg ${
+                                !isAnswered
+                                    ? 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300'
+                                    : isCorrect
+                                        ? 'bg-emerald-500 text-white'
+                                        : 'bg-rose-500 text-white'
+                            } font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                                ${idx + 1}
+                            </span>
+                            <div>
+                                <p class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-100 leading-snug">
+                                    ${formatQuestionHtml(q.qText)}
+                                </p>
+                            </div>
+                        </div>
+                        ${isAnswered ? `
+                            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold shrink-0 ${
+                                isCorrect
+                                    ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                                    : 'bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300'
+                            }">
+                                ${isCorrect ? '✓ Benar' : '✗ Salah'}
+                            </span>
+                        ` : ''}
+                    </div>
+
+                    <!-- Options Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${opts.map((opt, oIdx) => {
+                            let btnClass = 'bg-slate-50 hover:bg-indigo-50/70 dark:bg-slate-800/70 dark:hover:bg-slate-800 border-slate-200/80 dark:border-slate-700 text-slate-700 dark:text-slate-200';
+                            let badgeClass = 'bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-600';
+
+                            if (isAnswered) {
+                                if (opt === q.answer) {
+                                    btnClass = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-bold ring-1 ring-emerald-500';
+                                    badgeClass = 'bg-emerald-500 text-white border-emerald-500';
+                                } else if (opt === chosen && opt !== q.answer) {
+                                    btnClass = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-900 dark:text-rose-200 font-bold animate-shake';
+                                    badgeClass = 'bg-rose-500 text-white border-rose-500';
+                                } else {
+                                    btnClass = 'bg-slate-50/50 dark:bg-slate-800/30 border-slate-200/50 dark:border-slate-800 text-slate-400 dark:text-slate-500 opacity-60';
+                                }
+                            }
+
+                            const escapedOpt = opt.replace(/'/g, "\\'");
+                            return `
+                            <button onclick="selectQuizOption(${q.id}, '${escapedOpt}')" ${isAnswered ? 'disabled' : ''} class="text-left p-3 rounded-xl border transition-all flex items-center gap-3 ${btnClass}">
+                                <span class="w-6 h-6 rounded-lg border text-xs font-extrabold flex items-center justify-center shrink-0 ${badgeClass}">
+                                    ${letters[oIdx]}
+                                </span>
+                                <span class="text-xs sm:text-sm hanzi leading-snug">${opt}</span>
+                            </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Instant Explanation Banner -->
+                    ${isAnswered ? `
+                    <div class="mt-3.5 p-3 rounded-xl text-xs leading-relaxed animate-pop ${
+                        isCorrect
+                            ? 'bg-emerald-50/70 dark:bg-emerald-950/30 text-emerald-800 dark:text-emerald-200 border border-emerald-200/60 dark:border-emerald-800/40'
+                            : 'bg-rose-50/70 dark:bg-rose-950/30 text-rose-800 dark:text-rose-200 border border-rose-200/60 dark:border-rose-800/40'
+                    }">
+                        <span class="font-extrabold">${isCorrect ? 'Mantap!' : 'Hati-hati!'}</span> ${q.trapNote}
+                    </div>
+                    ` : ''}
+                </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // =========================================================================
+        // 7. TAB 3: DRILL VOCAB & JEBAKAN HANZI/PINYIN
+        // =========================================================================
+        // 7. TAB 3: DRILL VOCAB & JEBAKAN HANZI/PINYIN (4 MODE KOMBINASI ACAK)
+        // =========================================================================
+        function setVocabMode(mode) {
+            vocabMode = mode;
+            document.querySelectorAll('.vmode-pill').forEach(pill => {
+                pill.classList.remove('bg-indigo-600', 'bg-rose-600', 'text-white', 'shadow-sm');
+                pill.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+            });
+            const activePill = document.getElementById(`vmode-${mode}`);
+            activePill.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+            if (mode === 'hardcore') {
+                activePill.classList.add('bg-rose-600', 'text-white', 'shadow-sm');
+            } else {
+                activePill.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+            }
+            loadVocabQuestion();
+        }
+
+        function speakCurrentVocab() {
+            const item = vocabDeck[vocabOrder[currentVocabIndex]];
+            speakText(item.hanzi);
+        }
+
+        function generateMeaningDistractors(targetItem) {
+            // Prioritize distractors from the same semantic group first, then fill with others
+            const sameGroup = vocabDeck.filter(v => v.id !== targetItem.id && v.group === targetItem.group);
+            const otherGroup = vocabDeck.filter(v => v.id !== targetItem.id && v.group !== targetItem.group);
+            shuffleArray(sameGroup);
+            shuffleArray(otherGroup);
+            const pool = [...sameGroup, ...otherGroup].slice(0, 3).map(v => v.meaning);
+            return [targetItem.meaning, ...pool];
+        }
+
+        function loadVocabQuestion() {
+            vocabAnswered = false;
+            const item = vocabDeck[vocabOrder[currentVocabIndex]];
+
+            document.getElementById('vocab-total-count').textContent = vocabDeck.length;
+            document.getElementById('vocab-mastered').textContent = masteredVocabSet.size;
+            document.getElementById('vocab-pos-badge').textContent = item.pos;
+
+            // Decide active question type
+            const allTypes = ['hanzi', 'pinyin', 'meaning', 'hardcore'];
+            currentQuestionType = vocabMode === 'mixed'
+                ? allTypes[Math.floor(Math.random() * allTypes.length)]
+                : vocabMode;
+
+            const modeBadge = document.getElementById('vocab-mode-badge');
+            const promptLabel = document.getElementById('vocab-prompt-label');
+            const mainPrompt = document.getElementById('vocab-main-prompt');
+            const subPrompt = document.getElementById('vocab-sub-prompt');
+            const audioBtn = document.getElementById('btn-vocab-audio');
+
+            let options = [];
+            let optionIsHanzi = false;
+
+            if (currentQuestionType === 'hanzi') {
+                // Mode 1: Arti + Pinyin -> Pilih Hanzi mirip
+                modeBadge.textContent = 'Tebak Hanzi Mirip';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300';
+                promptLabel.textContent = 'Pilih Hanzi yang sesuai dengan Arti & Pinyin:';
+                mainPrompt.textContent = item.meaning;
+                mainPrompt.className = 'text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight py-1';
+                subPrompt.textContent = item.pinyin;
+                subPrompt.className = 'text-lg sm:text-xl font-extrabold text-indigo-600 dark:text-indigo-400 min-h-[28px]';
+                audioBtn.classList.remove('hidden');
+
+                options = [...item.similarHanzi];
+                currentCorrectOption = item.hanzi;
+                optionIsHanzi = true;
+
+            } else if (currentQuestionType === 'pinyin') {
+                // Mode 2: Hanzi + Arti -> Pilih Pinyin (Nada diacak!)
+                modeBadge.textContent = 'Tebak Nada Pinyin';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300';
+                promptLabel.textContent = 'Hati-hati tanda nada! Pilih Pinyin yang tepat:';
+                mainPrompt.textContent = item.hanzi;
+                mainPrompt.className = 'text-4xl sm:text-5xl font-black hanzi text-slate-900 dark:text-white tracking-wide py-1';
+                subPrompt.textContent = `Arti: "${item.meaning}"`;
+                subPrompt.className = 'text-sm sm:text-base font-bold text-slate-500 dark:text-slate-400 min-h-[28px]';
+                audioBtn.classList.add('hidden'); // Hide audio before answering so tone isn't given away
+
+                options = [...item.toneTraps];
+                currentCorrectOption = item.pinyin;
+                optionIsHanzi = false;
+
+            } else if (currentQuestionType === 'meaning') {
+                // Mode 3: Hanzi Saja (Tanpa Pinyin) -> Pilih Arti Indonesia
+                modeBadge.textContent = 'Tebak Arti (Tanpa Pinyin)';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300';
+                promptLabel.textContent = 'Apa arti dari Hanzi berikut?';
+                mainPrompt.textContent = item.hanzi;
+                mainPrompt.className = 'text-4xl sm:text-5xl font-black hanzi text-slate-900 dark:text-white tracking-wide py-1';
+                subPrompt.textContent = 'Tanpa petunjuk Pinyin';
+                subPrompt.className = 'text-xs font-semibold italic text-slate-400 dark:text-slate-500 min-h-[28px]';
+                audioBtn.classList.remove('hidden');
+
+                options = generateMeaningDistractors(item);
+                currentCorrectOption = item.meaning;
+                optionIsHanzi = false;
+
+            } else if (currentQuestionType === 'hardcore') {
+                // Mode 4: Arti Saja (Tanpa Pinyin) -> Pilih Hanzi Mirip
+                modeBadge.textContent = '🔥 Hardcore: Arti → Hanzi';
+                modeBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-500/20 dark:text-rose-300';
+                promptLabel.textContent = 'Mode Ujian! Pilih Hanzi yang tepat tanpa Pinyin:';
+                mainPrompt.textContent = item.meaning;
+                mainPrompt.className = 'text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight py-1';
+                subPrompt.textContent = `Kelas kata: ${item.pos}`;
+                subPrompt.className = 'text-xs font-bold text-rose-500 dark:text-rose-400 min-h-[28px]';
+                audioBtn.classList.add('hidden'); // Pure visual recall
+
+                options = [...item.similarHanzi];
+                currentCorrectOption = item.hanzi;
+                optionIsHanzi = true;
+            }
+
+            const feedbackBox = document.getElementById('vocab-feedback');
+            feedbackBox.classList.add('hidden');
+
+            shuffleArray(options);
+
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsContainer = document.getElementById('vocab-options');
+            optionsContainer.innerHTML = options.map((opt, i) => {
+                const escaped = opt.replace(/'/g, "\\'");
+                return `
+                <button onclick="answerVocab(this, '${escaped}')" data-opt="${opt}" class="vocab-opt-btn p-4 rounded-2xl border-2 border-slate-200/80 dark:border-slate-700 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-400 dark:bg-slate-800/70 dark:hover:bg-slate-800 dark:hover:border-indigo-500 text-left font-bold transition-all flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <span class="w-7 h-7 rounded-lg bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 text-xs flex items-center justify-center text-slate-500 dark:text-slate-300 font-extrabold shrink-0">${letters[i]}</span>
+                        <span class="${optionIsHanzi ? 'hanzi text-2xl font-black' : 'text-base font-extrabold'}">${opt}</span>
+                    </div>
+                </button>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function answerVocab(btnEl, selected) {
+            if (vocabAnswered) return;
+            vocabAnswered = true;
+
+            const item = vocabDeck[vocabOrder[currentVocabIndex]];
+            const isCorrect = selected === currentCorrectOption;
+            const allBtns = document.querySelectorAll('.vocab-opt-btn');
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                const optVal = b.getAttribute('data-opt');
+                if (optVal === currentCorrectOption) {
+                    b.classList.remove('border-slate-200/80', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-slate-800/70');
+                    b.classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/50', 'text-emerald-800', 'dark:text-emerald-200', 'ring-2', 'ring-emerald-500/20');
+                } else if (b === btnEl && !isCorrect) {
+                    b.classList.remove('border-slate-200/80', 'dark:border-slate-700', 'bg-slate-50', 'dark:bg-slate-800/70');
+                    b.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/50', 'text-rose-800', 'dark:text-rose-200', 'animate-shake');
+                } else {
+                    b.classList.add('opacity-45');
+                }
+            });
+
+            // Auto-speak Mandarin pronunciation for audio reinforcement
+            speakText(item.hanzi);
+
+            // Populate Summary Flashcard
+            document.getElementById('summary-hanzi').textContent = item.hanzi;
+            document.getElementById('summary-pinyin').textContent = item.pinyin;
+            document.getElementById('summary-pos').textContent = item.pos;
+            document.getElementById('summary-meaning').textContent = item.meaning;
+
+            const feedbackBox = document.getElementById('vocab-feedback');
+            const feedbackTitle = document.getElementById('vocab-feedback-title');
+            const feedbackDesc = document.getElementById('vocab-feedback-desc');
+            const feedbackIcon = document.getElementById('vocab-feedback-icon');
+
+            feedbackBox.classList.remove(
+                'hidden',
+                'bg-emerald-50', 'border-emerald-200', 'text-emerald-900',
+                'dark:bg-emerald-950/40', 'dark:border-emerald-800', 'dark:text-emerald-200',
+                'bg-rose-50', 'border-rose-200', 'text-rose-900',
+                'dark:bg-rose-950/40', 'dark:border-rose-800', 'dark:text-rose-200'
+            );
+
+            if (isCorrect) {
+                vocabStreak++;
+                masteredVocabSet.add(vocabOrder[currentVocabIndex]);
+                feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'dark:bg-emerald-950/40', 'dark:border-emerald-800', 'dark:text-emerald-200');
+                feedbackIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>';
+                feedbackTitle.textContent = 'Tepat Sekali! 🔥';
+            } else {
+                vocabStreak = 0;
+                feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900', 'dark:bg-rose-950/40', 'dark:border-rose-800', 'dark:text-rose-200');
+                feedbackIcon.innerHTML = '<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 dark:text-rose-400"></i>';
+                feedbackTitle.textContent = `Kurang Tepat! Jawaban benar: ${currentCorrectOption}`;
+            }
+
+            feedbackDesc.textContent = item.note;
+            document.getElementById('vocab-streak').textContent = vocabStreak;
+            document.getElementById('vocab-mastered').textContent = masteredVocabSet.size;
+            lucide.createIcons();
+        }
+
+        function nextVocabQuestion() {
+            currentVocabIndex++;
+            if (currentVocabIndex >= vocabOrder.length) {
+                currentVocabIndex = 0;
+                shuffleArray(vocabOrder);
+            }
+            loadVocabQuestion();
+        }
+    </script>
+</body>
+</html>
