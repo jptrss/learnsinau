@@ -1,0 +1,4904 @@
+{
+ "questions": [
+  {
+   "id": "VA-01",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Mata : Melihat = Telinga : ....",
+   "options": {
+    "A": "Berjalan",
+    "B": "Mendengar",
+    "C": "Berbicara",
+    "D": "Menulis"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-02",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Guru : Sekolah = Dokter : ....",
+   "options": {
+    "A": "Pasien",
+    "B": "Rumah sakit",
+    "C": "Obat",
+    "D": "Apotek"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-03",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Burung : Terbang = Ikan : ....",
+   "options": {
+    "A": "Melompat",
+    "B": "Berjalan",
+    "C": "Berenang",
+    "D": "Merangkak"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-04",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Pensil : Menulis = Gunting : ....",
+   "options": {
+    "A": "Mengukur",
+    "B": "Memotong",
+    "C": "Menggambar",
+    "D": "Menghapus"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-05",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Kaki : Sepatu = Tangan : ....",
+   "options": {
+    "A": "Topi",
+    "B": "Kaus kaki",
+    "C": "Sarung tangan",
+    "D": "Ikat pinggang"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-06",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Ayam : Telur = Sapi : ....",
+   "options": {
+    "A": "Susu",
+    "B": "Daging",
+    "C": "Rumput",
+    "D": "Kandang"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-07",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Siang : Matahari = Malam : ....",
+   "options": {
+    "A": "Awan",
+    "B": "Bulan",
+    "C": "Hujan",
+    "D": "Pelangi"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-08",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Api : Panas = Es : ....",
+   "options": {
+    "A": "Keras",
+    "B": "Cair",
+    "C": "Dingin",
+    "D": "Basah"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-09",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Buku : Membaca = Radio : ....",
+   "options": {
+    "A": "Melihat",
+    "B": "Mendengarkan",
+    "C": "Menulis",
+    "D": "Menggambar"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-10",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Trivial",
+   "question": "Kapal : Laut = Pesawat : ....",
+   "options": {
+    "A": "Jalan",
+    "B": "Rel",
+    "C": "Udara",
+    "D": "Sungai"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-11",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Petani : Sawah = Nelayan : ....",
+   "options": {
+    "A": "Hutan",
+    "B": "Laut",
+    "C": "Gunung",
+    "D": "Pasar"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-12",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Kompas : Arah = Termometer : ....",
+   "options": {
+    "A": "Waktu",
+    "B": "Jarak",
+    "C": "Suhu",
+    "D": "Kecepatan"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-13",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Ulat : Kupu-kupu = Berudu : ....",
+   "options": {
+    "A": "Ikan",
+    "B": "Katak",
+    "C": "Kadal",
+    "D": "Burung"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-14",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Koki : Memasak = Penjahit : ....",
+   "options": {
+    "A": "Mengajar",
+    "B": "Menjahit",
+    "C": "Melukis",
+    "D": "Menanam"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-15",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Kilometer : Jarak = Kilogram : ....",
+   "options": {
+    "A": "Waktu",
+    "B": "Massa",
+    "C": "Suhu",
+    "D": "Volume"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-16",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Roda : Mobil = Sayap : ....",
+   "options": {
+    "A": "Kapal",
+    "B": "Kereta",
+    "C": "Pesawat",
+    "D": "Sepeda"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-17",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Januari : Bulan = Senin : ....",
+   "options": {
+    "A": "Tahun",
+    "B": "Minggu",
+    "C": "Hari",
+    "D": "Tanggal"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-18",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Matahari : Tata surya = Bumi : ....",
+   "options": {
+    "A": "Benua",
+    "B": "Samudra",
+    "C": "Tata surya",
+    "D": "Galaksi"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-19",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Benang : Kain = Bata : ....",
+   "options": {
+    "A": "Kayu",
+    "B": "Bangunan",
+    "C": "Pasir",
+    "D": "Semen"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-20",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Mudah",
+   "question": "Perpustakaan : Buku = Museum : ....",
+   "options": {
+    "A": "Pengunjung",
+    "B": "Koleksi benda",
+    "C": "Petugas",
+    "D": "Gedung"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-21",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Haus : Minum = Lapar : ....",
+   "options": {
+    "A": "Tidur",
+    "B": "Makan",
+    "C": "Berjalan",
+    "D": "Bekerja"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-22",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Akar : Pohon = Fondasi : ....",
+   "options": {
+    "A": "Atap",
+    "B": "Bangunan",
+    "C": "Jendela",
+    "D": "Pintu"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-23",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Kapten : Kapal = Pilot : ....",
+   "options": {
+    "A": "Bandara",
+    "B": "Pesawat",
+    "C": "Penumpang",
+    "D": "Menara"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-24",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Benih : Tanaman = Telur : ....",
+   "options": {
+    "A": "Sarang",
+    "B": "Hewan",
+    "C": "Makanan",
+    "D": "Cangkang"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-25",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Editor : Naskah = Wasit : ....",
+   "options": {
+    "A": "Penonton",
+    "B": "Pertandingan",
+    "C": "Stadion",
+    "D": "Seragam"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-26",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Peta : Wilayah = Denah : ....",
+   "options": {
+    "A": "Ruangan",
+    "B": "Kendaraan",
+    "C": "Perjalanan",
+    "D": "Cuaca"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-27",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Kata : Kalimat = Kalimat : ....",
+   "options": {
+    "A": "Huruf",
+    "B": "Paragraf",
+    "C": "Suku kata",
+    "D": "Tanda baca"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-28",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Hujan : Banjir = Kekeringan : ....",
+   "options": {
+    "A": "Longsor",
+    "B": "Kebakaran",
+    "C": "Kekurangan air",
+    "D": "Gempa bumi"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-29",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Hak : Kewajiban = Hadiah : ....",
+   "options": {
+    "A": "Penghargaan",
+    "B": "Hukuman",
+    "C": "Kejutan",
+    "D": "Pemberian"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-30",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Menengah",
+   "question": "Arkeolog : Artefak = Astronom : ....",
+   "options": {
+    "A": "Fosil",
+    "B": "Bintang",
+    "C": "Batuan",
+    "D": "Tumbuhan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-31",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Diagnosis : Dokter = Identifikasi : ....",
+   "options": {
+    "A": "Peneliti",
+    "B": "Pasien",
+    "C": "Obat",
+    "D": "Rumah sakit"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-32",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Konservasi : Pelestarian = Eksplorasi : ....",
+   "options": {
+    "A": "Penghancuran",
+    "B": "Penjelajahan",
+    "C": "Perlindungan",
+    "D": "Pengamatan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-33",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Premis : Kesimpulan = Bukti : ....",
+   "options": {
+    "A": "Dugaan",
+    "B": "Pembuktian",
+    "C": "Kebohongan",
+    "D": "Pertanyaan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-34",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Sinonim : Makna = Antonim : ....",
+   "options": {
+    "A": "Ejaan",
+    "B": "Bunyi",
+    "C": "Pertentangan",
+    "D": "Pengucapan"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-35",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Fotosintesis : Tumbuhan = Respirasi : ....",
+   "options": {
+    "A": "Hanya hewan",
+    "B": "Makhluk hidup",
+    "C": "Hanya manusia",
+    "D": "Hanya tumbuhan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-36",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Kurator : Pameran = Editor : ....",
+   "options": {
+    "A": "Penerbitan",
+    "B": "Perdagangan",
+    "C": "Pertanian",
+    "D": "Transportasi"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-37",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Hipotesis : Penelitian = Rancangan : ....",
+   "options": {
+    "A": "Pelaksanaan",
+    "B": "Pengamatan",
+    "C": "Kesimpulan",
+    "D": "Penilaian"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-38",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Mikrofon : Suara = Kamera : ....",
+   "options": {
+    "A": "Cahaya",
+    "B": "Gambar",
+    "C": "Gerakan",
+    "D": "Warna"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-39",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Geografi : Bumi = Biologi : ....",
+   "options": {
+    "A": "Batuan",
+    "B": "Makhluk hidup",
+    "C": "Angkasa",
+    "D": "Angka"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-40",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Susah",
+   "question": "Inflasi : Harga = Erosi : ....",
+   "options": {
+    "A": "Suhu",
+    "B": "Tanah",
+    "C": "Cahaya",
+    "D": "Angin"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-41",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Entri : Kamus = Artikel : ....",
+   "options": {
+    "A": "Majalah",
+    "B": "Huruf",
+    "C": "Paragraf",
+    "D": "Sampul"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-42",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Epilog : Novel = Kesimpulan : ....",
+   "options": {
+    "A": "Pendahuluan",
+    "B": "Pembahasan",
+    "C": "Laporan",
+    "D": "Judul"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VA-43",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Akurasi : Ketepatan = Presisi : ....",
+   "options": {
+    "A": "Kecepatan",
+    "B": "Konsistensi",
+    "C": "Keindahan",
+    "D": "Kelengkapan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-44",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Akselerasi : Kecepatan = Pertumbuhan : ....",
+   "options": {
+    "A": "Ukuran",
+    "B": "Perubahan ukuran",
+    "C": "Penurunan",
+    "D": "Kestabilan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-45",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Legislator : Undang-undang = Hakim : ....",
+   "options": {
+    "A": "Peraturan sekolah",
+    "B": "Putusan pengadilan",
+    "C": "Surat pribadi",
+    "D": "Berita acara"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-46",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Antologi : Puisi = Kompilasi : ....",
+   "options": {
+    "A": "Kumpulan karya",
+    "B": "Satu kalimat",
+    "C": "Satu halaman",
+    "D": "Sebuah judul"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-47",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Prakiraan : Masa depan = Rekonstruksi : ....",
+   "options": {
+    "A": "Masa sekarang",
+    "B": "Masa lalu",
+    "C": "Masa depan",
+    "D": "Masa mendatang"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VA-48",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Inkonsisten : Berubah-ubah = Kontradiktif : ....",
+   "options": {
+    "A": "Saling bertentangan",
+    "B": "Saling melengkapi",
+    "C": "Saling mendukung",
+    "D": "Saling menguatkan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-49",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Deduksi : Umum ke khusus = Induksi : ....",
+   "options": {
+    "A": "Khusus ke umum",
+    "B": "Umum ke umum",
+    "C": "Khusus ke khusus",
+    "D": "Khusus ke umum tanpa bukti"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VA-50",
+   "section": "Tes Kemampuan Verbal - Analogi Kata",
+   "phase": "Sangat Susah",
+   "question": "Bibliografi : Sumber bacaan = Diskografi : ....",
+   "options": {
+    "A": "Daftar penulis",
+    "B": "Daftar rekaman musik",
+    "C": "Daftar penerbit",
+    "D": "Daftar perpustakaan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-01",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Gembira”?",
+   "options": {
+    "A": "Sedih",
+    "B": "Senang",
+    "C": "Marah",
+    "D": "Takut"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-02",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Cepat”?",
+   "options": {
+    "A": "Lambat",
+    "B": "Lekas",
+    "C": "Diam",
+    "D": "Berat"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-03",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Indah”?",
+   "options": {
+    "A": "Cantik",
+    "B": "Buruk",
+    "C": "Kotor",
+    "D": "Kusam"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-04",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Pandai”?",
+   "options": {
+    "A": "Bodoh",
+    "B": "Malas",
+    "C": "Pintar",
+    "D": "Lemah"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VS-05",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Besar”?",
+   "options": {
+    "A": "Kecil",
+    "B": "Luas",
+    "C": "Tinggi",
+    "D": "Agung"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VS-06",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Berani”?",
+   "options": {
+    "A": "Takut",
+    "B": "Nekat",
+    "C": "Gagah",
+    "D": "Pemberani"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VS-07",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Sunyi”?",
+   "options": {
+    "A": "Ramai",
+    "B": "Sepi",
+    "C": "Riuh",
+    "D": "Sibuk"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-08",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Lelah”?",
+   "options": {
+    "A": "Segar",
+    "B": "Letih",
+    "C": "Kuat",
+    "D": "Bugar"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-09",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Cermat”?",
+   "options": {
+    "A": "Ceroboh",
+    "B": "Teliti",
+    "C": "Cepat",
+    "D": "Lambat"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-10",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Trivial",
+   "question": "Apa sinonim (persamaan kata) dari “Abadi”?",
+   "options": {
+    "A": "Sementara",
+    "B": "Kekal",
+    "C": "Singkat",
+    "D": "Terbatas"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-11",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Pailit”?",
+   "options": {
+    "A": "Untung",
+    "B": "Bangkrut",
+    "C": "Kaya",
+    "D": "Berhasil"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-12",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Tunai”?",
+   "options": {
+    "A": "Cicilan",
+    "B": "Angsuran",
+    "C": "Kontan",
+    "D": "Pinjaman"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VS-13",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Usang”?",
+   "options": {
+    "A": "Baru",
+    "B": "Kuno",
+    "C": "Modern",
+    "D": "Segar"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-14",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Kendala”?",
+   "options": {
+    "A": "Bantuan",
+    "B": "Hambatan",
+    "C": "Kesempatan",
+    "D": "Keuntungan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-15",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Fakta”?",
+   "options": {
+    "A": "Kenyataan",
+    "B": "Khayalan",
+    "C": "Pendapat",
+    "D": "Dugaan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-16",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Izin”?",
+   "options": {
+    "A": "Larangan",
+    "B": "Persetujuan",
+    "C": "Hukuman",
+    "D": "Perintah"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-17",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Tekun”?",
+   "options": {
+    "A": "Rajin",
+    "B": "Malas",
+    "C": "Ceroboh",
+    "D": "Lamban"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-18",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Cita-cita”?",
+   "options": {
+    "A": "Kenangan",
+    "B": "Harapan",
+    "C": "Ketakutan",
+    "D": "Kegagalan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-19",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Mandiri”?",
+   "options": {
+    "A": "Bergantung",
+    "B": "Independen",
+    "C": "Berkelompok",
+    "D": "Terikat"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-20",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Mudah",
+   "question": "Apa sinonim (persamaan kata) dari “Makmur”?",
+   "options": {
+    "A": "Sejahtera",
+    "B": "Sengsara",
+    "C": "Miskin",
+    "D": "Sederhana"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-21",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Absah”?",
+   "options": {
+    "A": "Sah",
+    "B": "Palsu",
+    "C": "Keliru",
+    "D": "Rusak"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-22",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Anjuran”?",
+   "options": {
+    "A": "Larangan",
+    "B": "Saran",
+    "C": "Perintah",
+    "D": "Teguran"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-23",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Evaluasi”?",
+   "options": {
+    "A": "Penilaian",
+    "B": "Pelaksanaan",
+    "C": "Penghapusan",
+    "D": "Perencanaan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-24",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Relatif”?",
+   "options": {
+    "A": "Mutlak",
+    "B": "Nisbi",
+    "C": "Tetap",
+    "D": "Pasti"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-25",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Aktual”?",
+   "options": {
+    "A": "Lampau",
+    "B": "Terkini",
+    "C": "Kuno",
+    "D": "Khayalan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-26",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Esensial”?",
+   "options": {
+    "A": "Tambahan",
+    "B": "Pokok",
+    "C": "Sampingan",
+    "D": "Sementara"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-27",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Konvensional”?",
+   "options": {
+    "A": "Tradisional",
+    "B": "Modern",
+    "C": "Inovatif",
+    "D": "Eksperimental"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-28",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Intensif”?",
+   "options": {
+    "A": "Dangkal",
+    "B": "Mendalam",
+    "C": "Singkat",
+    "D": "Sederhana"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-29",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Imbauan”?",
+   "options": {
+    "A": "Ajakan",
+    "B": "Ancaman",
+    "C": "Hukuman",
+    "D": "Penolakan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-30",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Menengah",
+   "question": "Apa sinonim (persamaan kata) dari “Objektif”?",
+   "options": {
+    "A": "Memihak",
+    "B": "Berdasarkan fakta",
+    "C": "Berdasarkan perasaan",
+    "D": "Tidak masuk akal"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-31",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Paradoks”?",
+   "options": {
+    "A": "Pernyataan yang tampak bertentangan",
+    "B": "Pernyataan yang selalu benar",
+    "C": "Pendapat yang tidak berubah",
+    "D": "Penjelasan yang sangat sederhana"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-32",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Elaborasi”?",
+   "options": {
+    "A": "Penyederhanaan",
+    "B": "Penguraian secara terperinci",
+    "C": "Penghapusan informasi",
+    "D": "Penggantian gagasan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-33",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Signifikan”?",
+   "options": {
+    "A": "Tidak penting",
+    "B": "Bermakna atau berarti",
+    "C": "Tidak diketahui",
+    "D": "Sulit dipahami"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-34",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Kredibel”?",
+   "options": {
+    "A": "Dapat dipercaya",
+    "B": "Mudah dibantah",
+    "C": "Tidak diketahui",
+    "D": "Sulit ditemukan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-35",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Inferensi”?",
+   "options": {
+    "A": "Kesimpulan berdasarkan informasi",
+    "B": "Pengumpulan benda",
+    "C": "Penghapusan data",
+    "D": "Penulisan ulang"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-36",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Relevan”?",
+   "options": {
+    "A": "Tidak berkaitan",
+    "B": "Berhubungan",
+    "C": "Bertentangan",
+    "D": "Berlebihan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-37",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Sporadis”?",
+   "options": {
+    "A": "Teratur",
+    "B": "Sesekali dan tidak teratur",
+    "C": "Terus-menerus",
+    "D": "Serentak"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-38",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Komprehensif”?",
+   "options": {
+    "A": "Sebagian kecil",
+    "B": "Menyeluruh",
+    "C": "Terbatas",
+    "D": "Sederhana"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-39",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Kontradiksi”?",
+   "options": {
+    "A": "Keselarasan",
+    "B": "Pertentangan",
+    "C": "Persamaan",
+    "D": "Kesepakatan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-40",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Progresif”?",
+   "options": {
+    "A": "Mengalami kemajuan",
+    "B": "Mengalami kemunduran",
+    "C": "Berhenti berkembang",
+    "D": "Tidak mengalami perubahan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-41",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Afirmatif”?",
+   "options": {
+    "A": "Bersifat penegasan",
+    "B": "Bersifat penyangkalan",
+    "C": "Bersifat keraguan",
+    "D": "Bersifat pertentangan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-42",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Kontemporer”?",
+   "options": {
+    "A": "Bersifat kuno",
+    "B": "Bersifat sezaman",
+    "C": "Bersifat sementara",
+    "D": "Bersifat tradisional"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-43",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Distorsi”?",
+   "options": {
+    "A": "Penyempurnaan",
+    "B": "Penyimpangan bentuk atau makna",
+    "C": "Penguatan informasi",
+    "D": "Penyusunan ulang"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-44",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Eksplisit”?",
+   "options": {
+    "A": "Tersirat",
+    "B": "Tersurat",
+    "C": "Tersembunyi",
+    "D": "Tersamarkan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-45",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Ambigu”?",
+   "options": {
+    "A": "Bermakna ganda",
+    "B": "Bermakna tunggal",
+    "C": "Sangat jelas",
+    "D": "Sangat terperinci"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-46",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Pragmatis”?",
+   "options": {
+    "A": "Berdasarkan teori semata",
+    "B": "Mengutamakan kegunaan praktis",
+    "C": "Mengutamakan khayalan",
+    "D": "Mengutamakan keindahan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-47",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Substansial”?",
+   "options": {
+    "A": "Bersifat mendasar dan penting",
+    "B": "Bersifat sementara",
+    "C": "Bersifat tambahan",
+    "D": "Bersifat permukaan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VS-48",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Ekstensif”?",
+   "options": {
+    "A": "Terbatas dan sempit",
+    "B": "Luas dan menyeluruh",
+    "C": "Singkat dan padat",
+    "D": "Kecil dan sederhana"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-49",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Resiprokal”?",
+   "options": {
+    "A": "Sepihak",
+    "B": "Timbal balik",
+    "C": "Bertentangan",
+    "D": "Berurutan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VS-50",
+   "section": "Tes Kemampuan Verbal - Sinonim",
+   "phase": "Sangat Susah",
+   "question": "Apa sinonim (persamaan kata) dari “Ekstrapolasi”?",
+   "options": {
+    "A": "Memperkirakan nilai di luar data yang tersedia",
+    "B": "Menghapus data yang tidak sesuai",
+    "C": "Mengulang seluruh data sebelumnya",
+    "D": "Membandingkan dua hal yang sama"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VT-01",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Panas”?",
+   "options": {
+    "A": "Hangat",
+    "B": "Dingin",
+    "C": "Terik",
+    "D": "Gerah"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-02",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Tinggi”?",
+   "options": {
+    "A": "Besar",
+    "B": "Panjang",
+    "C": "Rendah",
+    "D": "Luas"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-03",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Rajin”?",
+   "options": {
+    "A": "Tekun",
+    "B": "Giat",
+    "C": "Malas",
+    "D": "Aktif"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-04",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Terang”?",
+   "options": {
+    "A": "Cerah",
+    "B": "Gelap",
+    "C": "Bersih",
+    "D": "Putih"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-05",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Cepat”?",
+   "options": {
+    "A": "Gesit",
+    "B": "Lambat",
+    "C": "Tangkas",
+    "D": "Sigap"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-06",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Kaya”?",
+   "options": {
+    "A": "Makmur",
+    "B": "Mewah",
+    "C": "Miskin",
+    "D": "Berada"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-07",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Kuat”?",
+   "options": {
+    "A": "Kokoh",
+    "B": "Teguh",
+    "C": "Lemah",
+    "D": "Tangguh"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-08",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Dekat”?",
+   "options": {
+    "A": "Rapat",
+    "B": "Jauh",
+    "C": "Akrab",
+    "D": "Hampir"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-09",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Bersih”?",
+   "options": {
+    "A": "Rapi",
+    "B": "Wangi",
+    "C": "Kotor",
+    "D": "Teratur"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-10",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Trivial",
+   "question": "Apa antonim (lawan kata) dari “Awal”?",
+   "options": {
+    "A": "Mula",
+    "B": "Permulaan",
+    "C": "Akhir",
+    "D": "Depan"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-11",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Kuno”?",
+   "options": {
+    "A": "Lama",
+    "B": "Antik",
+    "C": "Modern",
+    "D": "Usang"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-12",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Optimis”?",
+   "options": {
+    "A": "Yakin",
+    "B": "Pesimis",
+    "C": "Percaya",
+    "D": "Semangat"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-13",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Hemat”?",
+   "options": {
+    "A": "Irit",
+    "B": "Cermat",
+    "C": "Boros",
+    "D": "Sederhana"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-14",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Luas”?",
+   "options": {
+    "A": "Lapang",
+    "B": "Lebar",
+    "C": "Sempit",
+    "D": "Besar"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-15",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Jujur”?",
+   "options": {
+    "A": "Terbuka",
+    "B": "Tulus",
+    "C": "Dusta",
+    "D": "Lurus"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-16",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Hadir”?",
+   "options": {
+    "A": "Datang",
+    "B": "Muncul",
+    "C": "Absen",
+    "D": "Tiba"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-17",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Tetap”?",
+   "options": {
+    "A": "Stabil",
+    "B": "Pasti",
+    "C": "Berubah",
+    "D": "Teguh"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-18",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Maju”?",
+   "options": {
+    "A": "Berkembang",
+    "B": "Mundur",
+    "C": "Melangkah",
+    "D": "Tumbuh"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-19",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Damai”?",
+   "options": {
+    "A": "Tenang",
+    "B": "Rukun",
+    "C": "Konflik",
+    "D": "Aman"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-20",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Mudah",
+   "question": "Apa antonim (lawan kata) dari “Padat”?",
+   "options": {
+    "A": "Penuh",
+    "B": "Rapat",
+    "C": "Jarang",
+    "D": "Sesak"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-21",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Konkret”?",
+   "options": {
+    "A": "Nyata",
+    "B": "Abstrak",
+    "C": "Terlihat",
+    "D": "Berwujud"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-22",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Permanen”?",
+   "options": {
+    "A": "Tetap",
+    "B": "Sementara",
+    "C": "Abadi",
+    "D": "Kekal"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-23",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Universal”?",
+   "options": {
+    "A": "Umum",
+    "B": "Menyeluruh",
+    "C": "Khusus",
+    "D": "Global"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-24",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Ekspansi”?",
+   "options": {
+    "A": "Perluasan",
+    "B": "Pengembangan",
+    "C": "Penyusutan",
+    "D": "Pertumbuhan"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-25",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Mayoritas”?",
+   "options": {
+    "A": "Sebagian besar",
+    "B": "Minoritas",
+    "C": "Kebanyakan",
+    "D": "Mayor"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-26",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Eksternal”?",
+   "options": {
+    "A": "Luar",
+    "B": "Internal",
+    "C": "Terbuka",
+    "D": "Umum"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-27",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Maksimum”?",
+   "options": {
+    "A": "Tertinggi",
+    "B": "Optimal",
+    "C": "Minimum",
+    "D": "Terbesar"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-28",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Dinamis”?",
+   "options": {
+    "A": "Aktif",
+    "B": "Bergerak",
+    "C": "Statis",
+    "D": "Berubah"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-29",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Transparan”?",
+   "options": {
+    "A": "Jernih",
+    "B": "Terbuka",
+    "C": "Tertutup",
+    "D": "Tembus pandang"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-30",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Menengah",
+   "question": "Apa antonim (lawan kata) dari “Produktif”?",
+   "options": {
+    "A": "Menghasilkan",
+    "B": "Kreatif",
+    "C": "Tidak produktif",
+    "D": "Mengembangkan"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-31",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Objektif”?",
+   "options": {
+    "A": "Netral",
+    "B": "Subjektif",
+    "C": "Faktual",
+    "D": "Rasional"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-32",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Konsisten”?",
+   "options": {
+    "A": "Stabil",
+    "B": "Tetap",
+    "C": "Berubah-ubah",
+    "D": "Teratur"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-33",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Progresif”?",
+   "options": {
+    "A": "Berkembang",
+    "B": "Maju",
+    "C": "Regresif",
+    "D": "Inovatif"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-34",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Implisit”?",
+   "options": {
+    "A": "Tersirat",
+    "B": "Tersurat",
+    "C": "Tersembunyi",
+    "D": "Tidak langsung"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "VT-35",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Akurat”?",
+   "options": {
+    "A": "Tepat",
+    "B": "Benar",
+    "C": "Keliru",
+    "D": "Teliti"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-36",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Fleksibel”?",
+   "options": {
+    "A": "Luwes",
+    "B": "Lentur",
+    "C": "Kaku",
+    "D": "Adaptif"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-37",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Rasional”?",
+   "options": {
+    "A": "Logis",
+    "B": "Masuk akal",
+    "C": "Irasional",
+    "D": "Sistematis"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-38",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Efisien”?",
+   "options": {
+    "A": "Hemat",
+    "B": "Tepat guna",
+    "C": "Boros",
+    "D": "Praktis"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-39",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Koheren”?",
+   "options": {
+    "A": "Padu",
+    "B": "Selaras",
+    "C": "Tidak berhubungan",
+    "D": "Teratur"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-40",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Susah",
+   "question": "Apa antonim (lawan kata) dari “Superior”?",
+   "options": {
+    "A": "Unggul",
+    "B": "Terbaik",
+    "C": "Inferior",
+    "D": "Istimewa"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-41",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Ekuivalen”?",
+   "options": {
+    "A": "Setara",
+    "B": "Sebanding",
+    "C": "Tidak sepadan",
+    "D": "Sama nilai"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-42",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Konvergen”?",
+   "options": {
+    "A": "Memusat",
+    "B": "Bertemu",
+    "C": "Divergen",
+    "D": "Menyatu"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-43",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Homogen”?",
+   "options": {
+    "A": "Seragam",
+    "B": "Sejenis",
+    "C": "Heterogen",
+    "D": "Sama"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-44",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Simetris”?",
+   "options": {
+    "A": "Seimbang",
+    "B": "Teratur",
+    "C": "Asimetris",
+    "D": "Sebangun"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-45",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Otonom”?",
+   "options": {
+    "A": "Mandiri",
+    "B": "Bebas",
+    "C": "Bergantung",
+    "D": "Independen"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-46",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Absolut”?",
+   "options": {
+    "A": "Mutlak",
+    "B": "Pasti",
+    "C": "Relatif",
+    "D": "Menyeluruh"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-47",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Inheren”?",
+   "options": {
+    "A": "Melekat",
+    "B": "Menyatu",
+    "C": "Eksternal",
+    "D": "Bawaan"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-48",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Stagnan”?",
+   "options": {
+    "A": "Tidak berkembang",
+    "B": "Tetap",
+    "C": "Progresif",
+    "D": "Terhenti"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-49",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Autentik”?",
+   "options": {
+    "A": "Asli",
+    "B": "Orisinal",
+    "C": "Palsu",
+    "D": "Sahih"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VT-50",
+   "section": "Tes Kemampuan Verbal - Antonim",
+   "phase": "Sangat Susah",
+   "question": "Apa antonim (lawan kata) dari “Anomali”?",
+   "options": {
+    "A": "Kejanggalan",
+    "B": "Penyimpangan",
+    "C": "Kelaziman",
+    "D": "Ketidakwajaran"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VK-01",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Apel",
+    "B": "Mangga",
+    "C": "Wortel",
+    "D": "Pisang"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VK-02",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Kucing",
+    "B": "Anjing",
+    "C": "Kambing",
+    "D": "Elang"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-03",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Merah",
+    "B": "Biru",
+    "C": "Hijau",
+    "D": "Meja"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-04",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Senin",
+    "B": "Selasa",
+    "C": "Januari",
+    "D": "Rabu"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VK-05",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Sepeda",
+    "B": "Mobil",
+    "C": "Motor",
+    "D": "Lemari"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-06",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Mata",
+    "B": "Hidung",
+    "C": "Telinga",
+    "D": "Sepatu"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-07",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Padi",
+    "B": "Jagung",
+    "C": "Kedelai",
+    "D": "Emas"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-08",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Persegi",
+    "B": "Segitiga",
+    "C": "Lingkaran",
+    "D": "Kubus"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-09",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Dokter",
+    "B": "Guru",
+    "C": "Polisi",
+    "D": "Rumah sakit"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-10",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Trivial",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Jawa",
+    "B": "Sumatra",
+    "C": "Kalimantan",
+    "D": "Sunda"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-11",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Mawar",
+    "B": "Melati",
+    "C": "Anggrek",
+    "D": "Bayam"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-12",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Januari",
+    "B": "Maret",
+    "C": "Mei",
+    "D": "Minggu"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-13",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Raksa",
+    "B": "Besi",
+    "C": "Tembaga",
+    "D": "Aluminium"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VK-14",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Jakarta",
+    "B": "Bandung",
+    "C": "Surabaya",
+    "D": "Jawa Timur"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-15",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Menulis",
+    "B": "Membaca",
+    "C": "Menghitung",
+    "D": "Pensil"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-16",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Paus",
+    "B": "Lumba-lumba",
+    "C": "Hiu",
+    "D": "Kelinci"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VK-17",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Gram",
+    "B": "Kilogram",
+    "C": "Ton",
+    "D": "Liter"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-18",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Mars",
+    "B": "Venus",
+    "C": "Jupiter",
+    "D": "Bulan"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-19",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Demokrasi",
+    "B": "Monarki",
+    "C": "Republik",
+    "D": "Geografi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-20",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Mudah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Kertas",
+    "B": "Karton",
+    "C": "Plastik",
+    "D": "Buku"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-21",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Segitiga sama sisi",
+    "B": "Segitiga sama kaki",
+    "C": "Segitiga sembarang",
+    "D": "Persegi panjang"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-22",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Evaporasi",
+    "B": "Kondensasi",
+    "C": "Presipitasi",
+    "D": "Fotosintesis"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-23",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Paru-paru",
+    "B": "Jantung",
+    "C": "Ginjal",
+    "D": "Kerongkongan"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-24",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Sinonim",
+    "B": "Antonim",
+    "C": "Homonim",
+    "D": "Sinonimi"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "VK-25",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Kilometer",
+    "B": "Meter",
+    "C": "Sentimeter",
+    "D": "Liter"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-26",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Proklamasi",
+    "B": "Revolusi",
+    "C": "Reformasi",
+    "D": "Fotosintesis"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-27",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Komet",
+    "B": "Asteroid",
+    "C": "Meteor",
+    "D": "Satelit buatan"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-28",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Demokrasi",
+    "B": "Oligarki",
+    "C": "Monarki",
+    "D": "Biologi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-29",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Klorofil",
+    "B": "Hemoglobin",
+    "C": "Melanin",
+    "D": "Glukosa"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-30",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Menengah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Novel",
+    "B": "Cerpen",
+    "C": "Dongeng",
+    "D": "Ensiklopedia"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-31",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Metafora",
+    "B": "Personifikasi",
+    "C": "Hiperbola",
+    "D": "Hipotesis"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-32",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Deduksi",
+    "B": "Induksi",
+    "C": "Analogi",
+    "D": "Evaporasi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-33",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Bilangan prima",
+    "B": "Bilangan komposit",
+    "C": "Bilangan ganjil",
+    "D": "Bilangan irasional"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-34",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Mitokondria",
+    "B": "Ribosom",
+    "C": "Kloroplas",
+    "D": "Hemoglobin"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-35",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Paleontologi",
+    "B": "Arkeologi",
+    "C": "Geologi",
+    "D": "Astronomi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-36",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Hipotesis",
+    "B": "Teori",
+    "C": "Kesimpulan",
+    "D": "Termometer"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-37",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Simbiosis mutualisme",
+    "B": "Simbiosis komensalisme",
+    "C": "Simbiosis parasitisme",
+    "D": "Fotosintesis"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-38",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Alegori",
+    "B": "Metonimia",
+    "C": "Litotes",
+    "D": "Barometer"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-39",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Bujur",
+    "B": "Lintang",
+    "C": "Elevasi",
+    "D": "Konjugasi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-40",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Demokrat",
+    "B": "Republik",
+    "C": "Monarki",
+    "D": "Oligarki"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "VK-41",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Epistemologi",
+    "B": "Ontologi",
+    "C": "Aksiologi",
+    "D": "Etnografi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-42",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Paradigma",
+    "B": "Hipotesis",
+    "C": "Teori",
+    "D": "Sinonim"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-43",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Isotop",
+    "B": "Isobar",
+    "C": "Isoton",
+    "D": "Isomer"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-44",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Konvergen",
+    "B": "Divergen",
+    "C": "Transform",
+    "D": "Evaporasi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-45",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Heliocentrisme",
+    "B": "Geosentrisme",
+    "C": "Antroposentrisme",
+    "D": "Fotosintesis"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-46",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Morfologi",
+    "B": "Sintaksis",
+    "C": "Fonologi",
+    "D": "Hidrologi"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-47",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Silogisme",
+    "B": "Premis",
+    "C": "Konklusi",
+    "D": "Fotosintesis"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-48",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Ekuinoks",
+    "B": "Solstis",
+    "C": "Aphelion",
+    "D": "Fotosintesis"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-49",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Monokotil",
+    "B": "Dikotil",
+    "C": "Gymnospermae",
+    "D": "Mamalia"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "VK-50",
+   "section": "Tes Kemampuan Verbal - Klasifikasi Kata",
+   "phase": "Sangat Susah",
+   "question": "Manakah yang berbeda?",
+   "options": {
+    "A": "Antitesis",
+    "B": "Sintesis",
+    "C": "Tesis",
+    "D": "Hipotenusa"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "NUM-01",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Hasil dari 25 + 17 adalah ....",
+   "options": {
+    "A": "40",
+    "B": "41",
+    "C": "42",
+    "D": "43"
+   },
+   "correctAnswer": "C",
+   "explanation": "25 + 17 = 42."
+  },
+  {
+   "id": "NUM-02",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Hasil dari 60 − 28 adalah ....",
+   "options": {
+    "A": "30",
+    "B": "32",
+    "C": "34",
+    "D": "36"
+   },
+   "correctAnswer": "B",
+   "explanation": "60 − 28 = 32."
+  },
+  {
+   "id": "NUM-03",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Hasil dari 7 × 8 adalah ....",
+   "options": {
+    "A": "48",
+    "B": "54",
+    "C": "56",
+    "D": "64"
+   },
+   "correctAnswer": "C",
+   "explanation": "7 × 8 = 56."
+  },
+  {
+   "id": "NUM-04",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Hasil dari 72 ÷ 9 adalah ....",
+   "options": {
+    "A": "6",
+    "B": "7",
+    "C": "8",
+    "D": "9"
+   },
+   "correctAnswer": "C",
+   "explanation": "72 ÷ 9 = 8."
+  },
+  {
+   "id": "NUM-05",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Bilangan terbesar di antara berikut adalah ....",
+   "options": {
+    "A": "345",
+    "B": "354",
+    "C": "435",
+    "D": "453"
+   },
+   "correctAnswer": "D",
+   "explanation": "453 memiliki angka ratusan terbesar."
+  },
+  {
+   "id": "NUM-06",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Hasil dari 125 + 75 adalah ....",
+   "options": {
+    "A": "175",
+    "B": "190",
+    "C": "200",
+    "D": "210"
+   },
+   "correctAnswer": "C",
+   "explanation": "125 + 75 = 200."
+  },
+  {
+   "id": "NUM-07",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Setengah dari 80 adalah ....",
+   "options": {
+    "A": "20",
+    "B": "30",
+    "C": "40",
+    "D": "50"
+   },
+   "correctAnswer": "C",
+   "explanation": "80 ÷ 2 = 40."
+  },
+  {
+   "id": "NUM-08",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Seperempat dari 100 adalah ....",
+   "options": {
+    "A": "20",
+    "B": "25",
+    "C": "30",
+    "D": "40"
+   },
+   "correctAnswer": "B",
+   "explanation": "100 ÷ 4 = 25."
+  },
+  {
+   "id": "NUM-09",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Hasil dari 15 × 4 adalah ....",
+   "options": {
+    "A": "45",
+    "B": "50",
+    "C": "60",
+    "D": "65"
+   },
+   "correctAnswer": "C",
+   "explanation": "15 × 4 = 60."
+  },
+  {
+   "id": "NUM-10",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Trivial",
+   "question": "Hasil dari 144 ÷ 12 adalah ....",
+   "options": {
+    "A": "10",
+    "B": "11",
+    "C": "12",
+    "D": "14"
+   },
+   "correctAnswer": "C",
+   "explanation": "144 ÷ 12 = 12."
+  },
+  {
+   "id": "NUM-11",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Hasil dari 125 + 248 − 100 adalah ....",
+   "options": {
+    "A": "263",
+    "B": "273",
+    "C": "283",
+    "D": "293"
+   },
+   "correctAnswer": "B",
+   "explanation": "125 + 248 = 373, lalu 373 − 100 = 273."
+  },
+  {
+   "id": "NUM-12",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Hasil dari 24 × 15 adalah ....",
+   "options": {
+    "A": "340",
+    "B": "350",
+    "C": "360",
+    "D": "370"
+   },
+   "correctAnswer": "C",
+   "explanation": "24 × 15 = 360."
+  },
+  {
+   "id": "NUM-13",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Hasil dari 450 ÷ 15 adalah ....",
+   "options": {
+    "A": "25",
+    "B": "30",
+    "C": "35",
+    "D": "40"
+   },
+   "correctAnswer": "B",
+   "explanation": "450 ÷ 15 = 30."
+  },
+  {
+   "id": "NUM-14",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Nilai dari 3/4 × 80 adalah ....",
+   "options": {
+    "A": "40",
+    "B": "50",
+    "C": "60",
+    "D": "70"
+   },
+   "correctAnswer": "C",
+   "explanation": "80 ÷ 4 × 3 = 60."
+  },
+  {
+   "id": "NUM-15",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Hasil dari 2,5 + 3,75 adalah ....",
+   "options": {
+    "A": "5,25",
+    "B": "5,75",
+    "C": "6,25",
+    "D": "6,75"
+   },
+   "correctAnswer": "C",
+   "explanation": "2,50 + 3,75 = 6,25."
+  },
+  {
+   "id": "NUM-16",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Sebuah buku seharga Rp12.000 dibeli sebanyak 5 buah. Total harganya adalah ....",
+   "options": {
+    "A": "Rp50.000",
+    "B": "Rp55.000",
+    "C": "Rp60.000",
+    "D": "Rp65.000"
+   },
+   "correctAnswer": "C",
+   "explanation": "5 × Rp12.000 = Rp60.000."
+  },
+  {
+   "id": "NUM-17",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "20% dari 250 adalah ....",
+   "options": {
+    "A": "40",
+    "B": "45",
+    "C": "50",
+    "D": "60"
+   },
+   "correctAnswer": "C",
+   "explanation": "20/100 × 250 = 50."
+  },
+  {
+   "id": "NUM-18",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Keliling persegi dengan panjang sisi 9 cm adalah ....",
+   "options": {
+    "A": "27 cm",
+    "B": "36 cm",
+    "C": "45 cm",
+    "D": "81 cm"
+   },
+   "correctAnswer": "B",
+   "explanation": "4 × 9 = 36 cm."
+  },
+  {
+   "id": "NUM-19",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Jika 3 pensil berharga Rp6.000, harga 8 pensil adalah ....",
+   "options": {
+    "A": "Rp12.000",
+    "B": "Rp14.000",
+    "C": "Rp16.000",
+    "D": "Rp18.000"
+   },
+   "correctAnswer": "C",
+   "explanation": "Satu pensil Rp2.000, jadi 8 pensil Rp16.000."
+  },
+  {
+   "id": "NUM-20",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Mudah",
+   "question": "Hasil dari 5² + 3² adalah ....",
+   "options": {
+    "A": "25",
+    "B": "30",
+    "C": "34",
+    "D": "36"
+   },
+   "correctAnswer": "C",
+   "explanation": "25 + 9 = 34."
+  },
+  {
+   "id": "NUM-21",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Sebuah toko memberikan diskon 20% untuk barang seharga Rp150.000. Harga setelah diskon adalah ....",
+   "options": {
+    "A": "Rp110.000",
+    "B": "Rp120.000",
+    "C": "Rp125.000",
+    "D": "Rp130.000"
+   },
+   "correctAnswer": "B",
+   "explanation": "Diskon Rp30.000, sehingga harga menjadi Rp120.000."
+  },
+  {
+   "id": "NUM-22",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Jika 5 pekerja menyelesaikan pekerjaan dalam 12 hari, dengan kecepatan sama, 10 pekerja menyelesaikannya dalam ....",
+   "options": {
+    "A": "4 hari",
+    "B": "6 hari",
+    "C": "8 hari",
+    "D": "10 hari"
+   },
+   "correctAnswer": "B",
+   "explanation": "Total 5 × 12 = 60 hari-pekerja; 60 ÷ 10 = 6 hari."
+  },
+  {
+   "id": "NUM-23",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Rata-rata dari 70, 80, 85, dan 65 adalah ....",
+   "options": {
+    "A": "70",
+    "B": "72,5",
+    "C": "75",
+    "D": "80"
+   },
+   "correctAnswer": "C",
+   "explanation": "(70 + 80 + 85 + 65) ÷ 4 = 75."
+  },
+  {
+   "id": "NUM-24",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Sebuah mobil menempuh 180 km dalam 3 jam. Kecepatan rata-ratanya adalah ....",
+   "options": {
+    "A": "50 km/jam",
+    "B": "55 km/jam",
+    "C": "60 km/jam",
+    "D": "65 km/jam"
+   },
+   "correctAnswer": "C",
+   "explanation": "180 ÷ 3 = 60 km/jam."
+  },
+  {
+   "id": "NUM-25",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Perbandingan siswa laki-laki dan perempuan adalah 3 : 5. Jika jumlah siswa 40, jumlah siswa perempuan adalah ....",
+   "options": {
+    "A": "15",
+    "B": "20",
+    "C": "25",
+    "D": "30"
+   },
+   "correctAnswer": "C",
+   "explanation": "Perempuan = 5/8 × 40 = 25."
+  },
+  {
+   "id": "NUM-26",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Sebuah bilangan jika dikalikan 4 lalu dikurangi 7 menghasilkan 29. Bilangan tersebut adalah ....",
+   "options": {
+    "A": "7",
+    "B": "8",
+    "C": "9",
+    "D": "10"
+   },
+   "correctAnswer": "C",
+   "explanation": "4x − 7 = 29, maka x = 9."
+  },
+  {
+   "id": "NUM-27",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Luas persegi panjang dengan panjang 15 cm dan lebar 8 cm adalah ....",
+   "options": {
+    "A": "100 cm²",
+    "B": "110 cm²",
+    "C": "120 cm²",
+    "D": "130 cm²"
+   },
+   "correctAnswer": "C",
+   "explanation": "15 × 8 = 120 cm²."
+  },
+  {
+   "id": "NUM-28",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Hasil dari 2/3 + 1/6 adalah ....",
+   "options": {
+    "A": "3/6",
+    "B": "4/6",
+    "C": "5/6",
+    "D": "6/6"
+   },
+   "correctAnswer": "C",
+   "explanation": "4/6 + 1/6 = 5/6."
+  },
+  {
+   "id": "NUM-29",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Sebuah barang dibeli seharga Rp80.000 dan dijual Rp100.000. Persentase keuntungannya adalah ....",
+   "options": {
+    "A": "20%",
+    "B": "25%",
+    "C": "30%",
+    "D": "35%"
+   },
+   "correctAnswer": "B",
+   "explanation": "Untung 20.000 ÷ 80.000 = 25%."
+  },
+  {
+   "id": "NUM-30",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Menengah",
+   "question": "Usia ayah 4 kali usia anak. Jika jumlah usia mereka 50 tahun, usia anak adalah ....",
+   "options": {
+    "A": "8 tahun",
+    "B": "10 tahun",
+    "C": "12 tahun",
+    "D": "15 tahun"
+   },
+   "correctAnswer": "B",
+   "explanation": "4a + a = 50, maka a = 10."
+  },
+  {
+   "id": "NUM-31",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Sebuah bak terisi 2/5 bagian. Setelah ditambahkan 24 liter air, bak menjadi terisi 4/5 bagian. Kapasitas bak tersebut adalah ....",
+   "options": {
+    "A": "50 liter",
+    "B": "60 liter",
+    "C": "70 liter",
+    "D": "80 liter"
+   },
+   "correctAnswer": "B",
+   "explanation": "Tambahan 24 liter adalah 2/5 bak, jadi kapasitasnya 60 liter."
+  },
+  {
+   "id": "NUM-32",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Rata-rata lima bilangan adalah 24. Jika empat bilangan pertama adalah 18, 22, 25, dan 27, bilangan kelima adalah ....",
+   "options": {
+    "A": "26",
+    "B": "28",
+    "C": "30",
+    "D": "32"
+   },
+   "correctAnswer": "B",
+   "explanation": "5 × 24 = 120; 120 − (18+22+25+27) = 28."
+  },
+  {
+   "id": "NUM-33",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Sebuah kendaraan menempuh 120 km dengan kecepatan 40 km/jam dan kembali melalui jalan yang sama dengan kecepatan 60 km/jam. Kecepatan rata-rata seluruh perjalanan adalah ....",
+   "options": {
+    "A": "45 km/jam",
+    "B": "48 km/jam",
+    "C": "50 km/jam",
+    "D": "52 km/jam"
+   },
+   "correctAnswer": "B",
+   "explanation": "Jarak 240 km, waktu 3 + 2 = 5 jam, rata-rata 48 km/jam."
+  },
+  {
+   "id": "NUM-34",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Perbandingan uang Ali, Budi, dan Citra adalah 2 : 3 : 5. Jika total uang mereka Rp200.000, selisih uang Citra dan Ali adalah ....",
+   "options": {
+    "A": "Rp40.000",
+    "B": "Rp50.000",
+    "C": "Rp60.000",
+    "D": "Rp70.000"
+   },
+   "correctAnswer": "C",
+   "explanation": "Selisih 5 − 2 = 3 bagian dari 10; 3/10 × 200.000 = 60.000."
+  },
+  {
+   "id": "NUM-35",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Sebuah pekerjaan dapat diselesaikan A dalam 6 hari dan B dalam 12 hari. Jika bekerja bersama, pekerjaan selesai dalam ....",
+   "options": {
+    "A": "3 hari",
+    "B": "4 hari",
+    "C": "5 hari",
+    "D": "6 hari"
+   },
+   "correctAnswer": "B",
+   "explanation": "1/6 + 1/12 = 1/4 per hari, jadi 4 hari."
+  },
+  {
+   "id": "NUM-36",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Sebuah bilangan dua digit memiliki jumlah digit 11. Digit puluhannya 3 lebih besar daripada digit satuannya. Bilangan tersebut adalah ....",
+   "options": {
+    "A": "47",
+    "B": "56",
+    "C": "65",
+    "D": "74"
+   },
+   "correctAnswer": "D",
+   "explanation": "t + s = 11 dan t − s = 3, maka t = 7, s = 4."
+  },
+  {
+   "id": "NUM-37",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Sebuah persegi memiliki luas 196 cm². Kelilingnya adalah ....",
+   "options": {
+    "A": "48 cm",
+    "B": "52 cm",
+    "C": "56 cm",
+    "D": "60 cm"
+   },
+   "correctAnswer": "C",
+   "explanation": "Sisi = √196 = 14; keliling 56 cm."
+  },
+  {
+   "id": "NUM-38",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Harga sebuah barang naik 25%, kemudian turun 20% dari harga barunya. Dibandingkan harga awal, harga akhirnya ....",
+   "options": {
+    "A": "Naik 5%",
+    "B": "Turun 5%",
+    "C": "Tetap",
+    "D": "Naik 10%"
+   },
+   "correctAnswer": "C",
+   "explanation": "1,25 × 0,80 = 1, jadi harga tetap."
+  },
+  {
+   "id": "NUM-39",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Jika 3/4 dari suatu bilangan adalah 45, maka 2/5 dari bilangan tersebut adalah ....",
+   "options": {
+    "A": "20",
+    "B": "24",
+    "C": "30",
+    "D": "36"
+   },
+   "correctAnswer": "B",
+   "explanation": "Bilangan = 45 × 4/3 = 60; 2/5 × 60 = 24."
+  },
+  {
+   "id": "NUM-40",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Susah",
+   "question": "Dalam sebuah kelas, 60% siswa menyukai matematika, 50% menyukai IPA, dan 20% tidak menyukai keduanya. Persentase siswa yang menyukai kedua mata pelajaran adalah ....",
+   "options": {
+    "A": "20%",
+    "B": "25%",
+    "C": "30%",
+    "D": "35%"
+   },
+   "correctAnswer": "C",
+   "explanation": "Minimal suka satu = 80%; 60 + 50 − 80 = 30%."
+  },
+  {
+   "id": "NUM-41",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Sebuah tangki diisi oleh keran A dalam 6 jam dan keran B dalam 8 jam. Jika keduanya dibuka bersama, waktu yang diperlukan untuk mengisi tangki adalah ....",
+   "options": {
+    "A": "24/7 jam",
+    "B": "48/7 jam",
+    "C": "7/24 jam",
+    "D": "14/3 jam"
+   },
+   "correctAnswer": "A",
+   "explanation": "1/6 + 1/8 = 7/24 per jam, jadi waktunya 24/7 jam."
+  },
+  {
+   "id": "NUM-42",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Usia seorang ibu sekarang 3 kali usia anaknya. Dua belas tahun mendatang, usia ibu menjadi 2 kali usia anak. Usia anak sekarang adalah ....",
+   "options": {
+    "A": "10 tahun",
+    "B": "12 tahun",
+    "C": "14 tahun",
+    "D": "16 tahun"
+   },
+   "correctAnswer": "B",
+   "explanation": "3a + 12 = 2(a + 12), maka a = 12."
+  },
+  {
+   "id": "NUM-43",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Sebuah bilangan jika dibagi 5 bersisa 3 dan jika dibagi 7 bersisa 5. Bilangan positif terkecil yang memenuhi adalah ....",
+   "options": {
+    "A": "13",
+    "B": "18",
+    "C": "33",
+    "D": "28"
+   },
+   "correctAnswer": "C",
+   "explanation": "33 dibagi 5 bersisa 3 dan dibagi 7 bersisa 5."
+  },
+  {
+   "id": "NUM-44",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Rata-rata 8 bilangan adalah 15. Setelah satu bilangan dihapus, rata-rata 7 bilangan tersisa menjadi 14. Bilangan yang dihapus adalah ....",
+   "options": {
+    "A": "20",
+    "B": "21",
+    "C": "22",
+    "D": "23"
+   },
+   "correctAnswer": "C",
+   "explanation": "8×15 − 7×14 = 120 − 98 = 22."
+  },
+  {
+   "id": "NUM-45",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Sebuah toko membeli 40 barang dengan harga Rp25.000 per barang. Sebanyak 5 barang rusak dan tidak dapat dijual. Agar memperoleh keuntungan 20% dari modal keseluruhan, harga jual setiap barang yang tersisa paling sedikit (pilih harga terendah yang memenuhi) ....",
+   "options": {
+    "A": "Rp30.000",
+    "B": "Rp32.000",
+    "C": "Rp33.000",
+    "D": "Rp35.000"
+   },
+   "correctAnswer": "D",
+   "explanation": "Modal Rp1.000.000, target Rp1.200.000; 1.200.000 ÷ 35 ≈ Rp34.286. Pilihan terkecil yang memenuhi adalah Rp35.000."
+  },
+  {
+   "id": "NUM-46",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Sebuah bilangan terdiri atas tiga digit. Digit ratusannya dua kali digit satuannya. Digit puluhannya 3 lebih besar daripada digit satuannya. Jika jumlah ketiga digit adalah 15, bilangan tersebut adalah ....",
+   "options": {
+    "A": "462",
+    "B": "633",
+    "C": "663",
+    "D": "825"
+   },
+   "correctAnswer": "C",
+   "explanation": "Satuan s: 2s + (s+3) + s = 15, maka s = 3 dan bilangannya 663."
+  },
+  {
+   "id": "NUM-47",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Sebuah kelompok terdiri atas 30 siswa. Sebanyak 18 siswa mengikuti klub matematika dan 16 siswa mengikuti klub sains. Jika 5 siswa tidak mengikuti keduanya, jumlah siswa yang mengikuti kedua klub adalah ....",
+   "options": {
+    "A": "7",
+    "B": "8",
+    "C": "9",
+    "D": "10"
+   },
+   "correctAnswer": "C",
+   "explanation": "Ikut klub = 30 − 5 = 25; keduanya = 18 + 16 − 25 = 9."
+  },
+  {
+   "id": "NUM-48",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Sebuah barang didiskon 10%, kemudian mendapat diskon tambahan 20% dari harga setelah diskon pertama. Jika harga awal Rp500.000, harga akhirnya adalah ....",
+   "options": {
+    "A": "Rp350.000",
+    "B": "Rp360.000",
+    "C": "Rp370.000",
+    "D": "Rp380.000"
+   },
+   "correctAnswer": "B",
+   "explanation": "500.000 × 0,9 × 0,8 = 360.000."
+  },
+  {
+   "id": "NUM-49",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Dalam suatu perlombaan, setiap jawaban benar mendapat 4 poin, salah mendapat −1 poin, dan kosong mendapat 0 poin. Dari 30 soal, seorang siswa menjawab 25 soal dan memperoleh 80 poin. Jumlah jawaban benar adalah ....",
+   "options": {
+    "A": "18",
+    "B": "19",
+    "C": "20",
+    "D": "21"
+   },
+   "correctAnswer": "D",
+   "explanation": "4b − (25 − b) = 80, maka b = 21."
+  },
+  {
+   "id": "NUM-50",
+   "section": "Tes Kemampuan Numerik",
+   "phase": "Sangat Susah",
+   "question": "Tiga bilangan positif memiliki perbandingan 2 : 3 : 4. Jika jumlah kuadrat ketiganya adalah 116, jumlah ketiga bilangan tersebut adalah ....",
+   "options": {
+    "A": "15",
+    "B": "18",
+    "C": "21",
+    "D": "24"
+   },
+   "correctAnswer": "B",
+   "explanation": "(2k)² + (3k)² + (4k)² = 29k² = 116, k = 2, jumlah 9k = 18."
+  },
+  {
+   "id": "LOG-01",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Semua burung memiliki sayap. Elang adalah burung. Maka ....",
+   "options": {
+    "A": "Elang memiliki sayap",
+    "B": "Elang tidak memiliki sayap",
+    "C": "Semua yang bersayap adalah elang",
+    "D": "Semua burung adalah elang"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-02",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Semua siswa memakai seragam. Rina adalah siswa. Maka ....",
+   "options": {
+    "A": "Rina memakai seragam",
+    "B": "Rina tidak memakai seragam",
+    "C": "Rina adalah guru",
+    "D": "Semua yang memakai seragam adalah siswa"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-03",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Jika hujan, jalan menjadi basah. Sekarang hujan. Maka ....",
+   "options": {
+    "A": "Jalan menjadi basah",
+    "B": "Jalan pasti kering",
+    "C": "Tidak ada hujan",
+    "D": "Jalan menjadi panas"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-04",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Semua ikan hidup di air. Lele adalah ikan. Maka ....",
+   "options": {
+    "A": "Lele hidup di air",
+    "B": "Lele hidup di pohon",
+    "C": "Semua hewan adalah ikan",
+    "D": "Semua ikan adalah lele"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-05",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Jika lampu dinyalakan, ruangan menjadi terang. Lampu dinyalakan. Maka ....",
+   "options": {
+    "A": "Ruangan terang",
+    "B": "Ruangan gelap",
+    "C": "Lampu rusak",
+    "D": "Ruangan kosong"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-06",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Semua apel adalah buah. Semua buah berasal dari tumbuhan. Maka ....",
+   "options": {
+    "A": "Apel berasal dari tumbuhan",
+    "B": "Apel adalah hewan",
+    "C": "Semua tumbuhan adalah apel",
+    "D": "Semua buah adalah apel"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-07",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Jika belajar dengan rajin, peluang memahami materi meningkat. Dika belajar dengan rajin. Maka ....",
+   "options": {
+    "A": "Peluang memahami materi Dika meningkat",
+    "B": "Dika pasti mendapat nilai sempurna",
+    "C": "Dika tidak perlu belajar lagi",
+    "D": "Dika pasti gagal"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-08",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Semua kendaraan memiliki fungsi transportasi. Sepeda adalah kendaraan. Maka ....",
+   "options": {
+    "A": "Sepeda memiliki fungsi transportasi",
+    "B": "Sepeda adalah pesawat",
+    "C": "Semua kendaraan adalah sepeda",
+    "D": "Sepeda tidak dapat digunakan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-09",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Semua bunga membutuhkan air. Mawar adalah bunga. Maka ....",
+   "options": {
+    "A": "Mawar membutuhkan air",
+    "B": "Mawar tidak membutuhkan air",
+    "C": "Semua yang membutuhkan air adalah mawar",
+    "D": "Mawar adalah pohon besar"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-10",
+   "section": "Tes Penalaran Logis",
+   "phase": "Trivial",
+   "question": "Jika seseorang berolahraga, tubuhnya melakukan aktivitas fisik. Andi berolahraga. Maka ....",
+   "options": {
+    "A": "Andi melakukan aktivitas fisik",
+    "B": "Andi tidak bergerak",
+    "C": "Andi pasti menjadi atlet",
+    "D": "Semua orang adalah atlet"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-11",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Semua dokter pernah mempelajari ilmu kedokteran. Sebagian orang yang mempelajari ilmu kedokteran bekerja di rumah sakit. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "Semua dokter bekerja di rumah sakit",
+    "B": "Semua pekerja rumah sakit adalah dokter",
+    "C": "Semua dokter mempelajari ilmu kedokteran",
+    "D": "Tidak ada dokter yang bekerja di rumah sakit"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-12",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Semua anggota klub membaca buku. Sebagian siswa kelas VI adalah anggota klub. Maka ....",
+   "options": {
+    "A": "Semua siswa kelas VI membaca buku",
+    "B": "Sebagian siswa kelas VI membaca buku",
+    "C": "Tidak ada siswa kelas VI membaca buku",
+    "D": "Semua pembaca buku adalah anggota klub"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-13",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Jika hari libur, sekolah tidak mengadakan kegiatan belajar rutin. Hari ini sekolah mengadakan kegiatan belajar rutin. Maka ....",
+   "options": {
+    "A": "Hari ini pasti hari libur",
+    "B": "Hari ini bukan hari libur",
+    "C": "Sekolah sedang tutup",
+    "D": "Semua kegiatan dibatalkan"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-14",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Semua bilangan genap habis dibagi 2. Bilangan 36 adalah genap. Maka ....",
+   "options": {
+    "A": "36 habis dibagi 2",
+    "B": "36 habis dibagi 5",
+    "C": "36 adalah bilangan prima",
+    "D": "Semua bilangan habis dibagi 2"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-15",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Tidak ada reptil yang memiliki bulu. Ular adalah reptil. Maka ....",
+   "options": {
+    "A": "Ular memiliki bulu",
+    "B": "Ular tidak memiliki bulu",
+    "C": "Semua hewan tidak memiliki bulu",
+    "D": "Semua reptil adalah ular"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-16",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Semua ketua kelompok bertanggung jawab mengoordinasikan anggotanya. Sari adalah ketua kelompok. Maka ....",
+   "options": {
+    "A": "Sari bertanggung jawab mengoordinasikan anggota",
+    "B": "Sari tidak memiliki anggota",
+    "C": "Sari bukan siswa",
+    "D": "Semua siswa adalah ketua kelompok"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-17",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Jika baterai habis, perangkat tidak dapat menyala. Perangkat dapat menyala. Kesimpulan yang paling tepat adalah ....",
+   "options": {
+    "A": "Baterai pasti habis",
+    "B": "Baterai tidak habis",
+    "C": "Perangkat pasti rusak",
+    "D": "Perangkat tidak memiliki baterai"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-18",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Semua mamalia bernapas menggunakan paru-paru. Paus adalah mamalia. Maka ....",
+   "options": {
+    "A": "Paus bernapas menggunakan paru-paru",
+    "B": "Paus bernapas menggunakan insang",
+    "C": "Paus bukan hewan",
+    "D": "Semua hewan bernapas dengan paru-paru"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-19",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Sebagian siswa menyukai matematika. Semua siswa yang menyukai matematika senang memecahkan masalah. Maka ....",
+   "options": {
+    "A": "Semua siswa senang memecahkan masalah",
+    "B": "Sebagian siswa senang memecahkan masalah",
+    "C": "Tidak ada siswa yang senang memecahkan masalah",
+    "D": "Semua penyuka matematika adalah guru"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-20",
+   "section": "Tes Penalaran Logis",
+   "phase": "Mudah",
+   "question": "Semua buku di rak A adalah buku cerita. Tidak ada buku cerita yang berwarna biru. Maka ....",
+   "options": {
+    "A": "Semua buku rak A berwarna biru",
+    "B": "Tidak ada buku rak A yang berwarna biru",
+    "C": "Semua buku biru adalah buku cerita",
+    "D": "Rak A tidak memiliki buku"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-21",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Semua A adalah B. Sebagian B adalah C. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "Semua A adalah C",
+    "B": "Sebagian A adalah C",
+    "C": "Semua C adalah A",
+    "D": "Semua A adalah B"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-22",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Jika P maka Q. Jika Q maka R. P benar. Maka ....",
+   "options": {
+    "A": "R benar",
+    "B": "R salah",
+    "C": "Q salah",
+    "D": "P tidak benar"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-23",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Semua peserta lomba harus mendaftar. Sebagian pendaftar mengikuti seleksi matematika. Kesimpulan yang tepat adalah ....",
+   "options": {
+    "A": "Semua peserta mengikuti seleksi matematika",
+    "B": "Semua pendaftar adalah peserta lomba",
+    "C": "Semua peserta lomba harus mendaftar",
+    "D": "Tidak ada peserta yang mengikuti seleksi"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-24",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Jika suatu bilangan habis dibagi 4, bilangan tersebut genap. Bilangan X tidak genap. Maka ....",
+   "options": {
+    "A": "X pasti habis dibagi 4",
+    "B": "X tidak habis dibagi 4",
+    "C": "X pasti bilangan prima",
+    "D": "X pasti bilangan ganjil prima"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-25",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Semua A adalah B. Tidak ada B yang termasuk C. Maka ....",
+   "options": {
+    "A": "Semua A adalah C",
+    "B": "Tidak ada A yang termasuk C",
+    "C": "Semua C adalah A",
+    "D": "Sebagian A adalah C"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-26",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Tiga siswa, Rani, Sinta, dan Tono, memiliki nilai berbeda. Nilai Rani lebih tinggi daripada Sinta. Nilai Tono lebih rendah daripada Sinta. Siapa yang mendapat nilai tertinggi?",
+   "options": {
+    "A": "Rani",
+    "B": "Sinta",
+    "C": "Tono",
+    "D": "Tidak dapat ditentukan"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-27",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Jika Ani datang, Budi akan datang. Jika Budi datang, Citra akan datang. Ani datang. Maka ....",
+   "options": {
+    "A": "Citra datang",
+    "B": "Citra tidak datang",
+    "C": "Budi tidak datang",
+    "D": "Ani tidak datang"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-28",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Semua siswa kelas A mengikuti upacara. Sebagian peserta upacara adalah anggota pramuka. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "Semua siswa kelas A anggota pramuka",
+    "B": "Semua anggota pramuka siswa kelas A",
+    "C": "Semua siswa kelas A mengikuti upacara",
+    "D": "Tidak ada siswa kelas A yang mengikuti upacara"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-29",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Empat kotak disusun berurutan. Kotak merah berada sebelum kotak biru. Kotak hijau berada setelah kotak biru. Kotak kuning berada sebelum kotak merah. Kotak yang paling awal adalah ....",
+   "options": {
+    "A": "Merah",
+    "B": "Biru",
+    "C": "Hijau",
+    "D": "Kuning"
+   },
+   "correctAnswer": "D",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-30",
+   "section": "Tes Penalaran Logis",
+   "phase": "Menengah",
+   "question": "Semua anggota tim A adalah siswa kelas VI. Tidak ada siswa kelas VI yang merupakan guru. Maka ....",
+   "options": {
+    "A": "Semua guru adalah anggota tim A",
+    "B": "Tidak ada anggota tim A yang merupakan guru",
+    "C": "Sebagian guru adalah siswa kelas VI",
+    "D": "Semua siswa kelas VI adalah anggota tim A"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-31",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Terdapat tiga pernyataan:\n● Semua A adalah B.\n● Sebagian B adalah C.\n● Tidak ada C yang merupakan D. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "Semua A adalah C",
+    "B": "Sebagian B bukan D",
+    "C": "Semua D adalah A",
+    "D": "Sebagian A adalah D"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-32",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Jika suatu bilangan merupakan kelipatan 6, maka bilangan tersebut genap. Jika bilangan tersebut genap, maka habis dibagi 2. Bilangan X tidak habis dibagi 2. Maka ....",
+   "options": {
+    "A": "X merupakan kelipatan 6",
+    "B": "X bukan kelipatan 6",
+    "C": "X merupakan bilangan genap",
+    "D": "X pasti bilangan prima"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-33",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Lima siswa mengikuti lomba. Rudi lebih tinggi nilainya daripada Bima. Citra lebih rendah daripada Bima. Deni lebih tinggi daripada Rudi. Eko lebih rendah daripada Citra. Siapa yang mendapat nilai tertinggi?",
+   "options": {
+    "A": "Rudi",
+    "B": "Bima",
+    "C": "Deni",
+    "D": "Citra"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-34",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Sebuah kode terdiri atas tiga huruf berbeda. Huruf pertama harus lebih awal dalam alfabet daripada huruf kedua, dan huruf ketiga harus lebih akhir daripada huruf kedua. Pola yang benar adalah ....",
+   "options": {
+    "A": "B–D–F",
+    "B": "E–C–G",
+    "C": "H–J–F",
+    "D": "K–M–L"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-35",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Semua peneliti melakukan pengamatan. Sebagian orang yang melakukan pengamatan menulis laporan. Kesimpulan yang paling tepat adalah ....",
+   "options": {
+    "A": "Semua peneliti menulis laporan",
+    "B": "Semua penulis laporan adalah peneliti",
+    "C": "Sebagian pengamat menulis laporan",
+    "D": "Tidak ada peneliti menulis laporan"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-36",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Jika P benar, maka Q salah. Jika Q salah, maka R benar. Jika R benar, maka S benar. P benar. Maka ....",
+   "options": {
+    "A": "S benar",
+    "B": "S salah",
+    "C": "Q benar",
+    "D": "R salah"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-37",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Empat orang duduk berjajar. A berada di sebelah kiri B. C berada di sebelah kanan B. D berada di sebelah kiri A. Siapa yang duduk paling kanan?",
+   "options": {
+    "A": "A",
+    "B": "B",
+    "C": "C",
+    "D": "D"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-38",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Semua anggota klub sains menyukai eksperimen. Tidak semua siswa yang menyukai eksperimen merupakan anggota klub sains. Pernyataan yang benar adalah ....",
+   "options": {
+    "A": "Semua penyuka eksperimen adalah anggota klub",
+    "B": "Semua anggota klub menyukai eksperimen",
+    "C": "Tidak ada anggota klub yang menyukai eksperimen",
+    "D": "Semua siswa adalah anggota klub"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-39",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Jika X lebih besar dari Y, dan Y lebih besar dari Z, sedangkan Z lebih besar dari W, maka ....",
+   "options": {
+    "A": "W lebih besar dari X",
+    "B": "X lebih besar dari W",
+    "C": "Y lebih kecil dari W",
+    "D": "Z lebih besar dari X"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-40",
+   "section": "Tes Penalaran Logis",
+   "phase": "Susah",
+   "question": "Terdapat tiga pernyataan tentang sebuah bilangan:\n● Bilangan tersebut lebih besar dari 20.\n● Bilangan tersebut kurang dari 30.\n● Bilangan tersebut merupakan kelipatan 7. Bilangan yang memenuhi adalah ....",
+   "options": {
+    "A": "21",
+    "B": "24",
+    "C": "28",
+    "D": "35"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-41",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Tiga pernyataan diberikan:\n● Semua P adalah Q.\n● Tidak ada Q yang merupakan R.\n● Sebagian S adalah P. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "Sebagian S bukan R",
+    "B": "Semua S adalah Q",
+    "C": "Semua R adalah P",
+    "D": "Sebagian Q adalah R"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-42",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Lima orang duduk berjajar. Andi duduk di sebelah kiri Budi. Citra duduk di sebelah kanan Budi. Deni duduk di sebelah kiri Andi. Eka duduk di sebelah kanan Citra. Urutan dari kiri ke kanan adalah ....",
+   "options": {
+    "A": "Deni–Andi–Budi–Citra–Eka",
+    "B": "Andi–Deni–Budi–Eka–Citra",
+    "C": "Deni–Budi–Andi–Citra–Eka",
+    "D": "Eka–Citra–Budi–Andi–Deni"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-43",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Dalam suatu kelompok, setiap orang yang menyukai matematika juga menyukai logika. Sebagian orang yang menyukai logika menyukai astronomi. Tidak semua penyuka logika menyukai matematika. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "Semua penyuka astronomi menyukai matematika",
+    "B": "Sebagian penyuka logika tidak menyukai matematika",
+    "C": "Semua penyuka matematika menyukai astronomi",
+    "D": "Tidak ada penyuka matematika menyukai logika"
+   },
+   "correctAnswer": "B",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-44",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Jika pernyataan \"Semua siswa yang rajin belajar memperoleh pemahaman baik\" benar, maka pernyataan yang bertentangan dengannya adalah ....",
+   "options": {
+    "A": "Ada siswa rajin belajar yang tidak memperoleh pemahaman baik",
+    "B": "Semua siswa belajar dengan rajin",
+    "C": "Sebagian siswa memperoleh pemahaman baik",
+    "D": "Ada siswa yang tidak rajin belajar"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-45",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Ada empat kotak bernomor 1 sampai 4. Kotak 1 tidak boleh berada di posisi pertama. Kotak 2 harus berada sebelum kotak 3. Kotak 4 harus berada setelah kotak 3. Urutan yang memenuhi adalah ....",
+   "options": {
+    "A": "2–3–4–1",
+    "B": "1–2–3–4",
+    "C": "3–2–4–1",
+    "D": "4–2–3–1"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-46",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Dalam suatu perlombaan, jika seorang peserta lolos babak penyisihan, ia mengikuti semifinal. Jika mengikuti semifinal dan menang, ia mengikuti final. Nara mengikuti final. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "Nara pasti menang semifinal",
+    "B": "Nara pasti lolos penyisihan",
+    "C": "Nara pasti mengikuti semifinal",
+    "D": "Nara pasti menjadi juara"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-47",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Pernyataan berikut diketahui benar:\n● Sebagian A adalah B.\n● Semua B adalah C.\n● Tidak ada C yang merupakan D. Kesimpulan yang benar adalah ....",
+   "options": {
+    "A": "Sebagian A adalah C dan bukan D",
+    "B": "Semua A adalah C",
+    "C": "Sebagian D adalah B",
+    "D": "Semua C adalah A"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-48",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Enam buku berbeda disusun dalam satu rak. Buku matematika harus berada di sebelah kiri buku IPA. Buku bahasa harus berada di sebelah kanan buku IPA. Jika ketiganya harus berurutan, susunan yang benar adalah ....",
+   "options": {
+    "A": "Matematika–IPA–Bahasa",
+    "B": "IPA–Matematika–Bahasa",
+    "C": "Bahasa–IPA–Matematika",
+    "D": "Matematika–Bahasa–IPA"
+   },
+   "correctAnswer": "A",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-49",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Empat pernyataan berikut memiliki hubungan:\n● Jika A maka B.\n● Jika B maka C.\n● Jika C maka D.\n● D tidak benar. Kesimpulan yang pasti benar adalah ....",
+   "options": {
+    "A": "A benar",
+    "B": "B benar",
+    "C": "A tidak benar",
+    "D": "C benar"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "LOG-50",
+   "section": "Tes Penalaran Logis",
+   "phase": "Sangat Susah",
+   "question": "Dalam sebuah kelompok terdapat 40 siswa. Sebanyak 25 siswa menyukai matematika, 20 menyukai IPA, dan 8 tidak menyukai keduanya. Jumlah siswa yang menyukai kedua mata pelajaran adalah ....",
+   "options": {
+    "A": "10",
+    "B": "11",
+    "C": "13",
+    "D": "15"
+   },
+   "correctAnswer": "C",
+   "explanation": ""
+  },
+  {
+   "id": "SPA-01",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 2, 4, 6, 8, ....",
+   "options": {
+    "A": "9",
+    "B": "10",
+    "C": "11",
+    "D": "12"
+   },
+   "correctAnswer": "B",
+   "explanation": "Tambah 2."
+  },
+  {
+   "id": "SPA-02",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 5, 10, 15, 20, ....",
+   "options": {
+    "A": "22",
+    "B": "23",
+    "C": "25",
+    "D": "30"
+   },
+   "correctAnswer": "C",
+   "explanation": "Tambah 5."
+  },
+  {
+   "id": "SPA-03",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 1, 2, 3, 4, ....",
+   "options": {
+    "A": "5",
+    "B": "6",
+    "C": "7",
+    "D": "8"
+   },
+   "correctAnswer": "A",
+   "explanation": "Tambah 1."
+  },
+  {
+   "id": "SPA-04",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 10, 20, 30, 40, ....",
+   "options": {
+    "A": "45",
+    "B": "50",
+    "C": "55",
+    "D": "60"
+   },
+   "correctAnswer": "B",
+   "explanation": "Tambah 10."
+  },
+  {
+   "id": "SPA-05",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 3, 6, 9, 12, ....",
+   "options": {
+    "A": "13",
+    "B": "14",
+    "C": "15",
+    "D": "16"
+   },
+   "correctAnswer": "C",
+   "explanation": "Tambah 3."
+  },
+  {
+   "id": "SPA-06",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 100, 90, 80, 70, ....",
+   "options": {
+    "A": "50",
+    "B": "55",
+    "C": "60",
+    "D": "65"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kurang 10."
+  },
+  {
+   "id": "SPA-07",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 1, 3, 5, 7, ....",
+   "options": {
+    "A": "8",
+    "B": "9",
+    "C": "10",
+    "D": "11"
+   },
+   "correctAnswer": "B",
+   "explanation": "Bilangan ganjil, tambah 2."
+  },
+  {
+   "id": "SPA-08",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 2, 4, 8, 16, ....",
+   "options": {
+    "A": "20",
+    "B": "24",
+    "C": "30",
+    "D": "32"
+   },
+   "correctAnswer": "D",
+   "explanation": "Kali 2."
+  },
+  {
+   "id": "SPA-09",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 50, 45, 40, 35, ....",
+   "options": {
+    "A": "25",
+    "B": "30",
+    "C": "32",
+    "D": "33"
+   },
+   "correctAnswer": "B",
+   "explanation": "Kurang 5."
+  },
+  {
+   "id": "SPA-10",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Trivial",
+   "question": "Tentukan angka berikutnya: 1, 4, 9, 16, ....",
+   "options": {
+    "A": "20",
+    "B": "24",
+    "C": "25",
+    "D": "36"
+   },
+   "correctAnswer": "C",
+   "explanation": "Bilangan kuadrat: 5² = 25."
+  },
+  {
+   "id": "SPA-11",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 3, 6, 12, 24, ....",
+   "options": {
+    "A": "36",
+    "B": "42",
+    "C": "48",
+    "D": "54"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2."
+  },
+  {
+   "id": "SPA-12",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 2, 5, 8, 11, ....",
+   "options": {
+    "A": "12",
+    "B": "13",
+    "C": "14",
+    "D": "15"
+   },
+   "correctAnswer": "C",
+   "explanation": "Tambah 3."
+  },
+  {
+   "id": "SPA-13",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 81, 27, 9, 3, ....",
+   "options": {
+    "A": "0",
+    "B": "1",
+    "C": "2",
+    "D": "3"
+   },
+   "correctAnswer": "B",
+   "explanation": "Bagi 3."
+  },
+  {
+   "id": "SPA-14",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 1, 4, 7, 10, 13, ....",
+   "options": {
+    "A": "14",
+    "B": "15",
+    "C": "16",
+    "D": "17"
+   },
+   "correctAnswer": "C",
+   "explanation": "Tambah 3."
+  },
+  {
+   "id": "SPA-15",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 2, 6, 12, 20, 30, ....",
+   "options": {
+    "A": "36",
+    "B": "40",
+    "C": "42",
+    "D": "44"
+   },
+   "correctAnswer": "C",
+   "explanation": "Selisih 4, 6, 8, 10, lalu 12."
+  },
+  {
+   "id": "SPA-16",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 64, 32, 16, 8, ....",
+   "options": {
+    "A": "2",
+    "B": "4",
+    "C": "6",
+    "D": "7"
+   },
+   "correctAnswer": "B",
+   "explanation": "Bagi 2."
+  },
+  {
+   "id": "SPA-17",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 1, 1, 2, 3, 5, 8, ....",
+   "options": {
+    "A": "11",
+    "B": "12",
+    "C": "13",
+    "D": "15"
+   },
+   "correctAnswer": "C",
+   "explanation": "Jumlah dua suku sebelumnya."
+  },
+  {
+   "id": "SPA-18",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 4, 9, 14, 19, ....",
+   "options": {
+    "A": "22",
+    "B": "23",
+    "C": "24",
+    "D": "25"
+   },
+   "correctAnswer": "C",
+   "explanation": "Tambah 5."
+  },
+  {
+   "id": "SPA-19",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 2, 3, 5, 8, 12, 17, ....",
+   "options": {
+    "A": "21",
+    "B": "22",
+    "C": "23",
+    "D": "24"
+   },
+   "correctAnswer": "C",
+   "explanation": "Selisih 1, 2, 3, 4, 5, lalu 6."
+  },
+  {
+   "id": "SPA-20",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Mudah",
+   "question": "Tentukan angka berikutnya: 100, 95, 85, 70, 50, ....",
+   "options": {
+    "A": "20",
+    "B": "25",
+    "C": "30",
+    "D": "35"
+   },
+   "correctAnswer": "B",
+   "explanation": "Dikurangi 5, 10, 15, 20, lalu 25."
+  },
+  {
+   "id": "SPA-21",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 1, 4, 10, 19, 31, ....",
+   "options": {
+    "A": "40",
+    "B": "43",
+    "C": "46",
+    "D": "49"
+   },
+   "correctAnswer": "C",
+   "explanation": "Selisih 3, 6, 9, 12, lalu 15."
+  },
+  {
+   "id": "SPA-22",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 2, 6, 18, 54, ....",
+   "options": {
+    "A": "108",
+    "B": "124",
+    "C": "162",
+    "D": "216"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 3."
+  },
+  {
+   "id": "SPA-23",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 3, 7, 15, 31, 63, ....",
+   "options": {
+    "A": "95",
+    "B": "111",
+    "C": "127",
+    "D": "129"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2 lalu tambah 1."
+  },
+  {
+   "id": "SPA-24",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 1, 8, 27, 64, ....",
+   "options": {
+    "A": "100",
+    "B": "125",
+    "C": "144",
+    "D": "216"
+   },
+   "correctAnswer": "B",
+   "explanation": "Bilangan pangkat tiga: 5³ = 125."
+  },
+  {
+   "id": "SPA-25",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 2, 5, 11, 23, 47, ....",
+   "options": {
+    "A": "83",
+    "B": "89",
+    "C": "95",
+    "D": "97"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2 lalu tambah 1."
+  },
+  {
+   "id": "SPA-26",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 120, 60, 30, 15, ....",
+   "options": {
+    "A": "5",
+    "B": "7,5",
+    "C": "8",
+    "D": "10"
+   },
+   "correctAnswer": "B",
+   "explanation": "Bagi 2."
+  },
+  {
+   "id": "SPA-27",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 1, 2, 6, 24, 120, ....",
+   "options": {
+    "A": "480",
+    "B": "600",
+    "C": "720",
+    "D": "840"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2, 3, 4, 5, lalu 6."
+  },
+  {
+   "id": "SPA-28",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 4, 7, 13, 22, 34, ....",
+   "options": {
+    "A": "45",
+    "B": "47",
+    "C": "49",
+    "D": "52"
+   },
+   "correctAnswer": "C",
+   "explanation": "Selisih 3, 6, 9, 12, lalu 15."
+  },
+  {
+   "id": "SPA-29",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 2, 4, 12, 48, 240, ....",
+   "options": {
+    "A": "720",
+    "B": "960",
+    "C": "1.200",
+    "D": "1.440"
+   },
+   "correctAnswer": "D",
+   "explanation": "Kali 2, 3, 4, 5, lalu 6."
+  },
+  {
+   "id": "SPA-30",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Menengah",
+   "question": "Tentukan angka berikutnya: 50, 48, 44, 38, 30, ....",
+   "options": {
+    "A": "18",
+    "B": "20",
+    "C": "22",
+    "D": "24"
+   },
+   "correctAnswer": "B",
+   "explanation": "Dikurangi 2, 4, 6, 8, lalu 10."
+  },
+  {
+   "id": "SPA-31",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 1, 3, 8, 19, 42, ....",
+   "options": {
+    "A": "75",
+    "B": "85",
+    "C": "89",
+    "D": "91"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2 lalu tambah 1, 2, 3, 4, lalu 5."
+  },
+  {
+   "id": "SPA-32",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 2, 10, 30, 68, 130, ....",
+   "options": {
+    "A": "200",
+    "B": "210",
+    "C": "222",
+    "D": "250"
+   },
+   "correctAnswer": "C",
+   "explanation": "Pola n³ + n: 6³ + 6 = 222."
+  },
+  {
+   "id": "SPA-33",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 5, 6, 10, 19, 35, ....",
+   "options": {
+    "A": "55",
+    "B": "58",
+    "C": "60",
+    "D": "62"
+   },
+   "correctAnswer": "C",
+   "explanation": "Ditambah 1, 4, 9, 16, lalu 25."
+  },
+  {
+   "id": "SPA-34",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 1, 5, 14, 30, 55, ....",
+   "options": {
+    "A": "81",
+    "B": "85",
+    "C": "91",
+    "D": "95"
+   },
+   "correctAnswer": "C",
+   "explanation": "Ditambah 4, 9, 16, 25, lalu 36."
+  },
+  {
+   "id": "SPA-35",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 3, 4, 8, 17, 33, ....",
+   "options": {
+    "A": "52",
+    "B": "56",
+    "C": "58",
+    "D": "62"
+   },
+   "correctAnswer": "C",
+   "explanation": "Ditambah 1, 4, 9, 16, lalu 25."
+  },
+  {
+   "id": "SPA-36",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 2, 7, 17, 37, 77, ....",
+   "options": {
+    "A": "137",
+    "B": "147",
+    "C": "157",
+    "D": "167"
+   },
+   "correctAnswer": "C",
+   "explanation": "Selisih 5, 10, 20, 40, lalu 80."
+  },
+  {
+   "id": "SPA-37",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 100, 99, 95, 86, 70, ....",
+   "options": {
+    "A": "40",
+    "B": "42",
+    "C": "45",
+    "D": "50"
+   },
+   "correctAnswer": "C",
+   "explanation": "Dikurangi 1, 4, 9, 16, lalu 25."
+  },
+  {
+   "id": "SPA-38",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 1, 2, 5, 12, 27, ....",
+   "options": {
+    "A": "48",
+    "B": "52",
+    "C": "58",
+    "D": "60"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2 lalu tambah 0, 1, 2, 3, lalu 4."
+  },
+  {
+   "id": "SPA-39",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 6, 11, 21, 41, 81, ....",
+   "options": {
+    "A": "141",
+    "B": "151",
+    "C": "161",
+    "D": "171"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2 lalu kurang 1."
+  },
+  {
+   "id": "SPA-40",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Susah",
+   "question": "Tentukan angka berikutnya: 2, 9, 28, 65, 126, ....",
+   "options": {
+    "A": "200",
+    "B": "215",
+    "C": "217",
+    "D": "225"
+   },
+   "correctAnswer": "C",
+   "explanation": "Pola n³ + 1: 6³ + 1 = 217."
+  },
+  {
+   "id": "SPA-41",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 1, 2, 6, 15, 31, 56, ....",
+   "options": {
+    "A": "82",
+    "B": "92",
+    "C": "97",
+    "D": "102"
+   },
+   "correctAnswer": "B",
+   "explanation": "Ditambah 1, 4, 9, 16, 25, lalu 36."
+  },
+  {
+   "id": "SPA-42",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 2, 3, 7, 16, 32, 57, ....",
+   "options": {
+    "A": "83",
+    "B": "89",
+    "C": "93",
+    "D": "97"
+   },
+   "correctAnswer": "C",
+   "explanation": "Ditambah 1, 4, 9, 16, 25, lalu 36."
+  },
+  {
+   "id": "SPA-43",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 4, 9, 19, 39, 79, ....",
+   "options": {
+    "A": "149",
+    "B": "155",
+    "C": "159",
+    "D": "169"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2 lalu tambah 1."
+  },
+  {
+   "id": "SPA-44",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 1, 4, 13, 40, 121, ....",
+   "options": {
+    "A": "243",
+    "B": "300",
+    "C": "364",
+    "D": "400"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 3 lalu tambah 1."
+  },
+  {
+   "id": "SPA-45",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 2, 5, 14, 41, 122, ....",
+   "options": {
+    "A": "243",
+    "B": "300",
+    "C": "365",
+    "D": "366"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 3 lalu kurang 1."
+  },
+  {
+   "id": "SPA-46",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 1, 3, 7, 15, 31, 63, ....",
+   "options": {
+    "A": "95",
+    "B": "111",
+    "C": "127",
+    "D": "129"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 2 lalu tambah 1."
+  },
+  {
+   "id": "SPA-47",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 10, 13, 19, 28, 40, 55, ....",
+   "options": {
+    "A": "70",
+    "B": "73",
+    "C": "75",
+    "D": "78"
+   },
+   "correctAnswer": "B",
+   "explanation": "Selisih 3, 6, 9, 12, 15, lalu 18."
+  },
+  {
+   "id": "SPA-48",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 2, 4, 10, 28, 82, ....",
+   "options": {
+    "A": "164",
+    "B": "226",
+    "C": "244",
+    "D": "248"
+   },
+   "correctAnswer": "C",
+   "explanation": "Kali 3 lalu kurang 2."
+  },
+  {
+   "id": "SPA-49",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 1, 2, 4, 7, 12, 20, 33, ....",
+   "options": {
+    "A": "46",
+    "B": "50",
+    "C": "54",
+    "D": "56"
+   },
+   "correctAnswer": "C",
+   "explanation": "Jumlah dua suku sebelumnya ditambah 1."
+  },
+  {
+   "id": "SPA-50",
+   "section": "Tes Penalaran Spasial dan Pola",
+   "phase": "Sangat Susah",
+   "question": "Tentukan angka berikutnya: 3, 8, 18, 38, 78, ....",
+   "options": {
+    "A": "148",
+    "B": "158",
+    "C": "168",
+    "D": "178"
+   },
+   "correctAnswer": "B",
+   "explanation": "Kali 2 lalu tambah 2."
+  }
+ ]
+}
