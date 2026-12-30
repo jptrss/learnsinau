@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>Latihan Tes IQ Sekarang!</title>
+<title>Latihan Tes IQ</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--paper:#FAF9F6;--desk:#ECE8DE;--ink:#23252B;--pencil:#8A8880;--blue:#24478F;--red:#B3261E;--green:#23703F;--mark:#FFF0A3}
@@ -47,12 +47,12 @@ dialog{border:2px solid var(--ink);background:var(--paper);max-width:360px}
 </head>
 <body>
 <header>
-  <h1>Latihan Tes IQ Sekarang!</h1>
+  <h1>Latihan Tes IQ</h1>
   <div class="row" id="userbar" hidden><span id="who"></span><button id="logout">Keluar</button></div>
 </header>
 <main>
   <section id="login" class="sheet" hidden>
-    <h2>Kartu Peserta Ujian</h2>
+    <h2>Masuk Dulu</h2>
     <p id="modeNote"></p>
     <form id="loginForm">
       <input id="name" placeholder="Nama peserta" aria-label="Nama peserta">
@@ -95,7 +95,8 @@ const firebaseConfig = {
 };
 /* ======================================================================= */
 
-const SECTIONS = ['Bagian I - A','Bagian I - B','Bagian I - C','Bagian I - D','Bagian II','Bagian III','Bagian IV'];
+const SECTIONS = ['Analogi Kata','Sinonim','Antonim','Klasifikasi Kata'].map(s => 'Tes Kemampuan Verbal - ' + s).concat('Tes Kemampuan Numerik','Tes Penalaran Logis','Tes Penalaran Spasial dan Pola');
+const HEADS = ['Verbal: Analogi','Verbal: Sinonim','Verbal: Antonim','Verbal: Klasifikasi','Numerik','Penalaran Logis','Spasial dan Pola'];
 const PHASES = ['Trivial','Mudah','Menengah','Susah','Sangat Susah'];
 const USE_FB = !Object.values(firebaseConfig).some(v => v.includes('GANTI'));
 const $ = id => document.getElementById(id);
@@ -138,7 +139,7 @@ function loadBank(data) {
     if (q.id == null || ids.has(q.id)) bad('id kosong atau ganda.');
     if (!SECTIONS.includes(q.section)) bad('nama section tidak dikenal.');
     if (!PHASES.includes(q.phase)) bad('nama phase tidak dikenal.');
-    if (!q.question || !q.explanation) bad('question atau explanation kosong.');
+    if (!q.question) bad('question kosong.');
     if (opts.length < 4 || opts.length > 5 || opts.some(([k], j) => k !== 'ABCDE'[j])) bad('options harus A–D atau A–E.');
     if (!opts.some(([k]) => k === ans)) bad('correctAnswer tidak ada di options.');
     ids.add(q.id);
@@ -171,7 +172,7 @@ function renderDash() {
   const avg = vals.length ? Math.round(vals.reduce((a, v) => a + v.score, 0) / vals.length) : '–';
   $('stats').textContent = `${vals.length} / 35 Target Terisi. Rata-rata: ${avg}`;
   $('bar').value = vals.length;
-  $('matrix').innerHTML = '<tr><th>Fase</th>' + SECTIONS.map(s => `<th>${s.replace('Bagian','Bag.').replace(' - ','-')}</th>`).join('') + '</tr>' +
+  $('matrix').innerHTML = '<tr><th>Fase</th>' + HEADS.map(s => `<th>${s}</th>`).join('') + '</tr>' +
     PHASES.map(p => `<tr><th><button data-p="${p}" ${SECTIONS.every(s => cell(p, s).length) ? '' : 'disabled'}>${p}</button></th>` +
       SECTIONS.map(s => {
         const v = scores[key(p, s)];
@@ -191,13 +192,13 @@ $('matrix').onclick = e => {
 /* ============ UJIAN ============ */
 function question(q, n) {
   const a = exam.ans[q.id];
-  return `<div class="mono">Soal ${n + 1} dari ${exam.qs.length} (${esc(q.section)})</div><div class="q">${esc(q.question)}</div>` +
+  return `<div class="mono">Soal ${n + 1} dari ${exam.qs.length} (${esc(q.section)})${exam.done && !a ? ' Tidak dijawab.' : ''}</div><div class="q">${esc(q.question)}</div>` +
     q.opts.map(([k, t]) => {
       const cls = exam.done ? (k === q.ans ? 'right' : k === a ? 'wrong' : '') : k === a ? 'sel' : '';
       const note = !exam.done ? '' : k === q.ans ? (k === a ? ' (Jawaban Anda, benar)' : ' (Kunci jawaban)') : k === a ? ' (Jawaban Anda, salah)' : '';
       return `<button class="opt ${cls}" data-a="${k}" aria-pressed="${k === a}" ${exam.done ? 'disabled' : ''}><span class="bub">${k}</span><span>${esc(t)}<b>${note}</b></span></button>`;
     }).join('') +
-    (exam.done ? `<div class="explain"><b>Pembahasan</b>${a ? '' : ' (tidak dijawab)'}\n${esc(q.explanation)}</div>` : '');
+    (exam.done && q.explanation ? `<div class="explain"><b>Pembahasan</b>\n${esc(q.explanation)}</div>` : '');
 }
 function renderExam() {
   const { qs, i, done, ans, title } = exam;
