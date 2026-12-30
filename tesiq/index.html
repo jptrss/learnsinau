@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Lembar Ujian Interaktif</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@500;700&family=Lora:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF9F6;--desk:#ECE8DE;--ink:#23252B;--pencil:#8A8880;--blue:#24478F;--red:#B3261E;--green:#23703F;--mark:#FFF0A3}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--desk) radial-gradient(#cfc9bb 1px,transparent 1px) 0 0/18px 18px;color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+header,main{max-width:960px;margin:auto;padding:16px}
+header{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1,h2{font-family:Lora,serif;margin:0 0 8px}h1{font-size:1.3rem}
+.sheet{background:var(--paper);border:1.5px solid var(--ink);padding:24px;margin-bottom:24px;box-shadow:4px 4px 0 var(--paper),5px 5px 0 var(--pencil),9px 9px 0 var(--paper),10px 10px 0 var(--pencil)}
+button,input,.file{font:inherit;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:9px 14px;border-radius:3px}
+button,.file{cursor:pointer;font-weight:600;display:inline-block}button:hover:not(:disabled){background:var(--mark)}
+button:disabled{opacity:.4;cursor:default}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.primary{background:var(--ink);color:#fff}.primary:hover:not(:disabled){background:var(--blue)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#login{max-width:420px;margin:24px auto;border-top:14px solid var(--blue)}#login input{width:100%;margin-bottom:10px}
+.mono{font-family:'JetBrains Mono',monospace}
+progress{width:100%;height:14px;accent-color:var(--blue)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:680px}
+th,td{border:1px solid var(--pencil);padding:5px;text-align:center}
+th:first-child{position:sticky;left:0;background:var(--paper);z-index:1}th button{width:100%}
+td button{width:100%;height:62px;padding:2px;border:0;background:transparent}
+.empty{color:var(--pencil);font-weight:400;font-size:11px}
+.stamp{display:inline-block;font:700 20px 'JetBrains Mono',monospace;border:3px double;border-radius:50%;width:50px;height:50px;line-height:44px;transform:rotate(-9deg)}
+.hi{color:var(--green)}.mid{color:var(--blue)}.lo{color:var(--red)}
+.q{font:1.1rem/1.75 Lora,serif;white-space:pre-wrap;margin:8px 0 16px}
+.opt{display:flex;gap:12px;width:100%;text-align:left;margin:8px 0;font-weight:400;border-color:var(--pencil);align-items:center;transition:background .2s}
+.bub{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font:700 13px 'JetBrains Mono',monospace}
+.sel{background:linear-gradient(transparent 12%,var(--mark) 12% 88%,transparent 88%);border-color:var(--ink)}
+.sel .bub{background:repeating-linear-gradient(45deg,#333 0 3px,#555 3px 4px);color:#fff}
+.opt:disabled{opacity:1}.right{background:#dcefe1;border:2px solid var(--green)}.wrong{background:#f8dedb;border:2px solid var(--red)}
+.explain{border:1.5px dashed var(--blue);padding:12px;margin-top:12px;font-family:Lora,serif;white-space:pre-wrap}
+.nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin:16px 0}
+.nav button{padding:8px 0;border-radius:20px;font-family:'JetBrains Mono',monospace}
+.nav .done{background:#45464b;color:#fff}.nav .now{outline:3px solid var(--blue)}
+dialog{border:2px solid var(--ink);background:var(--paper);max-width:360px}
+#toast{position:fixed;bottom:16px;left:16px;right:16px;margin:auto;max-width:520px;background:var(--ink);color:#fff;padding:12px;z-index:5}
+@media(max-width:560px){.sheet{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Lembar Ujian Interaktif</h1>
+  <div class="row" id="userbar" hidden><span id="who"></span><button id="logout">Keluar</button></div>
+</header>
+<main>
+  <section id="login" class="sheet" hidden>
+    <h2>Kartu Peserta Ujian</h2>
+    <p id="modeNote"></p>
+    <form id="loginForm">
+      <input id="name" placeholder="Nama peserta" aria-label="Nama peserta">
+      <input id="email" type="email" placeholder="Email" aria-label="Email">
+      <input id="pass" type="password" placeholder="Kata sandi (min. 6 karakter)" aria-label="Kata sandi">
+      <div class="row">
+        <button class="primary" id="signin">Masuk</button>
+        <button type="button" id="signup">Daftar akun</button>
+        <button type="button" id="google">Masuk dengan Google</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="dash" hidden>
+    <section class="sheet" id="loader">
+      <div id="bankStatus" role="status">Memuat bank soal…</div>
+      <label class="file">Unggah berkas soal (.json)<input type="file" id="file" accept=".json,application/json" hidden></label>
+    </section>
+    <section class="sheet">
+      <h2>Rekap Nilai</h2>
+      <div id="stats" class="mono"></div>
+      <progress id="bar" max="35" value="0" aria-label="Target terisi"></progress>
+      <p>Pilih kotak untuk mengerjakan satu bagian, atau nama fase untuk mengerjakan seluruh fase. Nilai yang tersimpan adalah nilai percobaan terakhir.</p>
+      <div class="scroll"><table id="matrix"></table></div>
+    </section>
+  </div>
+
+  <section id="exam" class="sheet" hidden></section>
+</main>
+<dialog id="dlg"><p id="dlgText"></p><div class="row"><button id="yes" class="primary">Ya, lanjutkan</button><button id="no">Batal</button></div></dialog>
+<div id="toast" role="alert" hidden></div>
+
+<script type="module">
+/* ============ KONFIGURASI FIREBASE: GANTI DENGAN MILIK ANDA ============ */
+const firebaseConfig = {
+  apiKey: "GANTI_API_KEY",
+  authDomain: "GANTI_PROJECT.firebaseapp.com",
+  projectId: "GANTI_PROJECT_ID",
+  appId: "GANTI_APP_ID"
+};
+/* ======================================================================= */
+
+const SECTIONS = ['Bagian I - A','Bagian I - B','Bagian I - C','Bagian I - D','Bagian II','Bagian III','Bagian IV'];
+const PHASES = ['Trivial','Mudah','Menengah','Susah','Sangat Susah'];
+const USE_FB = !Object.values(firebaseConfig).some(v => v.includes('GANTI'));
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const key = (p, s) => PHASES.indexOf(p) + '_' + SECTIONS.indexOf(s);
+let bank = [], scores = {}, user = null, exam = null, fb = null;
+
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+let timer;
+function toast(msg) {
+  $('toast').textContent = msg; $('toast').hidden = false;
+  clearTimeout(timer); timer = setTimeout(() => $('toast').hidden = true, 6000);
+}
+function ask(text, action) {
+  $('dlgText').textContent = text;
+  $('yes').onclick = () => { $('dlg').close(); action(); };
+  $('dlg').showModal();
+}
+$('no').onclick = () => $('dlg').close();
+function show(view) {
+  for (const v of ['login','dash','exam']) $(v).hidden = v !== view;
+  $('userbar').hidden = !user;
+  scrollTo(0, 0);
+}
+
+/* ============ PEMUAT SOAL (JSON) ============ */
+function loadBank(data) {
+  const list = Array.isArray(data) ? data : data?.questions;
+  if (!Array.isArray(list)) throw Error('Harus berupa array atau { "questions": [...] }.');
+  const ids = new Set();
+  const clean = list.map((q, i) => {
+    const opts = Array.isArray(q.options)
+      ? q.options.map((t, j) => ['ABCDE'[j], t])
+      : Object.entries(q.options || {}).sort();
+    const ans = String(q.correctAnswer || '').trim().toUpperCase();
+    const bad = m => { throw Error(`Soal ke-${i + 1} (${q.id ?? 'tanpa id'}): ${m}`); };
+    if (q.id == null || ids.has(q.id)) bad('id kosong atau ganda.');
+    if (!SECTIONS.includes(q.section)) bad('nama section tidak dikenal.');
+    if (!PHASES.includes(q.phase)) bad('nama phase tidak dikenal.');
+    if (!q.question || !q.explanation) bad('question atau explanation kosong.');
+    if (opts.length < 4 || opts.length > 5 || opts.some(([k], j) => k !== 'ABCDE'[j])) bad('options harus A–D atau A–E.');
+    if (!opts.some(([k]) => k === ans)) bad('correctAnswer tidak ada di options.');
+    ids.add(q.id);
+    return { ...q, opts, ans };
+  });
+  bank = clean;
+  let full = 0;
+  PHASES.forEach(p => SECTIONS.forEach(s => { if (cell(p, s).length === 10) full++; }));
+  $('bankStatus').textContent = `${bank.length} soal dimuat. ${full} dari 35 kotak berisi tepat 10 soal.` +
+    (full < 35 ? ' Periksa berkas Anda jika seharusnya lengkap.' : '');
+  renderDash();
+}
+const cell = (p, s) => bank.filter(q => q.phase === p && q.section === s);
+
+fetch('./questions.json', { cache: 'no-store' })
+  .then(r => { if (!r.ok) throw Error('berkas tidak ditemukan'); return r.json(); })
+  .then(d => { if (!bank.length) loadBank(d); })
+  .catch(e => { if (!bank.length) $('bankStatus').textContent = `questions.json gagal dimuat (${e.message}). Unggah berkasnya secara manual.`; });
+$('file').onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  try { loadBank(JSON.parse(await f.text())); toast('Bank soal berhasil dimuat.'); }
+  catch (err) { toast('Berkas ditolak: ' + err.message); }
+  e.target.value = '';
+};
+
+/* ============ DASBOR ============ */
+function renderDash() {
+  const vals = Object.values(scores);
+  const avg = vals.length ? Math.round(vals.reduce((a, v) => a + v.score, 0) / vals.length) : '–';
+  $('stats').textContent = `${vals.length} / 35 Target Terisi. Rata-rata: ${avg}`;
+  $('bar').value = vals.length;
+  $('matrix').innerHTML = '<tr><th>Fase</th>' + SECTIONS.map(s => `<th>${s.replace('Bagian','Bag.').replace(' - ','-')}</th>`).join('') + '</tr>' +
+    PHASES.map(p => `<tr><th><button data-p="${p}" ${SECTIONS.every(s => cell(p, s).length) ? '' : 'disabled'}>${p}</button></th>` +
+      SECTIONS.map(s => {
+        const v = scores[key(p, s)];
+        const mark = v ? `<span class="stamp ${v.score >= 80 ? 'hi' : v.score >= 60 ? 'mid' : 'lo'}">${v.score}</span>` : '<span class="empty">Belum Diisi</span>';
+        return `<td><button data-p="${p}" data-s="${s}" aria-label="${p}, ${s}" ${cell(p, s).length ? '' : 'disabled'}>${mark}</button></td>`;
+      }).join('') + '</tr>').join('');
+}
+$('matrix').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  const { p, s } = b.dataset;
+  const qs = (s ? [s] : SECTIONS).flatMap(x => cell(p, x).slice(0, 10));
+  exam = { title: `Fase ${p}${s ? ', ' + s : ''}`, qs, ans: {}, i: 0, done: false };
+  show('exam'); renderExam();
+};
+
+/* ============ UJIAN ============ */
+function question(q, n) {
+  const a = exam.ans[q.id];
+  return `<div class="mono">Soal ${n + 1} dari ${exam.qs.length} (${esc(q.section)})</div><div class="q">${esc(q.question)}</div>` +
+    q.opts.map(([k, t]) => {
+      const cls = exam.done ? (k === q.ans ? 'right' : k === a ? 'wrong' : '') : k === a ? 'sel' : '';
+      const note = !exam.done ? '' : k === q.ans ? (k === a ? ' (Jawaban Anda, benar)' : ' (Kunci jawaban)') : k === a ? ' (Jawaban Anda, salah)' : '';
+      return `<button class="opt ${cls}" data-a="${k}" aria-pressed="${k === a}" ${exam.done ? 'disabled' : ''}><span class="bub">${k}</span><span>${esc(t)}<b>${note}</b></span></button>`;
+    }).join('') +
+    (exam.done ? `<div class="explain"><b>Pembahasan</b>${a ? '' : ' (tidak dijawab)'}\n${esc(q.explanation)}</div>` : '');
+}
+function renderExam() {
+  const { qs, i, done, ans, title } = exam;
+  let html = `<div class="row"><button id="back">Kembali ke Dasbor</button></div><h2 style="margin-top:16px">${esc(title)}</h2>`;
+  if (done) {
+    html += `<p>Nilai: <b class="mono">${exam.score}</b> (${exam.correct} benar dari ${qs.length} soal)</p>` +
+      qs.map((q, n) => `<hr>${question(q, n)}`).join('');
+  } else {
+    html += question(qs[i], i) +
+      `<div class="row"><button id="prev" ${i ? '' : 'disabled'}>Sebelumnya</button><button id="next" ${i < qs.length - 1 ? '' : 'disabled'}>Berikutnya</button></div>` +
+      '<div class="nav">' + qs.map((q, n) => `<button data-n="${n}" class="${ans[q.id] ? 'done' : ''} ${n === i ? 'now' : ''}">${n + 1}</button>`).join('') + '</div>' +
+      '<button class="primary" id="submit">Selesai &amp; Kumpulkan</button>';
+  }
+  $('exam').innerHTML = html;
+}
+$('exam').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b || !exam) return;
+  const leave = () => { exam = null; renderDash(); show('dash'); };
+  if (b.id === 'back') {
+    return exam.done || !Object.keys(exam.ans).length ? leave() : ask('Jawaban belum dikumpulkan dan akan hilang. Tetap keluar?', leave);
+  }
+  if (b.id === 'submit') {
+    const empty = exam.qs.filter(q => !exam.ans[q.id]).length;
+    return ask(empty ? `Masih ada ${empty} soal kosong. Kumpulkan sekarang?` : 'Kumpulkan jawaban sekarang?', submit);
+  }
+  if (b.dataset.a) exam.ans[exam.qs[exam.i].id] = b.dataset.a;
+  if (b.dataset.n) exam.i = +b.dataset.n;
+  if (b.id === 'prev') exam.i--;
+  if (b.id === 'next') exam.i++;
+  renderExam();
+};
+function submit() {
+  const groups = {};
+  exam.correct = 0;
+  for (const q of exam.qs) {
+    const g = groups[key(q.phase, q.section)] ||= { ok: 0, n: 0 };
+    const ok = exam.ans[q.id] === q.ans;
+    g.n++; g.ok += ok; exam.correct += ok;
+  }
+  exam.score = Math.round(exam.correct / exam.qs.length * 100);
+  exam.done = true;
+  const fresh = {};
+  for (const [k, g] of Object.entries(groups)) fresh[k] = { score: Math.round(g.ok / g.n * 100), at: Date.now() };
+  Object.assign(scores, fresh);
+  save(fresh);
+  renderExam(); scrollTo(0, 0);
+}
+addEventListener('beforeunload', e => { if (exam && !exam.done) e.preventDefault(); });
+
+/* ============ PENYIMPANAN & LOGIN ============ */
+const cacheKey = () => 'ljk:scores:' + user.uid;
+async function save(fresh) {
+  store.set(cacheKey(), scores);
+  if (!fb) return;
+  try {
+    await Promise.all(Object.entries(fresh).map(([k, v]) =>
+      fb.fs.setDoc(fb.fs.doc(fb.db, 'users', user.uid, 'scores', k), v)));
+  } catch { toast('Nilai tersimpan di perangkat ini, tetapi belum tersinkron ke server.'); }
+}
+async function enter(u) {
+  user = u; exam = null;
+  if (!u) { scores = {}; return show('login'); }
+  $('who').textContent = u.label;
+  scores = store.get(cacheKey()) || {};
+  renderDash(); show('dash');
+  if (!fb) return;
+  try {
+    const snap = await fb.fs.getDocs(fb.fs.collection(fb.db, 'users', u.uid, 'scores'));
+    if (user !== u) return;
+    const remote = {};
+    snap.forEach(d => remote[d.id] = d.data());
+    const newer = {};
+    for (const [k, v] of Object.entries(scores)) if (!remote[k] || v.at > remote[k].at) newer[k] = v;
+    scores = { ...remote, ...scores };
+    for (const [k, v] of Object.entries(remote)) if (!(scores[k].at > v.at)) scores[k] = v;
+    renderDash(); save(newer);
+  } catch { toast('Gagal mengambil nilai dari server. Menampilkan data di perangkat ini.'); }
+}
+$('logout').onclick = () => {
+  const out = () => {
+    if (fb) return fb.auth.signOut(fb.a);
+    store.set('ljk:user', null); enter(null);
+  };
+  exam && !exam.done ? ask('Ujian belum dikumpulkan. Tetap keluar?', out) : out();
+};
+
+async function init() {
+  if (!USE_FB) {
+    $('modeNote').textContent = 'Mode lokal: nilai hanya disimpan di peramban ini. Masukkan nama Anda.';
+    for (const id of ['email','pass','signup','google']) $(id).hidden = true;
+    $('loginForm').onsubmit = e => {
+      e.preventDefault();
+      const n = $('name').value.trim();
+      if (!n) return toast('Isi nama peserta.');
+      const u = { uid: 'local-' + n.toLowerCase(), label: n };
+      store.set('ljk:user', u); enter(u);
+    };
+    return enter(store.get('ljk:user'));
+  }
+  $('name').hidden = true;
+  $('modeNote').textContent = 'Masuk agar nilai tersinkron di semua perangkat.';
+  $('loginForm').onsubmit = e => e.preventDefault();
+  show('login');
+  try {
+    const base = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+    const [app, auth, fs] = await Promise.all(['app','auth','firestore'].map(m => import(base + m + '.js')));
+    const inst = app.initializeApp(firebaseConfig);
+    fb = { auth, fs, a: auth.getAuth(inst), db: fs.getFirestore(inst) };
+  } catch { return toast('Firebase gagal dimuat. Periksa koneksi dan konfigurasi, lalu muat ulang.'); }
+  const run = p => p.catch(e => toast('Gagal masuk: ' + e.code));
+  const withPass = fn => {
+    const m = $('email').value.trim(), p = $('pass').value;
+    if (!m || p.length < 6) return toast('Isi email dan kata sandi (min. 6 karakter).');
+    run(fn(fb.a, m, p));
+  };
+  $('loginForm').onsubmit = e => { e.preventDefault(); withPass(fb.auth.signInWithEmailAndPassword); };
+  $('signup').onclick = () => withPass(fb.auth.createUserWithEmailAndPassword);
+  $('google').onclick = () => run(fb.auth.signInWithPopup(fb.a, new fb.auth.GoogleAuthProvider()));
+  fb.auth.onAuthStateChanged(fb.a, u => enter(u && { uid: u.uid, label: u.displayName || u.email }));
+}
+init();
+</script>
+</body>
+</html>
