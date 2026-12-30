@@ -52,7 +52,7 @@ dialog{border:2px solid var(--ink);background:var(--paper);max-width:360px}
 </header>
 <main>
   <section id="login" class="sheet" hidden>
-    <h2>Masuk Dulu</h2>
+    <h2>Ayo, masuk dulu</h2>
     <p id="modeNote"></p>
     <form id="loginForm">
       <input id="name" placeholder="Nama peserta" aria-label="Nama peserta">
@@ -154,7 +154,9 @@ function loadBank(data) {
 }
 const cell = (p, s) => bank.filter(q => q.phase === p && q.section === s);
 
-fetch('./questions.json', { cache: 'no-store' })
+// Alamat folder halaman ini, juga bila URL tanpa garis miring di akhir (mis. /tesiq di Vercel)
+const folder = location.pathname.replace(/\/(index|[^\/]*\.html)?$/, '');
+fetch(folder + '/questions.json', { cache: 'no-store' })
   .then(r => { if (!r.ok) throw Error('berkas tidak ditemukan'); return r.json(); })
   .then(d => { if (!bank.length) loadBank(d); })
   .catch(e => { if (!bank.length) $('bankStatus').textContent = `questions.json gagal dimuat (${e.message}). Unggah berkasnya secara manual.`; });
