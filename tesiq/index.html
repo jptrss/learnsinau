@@ -43,16 +43,20 @@ dialog{border:2px solid var(--ink);background:var(--paper);max-width:360px}
 #toast{position:fixed;bottom:16px;left:16px;right:16px;margin:auto;max-width:520px;background:var(--ink);color:#fff;padding:12px;z-index:5}
 @media(max-width:560px){.sheet{padding:16px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+header{position:sticky;top:0;background:var(--desk);z-index:3}
+#kamus{position:fixed;top:0;bottom:0;right:0;width:min(440px,100%);z-index:4;background:var(--paper);border-left:2px solid var(--ink);display:flex;flex-direction:column;padding:8px;gap:8px}
+#kamus.big{width:100%}#kamus iframe{flex:1;width:100%;border:1px solid var(--pencil);background:#fff}
+#lock{text-align:center;padding:24px}#lock::backdrop{background:#23252b}#lock input{width:100%;margin-bottom:10px}
 </style>
 </head>
 <body>
 <header>
   <h1>Latihan Tes IQ</h1>
-  <div class="row" id="userbar" hidden><span id="who"></span><button id="logout">Keluar</button></div>
+  <div class="row" id="userbar" hidden><span id="who"></span><button id="kamusBtn">Lihat Kamus</button><button id="focusBtn" aria-pressed="false">Mode Fokus</button><button id="logout">Keluar</button></div>
 </header>
 <main>
   <section id="login" class="sheet" hidden>
-    <h2>Ayo, masuk dulu</h2>
+    <h2>Ayo Masuk Dulu!</h2>
     <p id="modeNote"></p>
     <form id="loginForm">
       <input id="name" placeholder="Nama peserta" aria-label="Nama peserta">
@@ -83,6 +87,14 @@ dialog{border:2px solid var(--ink);background:var(--paper);max-width:360px}
   <section id="exam" class="sheet" hidden></section>
 </main>
 <dialog id="dlg"><p id="dlgText"></p><div class="row"><button id="yes" class="primary">Ya, lanjutkan</button><button id="no">Batal</button></div></dialog>
+<aside id="kamus" aria-label="Kamus KBBI" hidden>
+  <div class="row"><b>Kamus KBBI</b><button id="kBig">Perbesar</button><button id="kClose">Tutup</button><a id="kTab" href="https://kbbi.web.id" target="_blank" rel="noopener">Buka di tab baru</a></div>
+  <iframe id="kFrame" title="kbbi.web.id" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+</aside>
+<dialog id="lock"><h2 id="lockTitle"></h2><p id="lockMsg" role="alert"></p>
+  <form id="lockForm"><input id="lockPass" type="password" inputmode="numeric" autocomplete="off" aria-label="Kata sandi pengawas" placeholder="Kata sandi pengawas">
+  <div class="row" style="justify-content:center"><button class="primary">Buka</button><button type="button" id="lockCancel">Batal</button></div></form>
+</dialog>
 <div id="toast" role="alert" hidden></div>
 
 <script type="module">
@@ -94,6 +106,7 @@ const firebaseConfig = {
   appId: "1:683638642858:web:02731f94ebcc73741c18d3"
 };
 /* ======================================================================= */
+const FOCUS_PASSWORD = '1010';
 
 const SECTIONS = ['Analogi Kata','Sinonim','Antonim','Klasifikasi Kata'].map(s => 'Tes Kemampuan Verbal - ' + s).concat('Tes Kemampuan Numerik','Tes Penalaran Logis','Tes Penalaran Spasial dan Pola');
 const HEADS = ['Verbal: Analogi','Verbal: Sinonim','Verbal: Antonim','Verbal: Klasifikasi','Numerik','Penalaran Logis','Spasial dan Pola'];
@@ -282,10 +295,12 @@ async function enter(u) {
 }
 $('logout').onclick = () => {
   const out = () => {
+    $('kamus').hidden = true;
     if (fb) return fb.auth.signOut(fb.a);
     store.set('ljk:user', null); enter(null);
   };
-  exam && !exam.done ? ask('Ujian belum dikumpulkan. Tetap keluar?', out) : out();
+  const go = () => exam && !exam.done ? ask('Ujian belum dikumpulkan. Tetap keluar?', out) : out();
+  focus.on ? askPass('Masukkan kata sandi untuk keluar akun', () => { setFocus(false); go(); }) : go();
 };
 
 async function init() {
@@ -322,7 +337,65 @@ async function init() {
   $('google').onclick = () => run(fb.auth.signInWithPopup(fb.a, new fb.auth.GoogleAuthProvider()));
   fb.auth.onAuthStateChanged(fb.a, u => enter(u && { uid: u.uid, label: u.displayName || u.email }));
 }
+/* ============ MODE FOKUS ============ */
+const focus = { on: false, locked: false, grace: 0 };
+let onPass = null;
+const canFull = !!document.documentElement.requestFullscreen;
+const goFull = () => {
+  focus.grace = Date.now() + 1200;
+  if (canFull && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+};
+function setFocus(on) {
+  focus.on = on; focus.locked = false;
+  store.set('ljk:focus', { on });
+  $('focusBtn').textContent = on ? 'Matikan Mode Fokus' : 'Mode Fokus';
+  $('focusBtn').setAttribute('aria-pressed', on);
+  $('loader').hidden = $('kTab').hidden = on;
+  if (on) goFull();
+  else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+}
+function openPass(title, cancel) {
+  $('lockTitle').textContent = title; $('lockMsg').textContent = ''; $('lockPass').value = '';
+  $('lockCancel').hidden = !cancel;
+  if (!$('lock').open) $('lock').showModal();
+}
+function askPass(title, action) { onPass = action; openPass(title, true); }
+function lockScreen() {
+  if (!focus.on || focus.locked || Date.now() < focus.grace) return;
+  focus.locked = true; onPass = null;
+  openPass('Layar Terblokir', false);
+  $('lockMsg').textContent = 'Anda keluar dari layar ujian. Hubungi pengawas.';
+}
+$('lockForm').onsubmit = e => {
+  e.preventDefault();
+  if ($('lockPass').value !== FOCUS_PASSWORD) { $('lockMsg').textContent = 'Kata sandi salah.'; $('lockPass').value = ''; return; }
+  const action = onPass; onPass = null;
+  const wasLocked = focus.locked; focus.locked = false;
+  $('lock').close();
+  if (wasLocked) goFull();
+  action?.();
+};
+$('lockCancel').onclick = () => $('lock').close();
+$('lock').oncancel = e => { if (focus.locked) e.preventDefault(); };
+$('lock').onclose = () => { if (focus.locked && !$('lock').open) $('lock').showModal(); };
+$('focusBtn').onclick = () => focus.on
+  ? askPass('Masukkan kata sandi untuk mematikan Mode Fokus', () => setFocus(false))
+  : ask('Aktifkan Mode Fokus? Keluar dari layar penuh, ganti tab, atau ganti aplikasi akan memblokir layar.', () => setFocus(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { focus.grace = 0; lockScreen(); } });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { focus.grace = 0; lockScreen(); } });
+setInterval(() => { if (!document.hasFocus()) lockScreen(); }, 500);
+addEventListener('beforeunload', e => { if (focus.on) e.preventDefault(); });
+
+/* ============ KAMUS ============ */
+$('kamusBtn').onclick = () => {
+  if (!$('kFrame').src) $('kFrame').src = 'https://kbbi.web.id';
+  $('kamus').hidden = !$('kamus').hidden;
+};
+$('kClose').onclick = () => $('kamus').hidden = true;
+$('kBig').onclick = () => $('kBig').textContent = $('kamus').classList.toggle('big') ? 'Perkecil' : 'Perbesar';
+
 init();
+if (store.get('ljk:focus')?.on) { setFocus(true); focus.grace = 0; lockScreen(); }
 </script>
 </body>
 </html>
