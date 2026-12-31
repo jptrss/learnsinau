@@ -46,13 +46,13 @@ dialog{border:2px solid var(--ink);background:var(--paper);max-width:360px}
 header{position:sticky;top:0;background:var(--desk);z-index:3}
 #kamus{position:fixed;top:0;bottom:0;right:0;width:min(440px,100%);z-index:4;background:var(--paper);border-left:2px solid var(--ink);display:flex;flex-direction:column;padding:8px;gap:8px}
 #kamus.big{width:100%}#kamus iframe{flex:1;width:100%;border:1px solid var(--pencil);background:#fff}
-#lock{text-align:center;padding:24px}#lock::backdrop{background:#23252b}#lock input{width:100%;margin-bottom:10px}
+#lock{text-align:center;padding:24px}#lock::backdrop{background:#23252b}
 </style>
 </head>
 <body>
 <header>
   <h1>Latihan Tes IQ</h1>
-  <div class="row" id="userbar" hidden><span id="who"></span><button id="kamusBtn">Lihat Kamus</button><button id="focusBtn" aria-pressed="false">Mode Fokus</button><button id="logout">Keluar</button></div>
+  <div class="row" id="userbar" hidden><span id="who"></span><button id="kamusBtn">Lihat Kamus</button><button id="focusBtn" aria-pressed="false">Mode Fokus</button><a id="adminLink" hidden>Dashboard Admin</a><button id="logout">Keluar</button></div>
 </header>
 <main>
   <section id="login" class="sheet" hidden>
@@ -91,10 +91,7 @@ header{position:sticky;top:0;background:var(--desk);z-index:3}
   <div class="row"><b>Kamus KBBI</b><button id="kBig">Perbesar</button><button id="kClose">Tutup</button><a id="kTab" href="https://kbbi.web.id" target="_blank" rel="noopener">Buka di tab baru</a></div>
   <iframe id="kFrame" title="kbbi.web.id" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
 </aside>
-<dialog id="lock"><h2 id="lockTitle"></h2><p id="lockMsg" role="alert"></p>
-  <form id="lockForm"><input id="lockPass" type="password" autocomplete="off" aria-label="Kata sandi pengawas" placeholder="Kata sandi pengawas">
-  <div class="row" style="justify-content:center"><button class="primary">Buka</button><button type="button" id="lockCancel">Batal</button></div></form>
-</dialog>
+<dialog id="lock"><h2 id="lockTitle"></h2><p id="lockMsg" role="alert"></p><button class="primary" id="resume">Lanjutkan ujian</button></dialog>
 <div id="toast" role="alert" hidden></div>
 
 <script type="module">
@@ -106,7 +103,7 @@ const firebaseConfig = {
   appId: "1:683638642858:web:02731f94ebcc73741c18d3"
 };
 /* ======================================================================= */
-const FOCUS_PASSWORD = 'pwowwij';
+const ADMIN_EMAIL = 'jupiter@gmail.com';
 
 const SECTIONS = ['Analogi Kata','Sinonim','Antonim','Klasifikasi Kata'].map(s => 'Tes Kemampuan Verbal - ' + s).concat('Tes Kemampuan Numerik','Tes Penalaran Logis','Tes Penalaran Spasial dan Pola');
 const HEADS = ['Verbal: Analogi','Verbal: Sinonim','Verbal: Antonim','Verbal: Klasifikasi','Numerik','Penalaran Logis','Spasial dan Pola'];
@@ -202,6 +199,7 @@ $('matrix').onclick = e => {
   const qs = (s ? [s] : SECTIONS).flatMap(x => cell(p, x).slice(0, 10));
   exam = { title: `Fase ${p}${s ? ', ' + s : ''}`, qs, ans: {}, i: 0, done: false };
   show('exam'); renderExam();
+  report('Mulai ujian: ' + exam.title);
 };
 
 /* ============ UJIAN ============ */
@@ -260,6 +258,7 @@ function submit() {
   for (const [k, g] of Object.entries(groups)) fresh[k] = { score: Math.round(g.ok / g.n * 100), at: Date.now() };
   Object.assign(scores, fresh);
   save(fresh);
+  report(`Mengumpulkan ${exam.title}, nilai ${exam.score}`);
   renderExam(); scrollTo(0, 0);
 }
 addEventListener('beforeunload', e => { if (exam && !exam.done) e.preventDefault(); });
@@ -276,11 +275,16 @@ async function save(fresh) {
 }
 async function enter(u) {
   user = u; exam = null;
+  unwatch();
   if (!u) { scores = {}; return show('login'); }
+  const admin = !!fb && u.email === ADMIN_EMAIL;
+  $('adminLink').hidden = !admin; $('focusBtn').hidden = !fb || admin;
+  $('adminLink').href = folder + '/admin.html';
   $('who').textContent = u.label;
   scores = store.get(cacheKey()) || {};
   renderDash(); show('dash');
   if (!fb) return;
+  if (!admin) watch(u);
   try {
     const snap = await fb.fs.getDocs(fb.fs.collection(fb.db, 'users', u.uid, 'scores'));
     if (user !== u) return;
@@ -300,7 +304,7 @@ $('logout').onclick = () => {
     store.set('ljk:user', null); enter(null);
   };
   const go = () => exam && !exam.done ? ask('Ujian belum dikumpulkan. Tetap keluar?', out) : out();
-  focus.on ? askPass('Masukkan kata sandi untuk keluar akun', () => { setFocus(false); go(); }) : go();
+  focus.on || focus.locked ? toast('Mode Fokus aktif. Minta admin mematikannya sebelum keluar.') : go();
 };
 
 async function init() {
@@ -335,82 +339,82 @@ async function init() {
   $('loginForm').onsubmit = e => { e.preventDefault(); withPass(fb.auth.signInWithEmailAndPassword); };
   $('signup').onclick = () => withPass(fb.auth.createUserWithEmailAndPassword);
   $('google').onclick = () => run(fb.auth.signInWithPopup(fb.a, new fb.auth.GoogleAuthProvider()));
-  fb.auth.onAuthStateChanged(fb.a, u => enter(u && { uid: u.uid, label: u.displayName || u.email }));
+  fb.auth.onAuthStateChanged(fb.a, u => enter(u && { uid: u.uid, label: u.displayName || u.email, email: u.email }));
 }
-/* ============ MODE FOKUS ============ */
-const focus = { on: false, locked: false, grace: 0 };
-let onPass = null;
-const canFull = !!document.documentElement.requestFullscreen;
+/* ============ MODE FOKUS (kunci hanya bisa dibuka admin) ============ */
+const focus = { on: false, locked: false, waiting: false, grace: 0, seq: 0 };
+let unsub = null;
+const userRef = () => fb.fs.doc(fb.db, 'users', user.uid);
+const lockKey = () => 'ljk:lock:' + user.uid;
 const goFull = () => {
   focus.grace = Date.now() + 1200;
-  if (canFull && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+  document.documentElement.requestFullscreen?.().catch(() => {});
 };
-let audio, siren;
-function primeAudio() {
-  try {
-    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: bunyi walau mode senyap
-    audio ||= new (window.AudioContext || window.webkitAudioContext)();
-    audio.resume().catch(() => {});
-  } catch {}
+function report(text, extra = {}) {
+  if (!fb || !user || user.email === ADMIN_EMAIL) return;
+  const at = Date.now();
+  fb.fs.setDoc(userRef(), { email: user.email, name: user.label, activity: text, at, ...extra }, { merge: true })
+    .catch(() => toast('Gagal mengirim aktivitas ke server.'));
+  fb.fs.addDoc(fb.fs.collection(userRef(), 'activities'), { text, at }).catch(() => {});
 }
-function startBuzzer() {
-  primeAudio();
-  if (!audio || siren) return;
-  const tone = audio.createOscillator(), lfo = audio.createOscillator(), depth = audio.createGain();
-  tone.type = lfo.type = 'square';
-  tone.frequency.value = 1500; lfo.frequency.value = 3; depth.gain.value = 500;
-  lfo.connect(depth).connect(tone.frequency);
-  tone.connect(audio.destination);
-  tone.start(); lfo.start();
-  siren = [tone, lfo];
+function ui() {
+  $('focusBtn').textContent = focus.on ? 'Mode Fokus Aktif' : 'Mode Fokus';
+  $('focusBtn').disabled = focus.on;
+  $('loader').hidden = $('kTab').hidden = focus.on;
 }
-function stopBuzzer() { siren?.forEach(o => o.stop()); siren = null; }
-for (const type of ['pointerdown','keydown'])
-  addEventListener(type, () => { if (focus.on) primeAudio(); }, true);
-setInterval(() => { if (focus.locked) audio?.resume().catch(() => {}); }, 500);
-
-function setFocus(on) {
-  if (on) primeAudio(); else stopBuzzer();
-  focus.on = on; focus.locked = false;
-  store.set('ljk:focus', { on });
-  $('focusBtn').textContent = on ? 'Matikan Mode Fokus' : 'Mode Fokus';
-  $('focusBtn').setAttribute('aria-pressed', on);
-  $('loader').hidden = $('kTab').hidden = on;
-  if (on) goFull();
-  else if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
-}
-function openPass(title, cancel) {
-  $('lockTitle').textContent = title; $('lockMsg').textContent = ''; $('lockPass').value = '';
-  $('lockCancel').hidden = !cancel;
+function dialog() {
+  if (!focus.locked && !focus.waiting) return $('lock').close();
+  $('lockTitle').textContent = focus.locked ? 'Layar Terblokir' : 'Kunci Dibuka';
+  $('lockMsg').textContent = focus.locked ? 'Hubungi admin. Hanya admin yang dapat membuka kunci.' : 'Admin telah membuka layar Anda.';
+  $('resume').hidden = focus.locked;
   if (!$('lock').open) $('lock').showModal();
 }
-function askPass(title, action) { onPass = action; openPass(title, true); }
-function lockScreen() {
-  if (!focus.on || focus.locked || Date.now() < focus.grace) return;
-  focus.locked = true; onPass = null;
-  openPass('Layar Terblokir', false);
-  startBuzzer();
-  $('lockMsg').textContent = 'Anda keluar dari layar ujian. Hubungi pengawas.';
+function lockScreen(reason) {
+  if (!focus.on || focus.locked || focus.waiting || Date.now() < focus.grace) return;
+  focus.locked = true;
+  store.set(lockKey(), { seq: focus.seq });
+  dialog();
+  report('Terkunci: ' + reason, { focus: true, locked: true });
 }
-$('lockForm').onsubmit = e => {
-  e.preventDefault();
-  if ($('lockPass').value !== FOCUS_PASSWORD) { $('lockMsg').textContent = 'Kata sandi salah.'; $('lockPass').value = ''; return; }
-  const action = onPass; onPass = null;
-  const wasLocked = focus.locked; focus.locked = false;
-  $('lock').close();
-  stopBuzzer();
-  if (wasLocked) goFull();
-  action?.();
-};
-$('lockCancel').onclick = () => $('lock').close();
-$('lock').oncancel = e => { if (focus.locked) e.preventDefault(); };
-$('lock').onclose = () => { if (focus.locked && !$('lock').open) $('lock').showModal(); };
-$('focusBtn').onclick = () => focus.on
-  ? askPass('Masukkan kata sandi untuk mematikan Mode Fokus', () => setFocus(false))
-  : ask('Aktifkan Mode Fokus? Keluar dari layar penuh, ganti tab, atau ganti aplikasi akan memblokir layar.', () => setFocus(true));
-document.addEventListener('visibilitychange', () => { if (document.hidden) { focus.grace = 0; lockScreen(); } });
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { focus.grace = 0; lockScreen(); } });
-setInterval(() => { if (!document.hasFocus()) lockScreen(); }, 500);
+function apply(d) {
+  const was = focus.locked || focus.waiting;
+  focus.seq = d.unlockSeq || 0;
+  focus.on = !!d.focus;
+  focus.locked = !!d.locked;
+  focus.waiting = !d.locked && !!d.focus && was;
+  store.set(lockKey(), d.locked ? { seq: focus.seq } : null);
+  if (!focus.on && !focus.locked && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  ui(); dialog();
+}
+function unwatch() {
+  unsub?.(); unsub = null;
+  Object.assign(focus, { on: false, locked: false, waiting: false, seq: 0 });
+  ui(); dialog();
+}
+async function watch(u) {
+  const local = store.get(lockKey());
+  if (local) { focus.on = focus.locked = true; ui(); dialog(); }
+  try {
+    const d = (await fb.fs.getDoc(userRef())).data() || {};
+    if (user !== u) return;
+    const pending = local && !((d.unlockSeq || 0) > local.seq);
+    const relock = !d.locked && (pending || (d.focus && !local));
+    apply(d);
+    report('Membuka aplikasi');
+    unsub = fb.fs.onSnapshot(userRef(), s => apply(s.data() || {}));
+    if (relock) { focus.on = true; focus.waiting = false; focus.grace = 0; lockScreen('halaman dimuat ulang saat Mode Fokus'); }
+  } catch { toast('Status akun gagal dimuat. Periksa koneksi dan aturan Firestore, lalu muat ulang.'); }
+}
+$('resume').onclick = () => { goFull(); focus.waiting = false; dialog(); };
+$('lock').oncancel = e => e.preventDefault();
+$('lock').onclose = () => { if (focus.locked || focus.waiting) dialog(); };
+$('focusBtn').onclick = () => ask('Aktifkan Mode Fokus? Hanya admin yang bisa mematikannya. Keluar dari layar penuh, ganti tab, atau ganti aplikasi akan memblokir layar.', () => {
+  focus.on = true; goFull(); ui();
+  report('Mode Fokus diaktifkan', { focus: true });
+});
+document.addEventListener('visibilitychange', () => { if (document.hidden) { focus.grace = 0; lockScreen('ganti tab atau aplikasi'); } });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) { focus.grace = 0; lockScreen('keluar dari layar penuh'); } });
+setInterval(() => { if (!document.hasFocus()) lockScreen('jendela tidak aktif'); }, 500);
 addEventListener('beforeunload', e => { if (focus.on) e.preventDefault(); });
 
 /* ============ KAMUS ============ */
@@ -422,7 +426,6 @@ $('kClose').onclick = () => $('kamus').hidden = true;
 $('kBig').onclick = () => $('kBig').textContent = $('kamus').classList.toggle('big') ? 'Perkecil' : 'Perbesar';
 
 init();
-if (store.get('ljk:focus')?.on) { setFocus(true); focus.grace = 0; lockScreen(); }
 </script>
 </body>
 </html>
