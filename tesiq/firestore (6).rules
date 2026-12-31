@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null && request.auth.token.email == 'jupiter@gmail.com'
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function own(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    match /users/{uid} {
+      allow read: if own(uid) || admin();
+      allow create: if own(uid);
+      // Pengguna boleh mengunci dirinya, tetapi tidak bisa membuka kunci atau mematikan fokus
+      allow update: if admin() || (own(uid)
+        && (!resource.data.get('locked', false) || request.resource.data.get('locked', false) == true)
+        && (!resource.data.get('focus', false) || request.resource.data.get('focus', false) == true)
+        && request.resource.data.get('unlockSeq', 0) == resource.data.get('unlockSeq', 0));
+
+      match /scores/{cell} {
+        allow read: if own(uid) || admin();
+        allow write: if own(uid);
+      }
+      match /activities/{item} {
+        allow read: if admin();
+        allow create: if own(uid);
+      }
+    }
+  }
+}
