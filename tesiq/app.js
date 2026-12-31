@@ -97,15 +97,20 @@ $('dash').onclick = async e => {
   show('exam'); renderExam();
   report('Mulai ujian: ' + packs.find(x => x.id === pid).title + ', ' + exam.title);
 };
+// [[a b;c d]] digambar sebagai kotak berisi petak; titik (.) = petak kosong
+const art = s => esc(s).replace(/\[\[(.*?)\]\]/g, (_, body) => {
+  const rows = body.split(';').map(r => r.split(' '));
+  return `<span class="art" style="--c:${rows[0].length}">${rows.flat().map(c => `<i>${c === '.' ? '&nbsp;' : c}</i>`).join('')}</span>`;
+});
 function question(q, n) {
   const a = exam.ans[q.id];
-  return `<div class="mono">Soal ${n + 1} dari ${exam.qs.length} (${esc(q.section)})${exam.done && !a ? ' Tidak dijawab.' : ''}</div><div class="q">${esc(q.question)}</div>` +
+  return `<div class="mono">Soal ${n + 1} dari ${exam.qs.length} (${esc(q.section)})${exam.done && !a ? ' Tidak dijawab.' : ''}</div><div class="q">${art(q.question)}</div>` +
     q.opts.map(([k, t]) => {
       const cls = exam.done ? (k === q.ans ? 'right' : k === a ? 'wrong' : '') : k === a ? 'sel' : '';
       const note = !exam.done ? '' : k === q.ans ? (k === a ? ' (Jawaban Anda, benar)' : ' (Kunci jawaban)') : k === a ? ' (Jawaban Anda, salah)' : '';
-      return `<button class="opt ${cls}" data-a="${k}" aria-pressed="${k === a}" ${exam.done ? 'disabled' : ''}><span class="bub">${k}</span><span>${esc(t)}<b>${note}</b></span></button>`;
+      return `<button class="opt ${cls}" data-a="${k}" aria-pressed="${k === a}" ${exam.done ? 'disabled' : ''}><span class="bub">${k}</span><span>${art(t)}<b>${note}</b></span></button>`;
     }).join('') +
-    (exam.done && q.explanation ? `<div class="explain"><b>Pembahasan</b>\n${esc(q.explanation)}</div>` : '');
+    (exam.done && q.explanation ? `<div class="explain"><b>Pembahasan</b>\n${art(q.explanation)}</div>` : '');
 }
 function renderExam() {
   const { qs, i, done, ans, title } = exam;
