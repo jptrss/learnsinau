@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard Admin</title>
+<style>:root{color-scheme:light}body{margin:0;background:#ECE8DE;color:#23252B;font:15px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:16px}section{background:#FAF9F6;border:1.5px solid #23252B;padding:16px;margin-bottom:16px}h1,h2{font-family:Georgia,serif}button,input{font:inherit;padding:8px 12px;border:1.5px solid #23252B;background:#FAF9F6;border-radius:3px;margin:2px}button{cursor:pointer}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #8A8880;padding:8px;text-align:left}.bad{color:#B3261E;font-weight:700}[hidden]{display:none!important}</style></head>
+<body><main>
+<h1>Dashboard Admin</h1>
+<p id="msg" role="status">Memuat…</p>
+<section id="login" hidden><form id="form"><input id="email" type="email" value="jupiter@gmail.com" aria-label="Email"><input id="pass" type="password" placeholder="Kata sandi" aria-label="Kata sandi"><button>Masuk</button></form></section>
+<div id="panel" hidden>
+<p><button id="out">Keluar</button></p>
+<section><h2>Daftar Pengguna</h2><div class="scroll"><table id="users"></table></div></section>
+<section id="detail" hidden><h2 id="dName"></h2><p id="dScore"></p><div class="scroll"><table id="log"></table></div></section>
+</div>
+</main>
+<script type="module">
+const firebaseConfig = {
+  apiKey: "AIzaSyBS1ov6wCHZASCNbC0Mhextuorkew3NjyE",
+  authDomain: "learnsinau.firebaseapp.com",
+  projectId: "learnsinau",
+  appId: "1:683638642858:web:02731f94ebcc73741c18d3"
+};
+const ADMIN_EMAIL = 'jupiter@gmail.com';
+const base = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const [app, A, F] = await Promise.all(['app','auth','firestore'].map(m => import(base + m + '.js')));
+const inst = app.initializeApp(firebaseConfig), auth = A.getAuth(inst), db = F.getFirestore(inst);
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const time = t => t ? new Date(t).toLocaleString('id-ID') : '-';
+const fail = e => $('msg').textContent = 'Gagal: ' + (e.code || e.message);
+let users = {}, stopUsers, stopLog;
+
+function list() {
+  const rows = Object.entries(users).sort((a, b) => (b[1].at || 0) - (a[1].at || 0));
+  $('users').innerHTML = '<tr><th>Pengguna</th><th>Status</th><th>Aktivitas terakhir</th><th>Aksi</th></tr>' +
+    (rows.map(([id, u]) => `<tr data-id="${esc(id)}"><td>${esc(u.name)}<br><small>${esc(u.email)}</small></td>
+      <td class="${u.locked ? 'bad' : ''}">${u.locked ? 'Terkunci' : u.focus ? 'Mode Fokus' : 'Normal'}</td>
+      <td>${esc(u.activity)}<br><small>${time(u.at)}</small></td>
+      <td><button data-do="${u.locked ? 'open' : 'lock'}">${u.locked ? 'Buka kunci' : 'Kunci'}</button>
+      ${u.focus ? '<button data-do="stop">Matikan Fokus</button>' : ''}<button data-do="log">Riwayat</button></td></tr>`).join('')
+      || '<tr><td colspan="4">Belum ada pengguna. Pengguna muncul setelah membuka aplikasi.</td></tr>');
+}
+async function detail(id) {
+  stopLog?.();
+  $('detail').hidden = false;
+  $('dName').textContent = 'Riwayat ' + (users[id].name || '');
+  $('dScore').textContent = ''; $('log').innerHTML = '';
+  stopLog = F.onSnapshot(F.query(F.collection(db, 'users', id, 'activities'), F.orderBy('at', 'desc'), F.limit(50)), s => {
+    $('log').innerHTML = s.docs.map(d => `<tr><td>${time(d.data().at)}</td><td>${esc(d.data().text)}</td></tr>`).join('');
+  }, fail);
+  const s = await F.getDocs(F.collection(db, 'users', id, 'scores'));
+  const v = s.docs.map(d => d.data().score);
+  $('dScore').textContent = `${v.length} / 35 target terisi` + (v.length ? `, rata-rata ${Math.round(v.reduce((a, b) => a + b, 0) / v.length)}` : '');
+}
+$('users').onclick = e => {
+  const act = e.target.dataset.do, id = e.target.closest('tr')?.dataset.id;
+  if (!act) return;
+  if (act === 'log') return detail(id).catch(fail);
+  const change = act === 'lock' ? { locked: true } : { locked: false, unlockSeq: F.increment(1), ...(act === 'stop' && { focus: false }) };
+  F.updateDoc(F.doc(db, 'users', id), change).catch(fail);
+};
+$('form').onsubmit = e => {
+  e.preventDefault();
+  A.signInWithEmailAndPassword(auth, $('email').value.trim(), $('pass').value).catch(fail);
+};
+$('out').onclick = () => A.signOut(auth);
+A.onAuthStateChanged(auth, u => {
+  stopUsers?.(); stopLog?.();
+  const ok = u?.email === ADMIN_EMAIL;
+  $('login').hidden = ok; $('panel').hidden = !ok; $('detail').hidden = true;
+  $('msg').textContent = u && !ok ? 'Akun ini bukan admin.' : '';
+  if (ok) stopUsers = F.onSnapshot(F.collection(db, 'users'), s => {
+    users = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); list();
+  }, fail);
+});
+</script></body></html>
