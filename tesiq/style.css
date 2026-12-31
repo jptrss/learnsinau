@@ -45,3 +45,6 @@ button{transition:transform .15s,background .2s,box-shadow .15s}button:hover:not
 .hello{border-left:6px solid var(--red)}.hello h2{font-size:1.7rem}.locked{opacity:.6;border-style:dashed}
 .meter{height:12px;border:1px solid var(--ink)}.meter i{display:block;height:100%;background:repeating-linear-gradient(45deg,#333 0 4px,#666 4px 6px);animation:grow .8s both}@keyframes grow{from{width:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.opt>span:last-child{white-space:pre-wrap}
+.art{display:inline-grid;grid-template-columns:repeat(var(--c),minmax(1.5em,auto));gap:0 4px;padding:4px 6px;margin:4px 2px;border:1.5px solid var(--ink);background:#fff;text-align:center;vertical-align:middle;white-space:nowrap;font:1.15rem/1.6 system-ui,sans-serif}
+.art i{font-style:normal}
