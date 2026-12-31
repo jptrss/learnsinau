@@ -1,25 +1,19 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dashboard Admin</title>
-<style>:root{color-scheme:light}body{margin:0;background:#ECE8DE;color:#23252B;font:15px/1.5 system-ui,sans-serif}main{max-width:960px;margin:auto;padding:16px}section{background:#FAF9F6;border:1.5px solid #23252B;padding:16px;margin-bottom:16px}h1,h2{font-family:Georgia,serif}button,input{font:inherit;padding:8px 12px;border:1.5px solid #23252B;background:#FAF9F6;border-radius:3px;margin:2px}button{cursor:pointer}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{border:1px solid #8A8880;padding:8px;text-align:left}.bad{color:#B3261E;font-weight:700}[hidden]{display:none!important}</style></head>
+<script>document.write('<link rel="stylesheet" href="'+location.pathname.replace(/\/(admin)?(\.html)?$/, '')+'/style.css">')</script></head>
 <body><main>
 <h1>Dashboard Admin</h1>
 <p id="msg" role="status">Memuat…</p>
-<section id="login" hidden><form id="form"><input id="email" type="email" value="jupiter@gmail.com" aria-label="Email"><input id="pass" type="password" placeholder="Kata sandi" aria-label="Kata sandi"><button>Masuk</button></form></section>
+<section class="sheet" id="login" hidden><form id="form"><input id="email" type="email" value="jupiter@gmail.com" aria-label="Email"><input id="pass" type="password" placeholder="Kata sandi" aria-label="Kata sandi"><button>Masuk</button></form></section>
 <div id="panel" hidden>
 <p><button id="out">Keluar</button></p>
-<section><h2>Daftar Pengguna</h2><div class="scroll"><table id="users"></table></div></section>
-<section id="detail" hidden><h2 id="dName"></h2><p id="dScore"></p><div class="scroll"><table id="log"></table></div></section>
+<section class="sheet"><h2>Kelola Paket</h2><form id="addPack" class="row"><input id="packTitle" placeholder="Nama paket, mis. Paket 2" required><button class="primary">Tambah paket</button></form><div class="scroll"><table id="packs"></table></div></section>
+<section class="sheet"><h2>Daftar Pengguna</h2><div class="scroll"><table id="users"></table></div></section>
+<section class="sheet" id="detail" hidden><h2 id="dName"></h2><div class="scroll"><table id="dScore"></table></div><h3>Aktivitas</h3><div class="scroll"><table id="log"></table></div></section>
 </div>
 </main>
 <script type="module">
-const firebaseConfig = {
-  apiKey: "AIzaSyBS1ov6wCHZASCNbC0Mhextuorkew3NjyE",
-  authDomain: "learnsinau.firebaseapp.com",
-  projectId: "learnsinau",
-  appId: "1:683638642858:web:02731f94ebcc73741c18d3"
-};
-const ADMIN_EMAIL = 'jupiter@gmail.com';
-const base = 'https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+const { firebaseConfig, ADMIN_EMAIL, BASE: base, parseBank } = await import(location.pathname.replace(/\/(admin)?(\.html)?$/, '') + '/config.js');
 const [app, A, F] = await Promise.all(['app','auth','firestore'].map(m => import(base + m + '.js')));
 const inst = app.initializeApp(firebaseConfig), auth = A.getAuth(inst), db = F.getFirestore(inst);
 const $ = id => document.getElementById(id);
@@ -42,13 +36,14 @@ async function detail(id) {
   stopLog?.();
   $('detail').hidden = false;
   $('dName').textContent = 'Riwayat ' + (users[id].name || '');
-  $('dScore').textContent = ''; $('log').innerHTML = '';
+  $('dScore').innerHTML = ''; $('log').innerHTML = '';
   stopLog = F.onSnapshot(F.query(F.collection(db, 'users', id, 'activities'), F.orderBy('at', 'desc'), F.limit(50)), s => {
     $('log').innerHTML = s.docs.map(d => `<tr><td>${time(d.data().at)}</td><td>${esc(d.data().text)}</td></tr>`).join('');
   }, fail);
-  const s = await F.getDocs(F.collection(db, 'users', id, 'scores'));
-  const v = s.docs.map(d => d.data().score);
-  $('dScore').textContent = `${v.length} / 35 target terisi` + (v.length ? `, rata-rata ${Math.round(v.reduce((a, b) => a + b, 0) / v.length)}` : '');
+  const s = await F.getDocs(F.collection(db, 'users', id, 'results'));
+  $('dScore').innerHTML = '<tr><th>Paket</th><th>Percobaan</th><th>Kotak terisi</th><th>Rata-rata</th></tr>' + s.docs.map(d =>
+    Object.entries(d.data().attempts || {}).map(([n, a]) => { const v = Object.values(a);
+      return `<tr><td>${esc(packs[d.id]?.title || d.id)}</td><td>${n}</td><td>${v.length}</td><td>${Math.round(v.reduce((x, y) => x + y, 0) / v.length)}</td></tr>`; }).join('')).join('');
 }
 $('users').onclick = e => {
   const act = e.target.dataset.do, id = e.target.closest('tr')?.dataset.id;
@@ -57,16 +52,58 @@ $('users').onclick = e => {
   const change = act === 'lock' ? { locked: true } : { locked: false, unlockSeq: F.increment(1), ...(act === 'stop' && { focus: false }) };
   F.updateDoc(F.doc(db, 'users', id), change).catch(fail);
 };
+let packs = {}, stopPacks;
+function showPacks() {
+  $('packs').innerHTML = Object.entries(packs).map(([id, p]) => `<tr data-id="${esc(id)}"><td><b>${esc(p.title)}</b><br><small>${p.count || 0} soal</small></td>
+    <td>${p.unlocked ? 'Terbuka' : 'Terkunci'}</td>
+    <td><button data-do="toggle">${p.unlocked ? 'Kunci' : 'Buka'}</button><label class="file">Unggah soal<input type="file" accept=".json" hidden></label><button data-do="del">Hapus</button></td></tr>`).join('') || '<tr><td>Belum ada paket.</td></tr>';
+}
+const chunks = id => F.getDocs(F.collection(db, 'packages', id, 'chunks'));
+$('addPack').onsubmit = e => {
+  e.preventDefault();
+  const id = Object.keys(packs).length ? 'paket-' + Date.now() : 'paket-1';
+  F.setDoc(F.doc(db, 'packages', id), { title: $('packTitle').value.trim(), order: Date.now(), unlocked: false, count: 0 }).then(() => e.target.reset()).catch(fail);
+};
+$('packs').onclick = async e => {
+  const act = e.target.dataset.do, id = e.target.closest('tr')?.dataset.id;
+  if (!act) return;
+  try {
+    const ref = F.doc(db, 'packages', id);
+    if (act === 'toggle') await F.updateDoc(ref, { unlocked: !packs[id].unlocked });
+    else if (confirm(`Hapus ${packs[id].title} beserta soalnya?`)) {
+      for (const d of (await chunks(id)).docs) await F.deleteDoc(d.ref);
+      await F.deleteDoc(ref);
+    }
+  } catch (err) { fail(err); }
+};
+$('packs').onchange = async e => {
+  const file = e.target.files[0], id = e.target.closest('tr').dataset.id;
+  if (!file) return;
+  try {
+    const text = await file.text(), count = parseBank(text).length;
+    const batch = F.writeBatch(db), size = 300000;
+    (await chunks(id)).docs.forEach(d => batch.delete(d.ref));
+    // set setelah delete pada id yang sama: isi baru yang dipakai
+    for (let i = 0; i * size < text.length; i++) batch.set(F.doc(db, 'packages', id, 'chunks', String(i)), { text: text.slice(i * size, (i + 1) * size) });
+    batch.update(F.doc(db, 'packages', id), { count, updatedAt: Date.now() });
+    await batch.commit();
+    $('msg').textContent = `${count} soal tersimpan.`;
+  } catch (err) { $('msg').textContent = 'Berkas ditolak: ' + (err.message || err.code); }
+  e.target.value = '';
+};
 $('form').onsubmit = e => {
   e.preventDefault();
   A.signInWithEmailAndPassword(auth, $('email').value.trim(), $('pass').value).catch(fail);
 };
 $('out').onclick = () => A.signOut(auth);
 A.onAuthStateChanged(auth, u => {
-  stopUsers?.(); stopLog?.();
+  stopUsers?.(); stopLog?.(); stopPacks?.();
   const ok = u?.email === ADMIN_EMAIL;
   $('login').hidden = ok; $('panel').hidden = !ok; $('detail').hidden = true;
   $('msg').textContent = u && !ok ? 'Akun ini bukan admin.' : '';
+  if (ok) stopPacks = F.onSnapshot(F.query(F.collection(db, 'packages'), F.orderBy('order')), s => {
+    packs = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); showPacks();
+  }, fail);
   if (ok) stopUsers = F.onSnapshot(F.collection(db, 'users'), s => {
     users = Object.fromEntries(s.docs.map(d => [d.id, d.data()])); list();
   }, fail);
