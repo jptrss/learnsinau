@@ -92,7 +92,7 @@ header{position:sticky;top:0;background:var(--desk);z-index:3}
   <iframe id="kFrame" title="kbbi.web.id" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
 </aside>
 <dialog id="lock"><h2 id="lockTitle"></h2><p id="lockMsg" role="alert"></p>
-  <form id="lockForm"><input id="lockPass" type="password" inputmode="numeric" autocomplete="off" aria-label="Kata sandi pengawas" placeholder="Kata sandi pengawas">
+  <form id="lockForm"><input id="lockPass" type="password" autocomplete="off" aria-label="Kata sandi pengawas" placeholder="Kata sandi pengawas">
   <div class="row" style="justify-content:center"><button class="primary">Buka</button><button type="button" id="lockCancel">Batal</button></div></form>
 </dialog>
 <div id="toast" role="alert" hidden></div>
@@ -345,7 +345,32 @@ const goFull = () => {
   focus.grace = Date.now() + 1200;
   if (canFull && !document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
 };
+let audio, siren;
+function primeAudio() {
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback'; // iPhone: bunyi walau mode senyap
+    audio ||= new (window.AudioContext || window.webkitAudioContext)();
+    audio.resume().catch(() => {});
+  } catch {}
+}
+function startBuzzer() {
+  primeAudio();
+  if (!audio || siren) return;
+  const tone = audio.createOscillator(), lfo = audio.createOscillator(), depth = audio.createGain();
+  tone.type = lfo.type = 'square';
+  tone.frequency.value = 1500; lfo.frequency.value = 3; depth.gain.value = 500;
+  lfo.connect(depth).connect(tone.frequency);
+  tone.connect(audio.destination);
+  tone.start(); lfo.start();
+  siren = [tone, lfo];
+}
+function stopBuzzer() { siren?.forEach(o => o.stop()); siren = null; }
+for (const type of ['pointerdown','keydown'])
+  addEventListener(type, () => { if (focus.on) primeAudio(); }, true);
+setInterval(() => { if (focus.locked) audio?.resume().catch(() => {}); }, 500);
+
 function setFocus(on) {
+  if (on) primeAudio(); else stopBuzzer();
   focus.on = on; focus.locked = false;
   store.set('ljk:focus', { on });
   $('focusBtn').textContent = on ? 'Matikan Mode Fokus' : 'Mode Fokus';
@@ -364,6 +389,7 @@ function lockScreen() {
   if (!focus.on || focus.locked || Date.now() < focus.grace) return;
   focus.locked = true; onPass = null;
   openPass('Layar Terblokir', false);
+  startBuzzer();
   $('lockMsg').textContent = 'Anda keluar dari layar ujian. Hubungi pengawas.';
 }
 $('lockForm').onsubmit = e => {
@@ -372,6 +398,7 @@ $('lockForm').onsubmit = e => {
   const action = onPass; onPass = null;
   const wasLocked = focus.locked; focus.locked = false;
   $('lock').close();
+  stopBuzzer();
   if (wasLocked) goFull();
   action?.();
 };
