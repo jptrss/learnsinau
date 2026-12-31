@@ -135,7 +135,7 @@ $('exam').onclick = e => {
   }
   if (b.id === 'submit') {
     const empty = exam.qs.filter(q => !exam.ans[q.id]).length;
-    return ask(empty ? `Masih ada ${empty} soal kosong. Kumpulkan sekarang?` : 'Kumpulkan jawaban sekarang?', submit);
+    return ask(empty ? `Masih ada ${empty} soal kosong. Kumpulkan sekarang? Setelah kamu mengumpulkan, kamu tidak bisa lagi mengerjakan soal ini kecuali menyelesaikan semua soal yang ada di paket ini.` : 'Kumpulkan jawaban sekarang? Setelah kamu mengumpulkan, kamu tidak bisa lagi mengerjakan soal ini kecuali menyelesaikan semua soal yang ada di paket ini.', submit);
   }
   if (b.dataset.a) exam.ans[exam.qs[exam.i].id] = b.dataset.a;
   if (b.dataset.n) exam.i = +b.dataset.n;
